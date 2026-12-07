@@ -12,6 +12,7 @@ Quotas checked 2026-12-07. Re-check before relying on them.
 | Claude API | Hebrew summaries (optional) | **Not free — billed separately from a Claude plan** | Disabled (`ENRICHMENT_ENABLED=false`). Site shows the original English title/summary. |
 
 ## Daily run
+- Functions run in `syd1` (vercel.json `regions`), next to the Supabase database (ap-southeast-2); Hobby allows one region. If the database moves, change this too.
 - Vercel Cron calls `GET /api/cron/daily` once a day (`vercel.json`, 03:17 UTC ≈ 05:17/06:17 Israel) with `Authorization: Bearer $CRON_SECRET`.
 - Manual run: `curl -X POST -H "Authorization: Bearer $ADMIN_TOKEN" https://<site>/api/admin/run[?source=<id>]`, or locally `npm run pipeline:run`.
 - Overlapping runs: a lease lock in `ais.locks`; the second run records status `skipped`. Duplicates are prevented by a unique canonical-URL key.
