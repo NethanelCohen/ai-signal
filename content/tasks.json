@@ -1,0 +1,6 @@
+[
+  { "id": "agentic-coding", "name": "סוכן שמבצע משימות פיתוח במאגר", "category": "coding", "description": "העברת משימת פיתוח שלמה (באג, בדיקות, שינוי קטן) לסוכן שקורא קוד, עורך ומריץ בדיקות.", "candidates": ["claude-code", "codex-cli", "copilot-cloud-agent"] },
+  { "id": "pr-review", "name": "סקירת קוד אוטומטית ב־Pull Request", "category": "automation", "description": "הערות AI אוטומטיות על כל pull request לפני הסקירה האנושית.", "candidates": ["ai-pr-review"] },
+  { "id": "local-llm", "name": "הרצת מודל שפה מקומית", "category": "local-models", "description": "שימוש במודל שפה בלי לשלוח נתונים לשירות חיצוני.", "candidates": ["ollama"] },
+  { "id": "connect-tools", "name": "חיבור מודל לנתונים ולכלים", "category": "integration", "description": "חיבור אפליקציית AI למערכות חיצוניות וקבלת פלט שקוד יכול לצרוך.", "candidates": ["mcp", "structured-outputs"] }
+]

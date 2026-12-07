@@ -1,0 +1,57 @@
+{
+  "slug": "codex-cli",
+  "type": "agent",
+  "category": "coding",
+  "tags": ["סוכן קוד", "טרמינל", "OpenAI", "קוד פתוח"],
+  "aliases": ["Codex CLI", "Codex"],
+  "name": "OpenAI Codex CLI",
+  "repo": "openai/codex",
+  "homepage": "https://github.com/openai/codex",
+  "goal": "להריץ סוכן קוד של OpenAI מקומית בטרמינל, שעובד על הקבצים בתיקייה הנוכחית.",
+  "audience": "מפתחים שכבר עובדים עם ChatGPT או עם OpenAI API ורוצים סוכן קוד בטרמינל.",
+  "example_task": "לבקש מהסוכן להסביר מבנה של מאגר לא מוכר ולהוסיף בדיקה לפונקציה אחת.",
+  "pros": [
+    "כמה דרכי התקנה: סקריפט רשמי, npm ו־Homebrew.",
+    "התחברות עם תוכנית ChatGPT קיימת, בלי לנהל מפתח API.",
+    "קוד המקור פתוח ב־GitHub."
+  ],
+  "cons": [
+    "דורש תוכנית ChatGPT בתשלום או מפתח API (שדורש הגדרה נוספת).",
+    "העמוד הרשמי אינו מפרט דרישות מערכת מפורשות מעבר לבינארים מוכנים."
+  ],
+  "prerequisites": [
+    "תוכנית ChatGPT (‏Plus, ‏Pro, ‏Business, ‏Edu או Enterprise) או מפתח OpenAI API.",
+    "macOS, ‏Linux או Windows.",
+    "Node.js אם מתקינים דרך npm."
+  ],
+  "setup": {
+    "intro": "בחרו אחת מדרכי ההתקנה הרשמיות.",
+    "code": [
+      { "label": "macOS / Linux", "lang": "bash", "content": "curl -fsSL https://chatgpt.com/codex/install.sh | sh" },
+      { "label": "npm", "lang": "bash", "content": "npm install -g @openai/codex" },
+      { "label": "Homebrew", "lang": "bash", "content": "brew install --cask codex" }
+    ]
+  },
+  "steps": [
+    { "title": "הפעילו את Codex", "body": "מתוך תיקיית הפרויקט הריצו את הפקודה.", "code": { "label": "הפעלה", "lang": "bash", "content": "codex" } },
+    { "title": "התחברו", "body": "בחרו Sign in with ChatGPT כדי להשתמש בתוכנית הקיימת, או הגדירו מפתח API לפי המדריך הרשמי." },
+    { "title": "תנו משימה קטנה ובדיקה", "body": "בקשו שינוי ממוקד והגדירו איך תדעו שהוא הצליח (למשל בדיקה שעוברת).", "code": { "label": "פרומפט לדוגמה", "lang": "prompt", "content": "Explain the structure of this repository, then add a unit test for the parseDate function and run it." } }
+  ],
+  "verification": {
+    "how": "אחרי הסשן, הריצו את הבדיקה שנוספה בעצמכם ובדקו את ה־diff.",
+    "expected": "הבדיקה החדשה קיימת ועוברת; אין שינויים בקבצים שלא ביקשתם."
+  },
+  "examples": [
+    { "title": "מאגר Codex הרשמי (README עם הוראות הפעלה)", "url": "https://github.com/openai/codex", "kind": "repo", "basis": "docs" },
+    { "title": "תיעוד Codex הרשמי", "url": "https://developers.openai.com/codex", "kind": "docs", "basis": "docs" }
+  ],
+  "sources": [
+    { "title": "openai/codex README", "url": "https://github.com/openai/codex", "publisher": "OpenAI", "accessed": "2026-12-07" }
+  ],
+  "claims": [
+    { "text": "אפשר להתחבר עם תוכנית ChatGPT קיימת.", "evidence_url": "https://github.com/openai/codex", "evidence_quote": "Sign in with ChatGPT" },
+    { "text": "התקנה דרך npm זמינה.", "evidence_url": "https://github.com/openai/codex", "evidence_quote": "npm install -g @openai/codex" }
+  ],
+  "pricing": { "status": "unverified", "text": "כלול בתוכניות ChatGPT בתשלום או בתשלום לפי שימוש ב־API; מחיר מדויק טרם אומת." },
+  "availability": { "status": "verified", "text": "macOS ו־Linux (בינארים מוכנים), Windows דרך PowerShell; דורש תוכנית ChatGPT או מפתח API.", "source_url": "https://github.com/openai/codex", "checked_at": "2026-12-07" }
+}

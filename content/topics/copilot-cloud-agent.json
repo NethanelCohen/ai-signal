@@ -1,0 +1,96 @@
+{
+  "slug": "copilot-cloud-agent",
+  "type": "agent",
+  "category": "coding",
+  "tags": [
+    "סוכן קוד",
+    "GitHub",
+    "ענן",
+    "Pull Request"
+  ],
+  "aliases": [
+    "Copilot cloud agent",
+    "Copilot coding agent",
+    "Copilot in the cloud"
+  ],
+  "name": "GitHub Copilot cloud agent",
+  "homepage": "https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent",
+  "goal": "להעביר ל־Copilot משימת פיתוח שתתבצע ברקע בסביבת ענן ותסתיים ב־pull request לבדיקה.",
+  "audience": "צוותים שהקוד שלהם ב־GitHub ורוצים להאציל משימות קטנות־בינוניות בלי לתפוס את המחשב המקומי.",
+  "example_task": "לבקש מ־Copilot לתקן התראת code scanning ולפתוח pull request עם התיקון.",
+  "pros": [
+    "עובד ברקע בסביבת ענן: חוקר את המאגר, מתכנן, מממש ומריץ בדיקות ו־linters.",
+    "אפשר להתחיל סשן מכמה מקומות ב־GitHub, כולל issue, ‏pull request ולשונית Agents.",
+    "התוצר הוא pull request שעובר את תהליך הבדיקה הרגיל."
+  ],
+  "cons": [
+    "סשן ב־GitHub Actions מוגבל ל־59 דקות.",
+    "עובד רק עם מאגרים שמאוחסנים ב־GitHub, על ענף אחד ו־pull request אחד למשימה.",
+    "כללי הגנת ענפים עלולים לחסום יצירת pull request עד שמנהל מאשר עקיפה."
+  ],
+  "prerequisites": [
+    "תוכנית Copilot בתשלום (בכפוף למדיניות הארגון).",
+    "מאגר ב־GitHub עם הרשאת כתיבה."
+  ],
+  "steps": [
+    {
+      "title": "פתחו סשן",
+      "body": "מהלשונית Agents במאגר, מדף הבית של Copilot או מתוך issue / pull request."
+    },
+    {
+      "title": "תארו משימה עם קריטריון הצלחה",
+      "body": "ציינו מה לשנות ואילו בדיקות צריכות לעבור.",
+      "code": {
+        "label": "פרומפט לדוגמה",
+        "lang": "prompt",
+        "content": "Fix the failing date parsing in src/utils/date.ts, add a regression test, and make sure `npm test` passes."
+      }
+    },
+    {
+      "title": "עקבו וסקרו",
+      "body": "כשהסשן מסתיים, עברו על ה־pull request, הריצו CI ובקשו תיקונים בתגובה."
+    }
+  ],
+  "verification": {
+    "how": "בדקו את ה־pull request שנפתח: ה־CI ירוק, השינוי ממוקד, ויש בדיקה חדשה.",
+    "expected": "pull request פתוח עם בדיקות עוברות ותיאור השינוי."
+  },
+  "examples": [
+    {
+      "title": "About Copilot cloud agent — תיעוד רשמי",
+      "url": "https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent",
+      "kind": "docs",
+      "basis": "docs"
+    }
+  ],
+  "sources": [
+    {
+      "title": "About GitHub Copilot cloud agent",
+      "url": "https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent",
+      "publisher": "GitHub",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Copilot יכול לחקור מאגר, לתכנן שינויים ולממש אותם ברקע.",
+      "evidence_url": "https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent",
+      "evidence_quote": "can research a repository, plan changes, and implement them in the background"
+    },
+    {
+      "text": "סשנים ב־GitHub Actions מוגבלים ל־59 דקות.",
+      "evidence_url": "https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent",
+      "evidence_quote": "maximum execution time of 59 minutes"
+    }
+  ],
+  "pricing": {
+    "status": "unverified",
+    "text": "דורש תוכנית Copilot בתשלום; זמן מחשוב נגזר מהקצאה חודשית. מחיר מדויק טרם אומת."
+  },
+  "availability": {
+    "status": "verified",
+    "text": "החל מ־28 באוקטובר 2026 זמין למשתמשים עם תוכנית Copilot בתשלום, בכפוף למדיניות הארגון.",
+    "source_url": "https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent",
+    "checked_at": "2026-12-07"
+  }
+}

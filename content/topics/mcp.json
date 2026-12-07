@@ -1,0 +1,134 @@
+{
+  "slug": "mcp",
+  "type": "capability",
+  "category": "integration",
+  "tags": [
+    "MCP",
+    "אינטגרציה",
+    "כלים",
+    "תקן פתוח"
+  ],
+  "aliases": [
+    "Model Context Protocol",
+    "MCP"
+  ],
+  "name": "Model Context Protocol (MCP)",
+  "repo": "modelcontextprotocol/servers",
+  "homepage": "https://modelcontextprotocol.io/docs/getting-started/intro",
+  "goal": "לחבר אפליקציות AI למקורות מידע, כלים ותהליכים חיצוניים דרך תקן פתוח אחד.",
+  "audience": "מפתחים שבונים אינטגרציות לסוכנים, ומשתמשים מתקדמים שרוצים לחבר את Claude, ‏ChatGPT או ה־IDE לכלים שלהם.",
+  "example_task": "לחבר שרת MCP קיים ל־Claude Code כדי שהסוכן יוכל לקרוא נתונים ממערכת חיצונית.",
+  "pros": [
+    "תקן פתוח שנתמך בהרבה לקוחות: Claude, ‏ChatGPT, ‏VS Code, ‏Cursor ועוד.",
+    "בונים שרת פעם אחת ומחברים לכמה אפליקציות.",
+    "יש SDK רשמיים ומאגר שרתי ייחוס."
+  ],
+  "cons": [
+    "שרת MCP מקבל גישה לנתונים ולפעולות — נדרשת בדיקת אבטחה והרשאות.",
+    "התקן מתפתח; כדאי לבדוק את גרסת המפרט שהלקוח תומך בה."
+  ],
+  "prerequisites": [
+    "לקוח שתומך ב־MCP (למשל Claude Code או VS Code).",
+    "Node.js או Python לפי השרת שבוחרים."
+  ],
+  "steps": [
+    {
+      "title": "הבינו את המודל",
+      "body": "אפליקציית AI (לקוח) מתחברת לשרת MCP שחושף כלים, נתונים ופרומפטים. המשל הרשמי: כמו USB-C לאפליקציות AI."
+    },
+    {
+      "title": "בחרו שרת",
+      "body": "התחילו משרת ייחוס ממאגר השרתים הרשמי, או בנו שרת לפי מדריך Build servers."
+    },
+    {
+      "title": "חברו שרת ללקוח",
+      "body": "ב־Claude Code מוסיפים שרת מרוחק (HTTP) בפקודה אחת. לשרת מקומי (stdio) משתמשים ב־-- ואחריו הפקודה שמריצה אותו.",
+      "code": {
+        "label": "Claude Code",
+        "lang": "bash",
+        "content": "# remote HTTP server (official example)\nclaude mcp add --transport http notion https://mcp.notion.com/mcp\n\n# local stdio server: claude mcp add [options] <name> -- <command> [args...]"
+      }
+    },
+    {
+      "title": "בדקו את מצב השרתים",
+      "body": "מהטרמינל, claude mcp list מציג סטטוס לכל שרת. בתוך Claude Code הפקודה /mcp מציגה את השרתים ומאפשרת התחברות OAuth.",
+      "code": {
+        "label": "בדיקת סטטוס",
+        "lang": "bash",
+        "content": "claude mcp list"
+      }
+    }
+  ],
+  "verification": {
+    "how": "הריצו claude mcp list ובקשו מהסוכן להשתמש באחד הכלים של השרת.",
+    "expected": "השרת מסומן ✔ Connected, והסוכן מבצע קריאה לכלי ומציג את התוצאה.",
+    "code": {
+      "label": "בדיקה",
+      "lang": "bash",
+      "content": "claude mcp list"
+    }
+  },
+  "examples": [
+    {
+      "title": "מאגר שרתי הייחוס הרשמי",
+      "url": "https://github.com/modelcontextprotocol/servers",
+      "kind": "repo",
+      "basis": "docs"
+    },
+    {
+      "title": "TypeScript SDK הרשמי",
+      "url": "https://github.com/modelcontextprotocol/typescript-sdk",
+      "kind": "repo",
+      "basis": "docs"
+    }
+  ],
+  "sources": [
+    {
+      "title": "What is the Model Context Protocol (MCP)?",
+      "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+      "publisher": "Model Context Protocol",
+      "accessed": "2026-12-07"
+    },
+    {
+      "title": "Claude Code overview — MCP",
+      "url": "https://code.claude.com/docs/en/overview",
+      "publisher": "Anthropic",
+      "accessed": "2026-12-07"
+    },
+    {
+      "title": "Connect Claude Code to tools via MCP",
+      "url": "https://code.claude.com/docs/en/mcp",
+      "publisher": "Anthropic",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "claims": [
+    {
+      "text": "MCP הוא תקן קוד פתוח לחיבור אפליקציות AI למערכות חיצוניות.",
+      "evidence_url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+      "evidence_quote": "open-source standard for connecting AI applications to external systems"
+    },
+    {
+      "text": "המשל הרשמי: כמו USB-C לאפליקציות AI.",
+      "evidence_url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+      "evidence_quote": "Think of MCP like a USB-C port for AI applications"
+    },
+    {
+      "text": "הפקודה claude mcp list מציגה סטטוס בריאות לכל שרת.",
+      "evidence_url": "https://code.claude.com/docs/en/mcp",
+      "evidence_quote": "claude mcp list"
+    }
+  ],
+  "pricing": {
+    "status": "verified",
+    "text": "תקן פתוח; השימוש בפרוטוקול עצמו אינו כרוך בתשלום. שרתים ולקוחות מסוימים עשויים לעלות כסף.",
+    "source_url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+    "checked_at": "2026-12-07"
+  },
+  "availability": {
+    "status": "verified",
+    "text": "נתמך ב־Claude, ‏ChatGPT, ‏VS Code, ‏Cursor ולקוחות נוספים.",
+    "source_url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+    "checked_at": "2026-12-07"
+  }
+}

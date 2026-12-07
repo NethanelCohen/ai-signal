@@ -1,0 +1,111 @@
+{
+  "slug": "structured-outputs",
+  "type": "capability",
+  "category": "integration",
+  "tags": [
+    "JSON",
+    "API",
+    "סכמה",
+    "חילוץ נתונים"
+  ],
+  "aliases": [
+    "structured outputs",
+    "structured output",
+    "JSON schema"
+  ],
+  "name": "פלט מובנה (Structured Outputs) ב־Claude API",
+  "homepage": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+  "goal": "לחייב את תשובת המודל לעמוד בסכמת JSON מוגדרת כדי שקוד יוכל לקרוא אותה בלי ניחושים.",
+  "audience": "מפתחים שמחלצים נתונים מטקסט, מייצרים דוחות מובנים או מחברים מודל לצינור נתונים.",
+  "example_task": "לחלץ שם, אימייל ותוכנית מבוקשת מתוך פנייה של לקוח לאובייקט JSON תקין.",
+  "pros": [
+    "התשובה תואמת לסכמה ונקראת ישירות בקוד.",
+    "שתי דרכים: JSON outputs דרך output_config.format, ו־strict tool use.",
+    "לפי התיעוד, נתמך בכל המודלים."
+  ],
+  "cons": [
+    "סכמה תקינה אינה מבטיחה שהתוכן נכון — עדיין צריך לאמת את הערכים.",
+    "לא כל מבני JSON Schema נתמכים; כדאי לבדוק את מגבלות הסכמה בתיעוד."
+  ],
+  "prerequisites": [
+    "מפתח Claude API (או התחברות דרך ant auth login).",
+    "Node.js עם החבילות ‎@anthropic-ai/sdk ו־zod."
+  ],
+  "setup": {
+    "code": [
+      {
+        "label": "התקנה",
+        "lang": "bash",
+        "content": "npm install @anthropic-ai/sdk zod"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "הגדירו סכמה",
+      "body": "תארו את המבנה שאתם מצפים לקבל עם zod.",
+      "code": {
+        "label": "TypeScript",
+        "lang": "typescript",
+        "content": "import { z } from \"zod\";\n\nconst Contact = z.object({\n  name: z.string(),\n  email: z.string(),\n  plan: z.string(),\n  demo_requested: z.boolean(),\n});"
+      }
+    },
+    {
+      "title": "שלחו בקשה עם output_config.format",
+      "body": "העוזר messages.parse מאמת את התשובה מול הסכמה.",
+      "code": {
+        "label": "TypeScript",
+        "lang": "typescript",
+        "content": "import Anthropic from \"@anthropic-ai/sdk\";\nimport { zodOutputFormat } from \"@anthropic-ai/sdk/helpers/zod\";\n\nconst client = new Anthropic();\nconst res = await client.messages.parse({\n  model: \"claude-opus-5-5\",\n  max_tokens: 16000,\n  messages: [{ role: \"user\", content: \"Extract: Jane Doe (jane@co.com) wants Enterprise and a demo.\" }],\n  output_config: { format: zodOutputFormat(Contact) },\n});\nconsole.log(res.parsed_output);"
+      }
+    }
+  ],
+  "verification": {
+    "how": "הריצו את הסקריפט ובדקו שהאובייקט שהודפס מכיל את כל השדות בסוגים הנכונים.",
+    "expected": "אובייקט כמו { name: 'Jane Doe', email: 'jane@co.com', plan: 'Enterprise', demo_requested: true }."
+  },
+  "examples": [
+    {
+      "title": "תיעוד Structured outputs עם דוגמאות קוד",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "kind": "docs",
+      "basis": "docs"
+    },
+    {
+      "title": "ה־SDK הרשמי ל־TypeScript (כולל zodOutputFormat)",
+      "url": "https://github.com/anthropics/anthropic-sdk-typescript",
+      "kind": "repo",
+      "basis": "docs"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Structured outputs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "publisher": "Anthropic",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "claims": [
+    {
+      "text": "פלט מובנה מגביל את התשובה לסכמה מוגדרת כדי שתהיה תקינה וניתנת לפענוח.",
+      "evidence_url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "evidence_quote": "Structured outputs constrain Claude's responses to follow a specific schema"
+    },
+    {
+      "text": "היכולת נתמכת בכל המודלים.",
+      "evidence_url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "evidence_quote": "All models"
+    }
+  ],
+  "pricing": {
+    "status": "unverified",
+    "text": "מחויב לפי טוקנים כמו כל בקשת API; תעריף לפי מודל טרם אומת בעמוד זה."
+  },
+  "availability": {
+    "status": "verified",
+    "text": "Claude API, כל המודלים לפי התיעוד.",
+    "source_url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+    "checked_at": "2026-12-07"
+  }
+}

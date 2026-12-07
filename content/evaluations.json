@@ -1,0 +1,58 @@
+[
+  {
+    "topic": "claude-code",
+    "task": "agentic-coding",
+    "evaluated_at": "2026-12-07",
+    "method_version": "v1",
+    "scores": { "usefulness": 88, "quality": 80, "ease": 85, "value": 70, "maturity": 85 },
+    "rationale": "מכסה את כל מחזור המשימה לפי התיעוד: קריאת קוד, עריכה, הרצת פקודות, commits ו־pull requests, בכמה משטחים. הסוכן יכול להריץ בדיקות ולתקן כשלים, וזה תומך באיכות. התקנה בפקודה אחת עם בדיקת גרסה. התמורה לעלות נמוכה יותר כי נדרש מנוי ומחיר מדויק טרם אומת. הערכה עריכתית לפי תיעוד; לא בוצעה השוואת ביצועים בהרצה.",
+    "evidence": [
+      { "title": "Claude Code overview", "url": "https://code.claude.com/docs/en/overview" }
+    ]
+  },
+  {
+    "topic": "codex-cli",
+    "task": "agentic-coding",
+    "evaluated_at": "2026-12-07",
+    "method_version": "v1",
+    "scores": { "usefulness": 82, "quality": 78, "ease": 85, "value": 75, "maturity": 75 },
+    "rationale": "סוכן טרמינל מקומי עם כמה דרכי התקנה (סקריפט, npm, Homebrew) והתחברות עם תוכנית ChatGPT קיימת, מה שמשפר תמורה לעלות למי שכבר משלם. קוד פתוח. התיעוד אינו מפרט דרישות מערכת, ולכן ציון הבשלות שמרני. הערכה עריכתית לפי תיעוד; לא בוצעה השוואת ביצועים בהרצה.",
+    "evidence": [
+      { "title": "openai/codex README", "url": "https://github.com/openai/codex" }
+    ]
+  },
+  {
+    "topic": "copilot-cloud-agent",
+    "task": "agentic-coding",
+    "evaluated_at": "2026-12-07",
+    "method_version": "v1",
+    "scores": { "usefulness": 80, "quality": 78, "ease": 82, "value": 70, "maturity": 72 },
+    "rationale": "עובד ברקע בסביבת ענן ומסיים ב־pull request, ומריץ בדיקות ו־linters. אין צורך בהתקנה מקומית. מגבלות מתועדות: 59 דקות לסשן ב־GitHub Actions, מאגר וענף אחד למשימה. החוויה החדשה זמינה מאז 28 באוקטובר 2026, ולכן ציון הבשלות שמרני. הערכה עריכתית לפי תיעוד.",
+    "evidence": [
+      { "title": "About GitHub Copilot cloud agent", "url": "https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent" }
+    ]
+  },
+  {
+    "topic": "ollama",
+    "task": "local-llm",
+    "evaluated_at": "2026-12-07",
+    "method_version": "v1",
+    "scores": { "usefulness": 85, "quality": 70, "ease": 88, "value": 92, "maturity": 85 },
+    "rationale": "התקנה בפקודה אחת בשלוש מערכות הפעלה, הרצת מודל בפקודה אחת ו־API מקומי. קוד פתוח ברישיון MIT ולכן תמורה גבוהה. איכות התוצאה תלויה במודל הפתוח ובחומרה, ולכן הציון בה בינוני. הערכה עריכתית לפי תיעוד.",
+    "evidence": [
+      { "title": "ollama/ollama README", "url": "https://github.com/ollama/ollama" }
+    ]
+  },
+  {
+    "topic": "ai-pr-review",
+    "task": "pr-review",
+    "evaluated_at": "2026-12-07",
+    "method_version": "v1",
+    "scores": { "usefulness": 80, "quality": 72, "ease": 70, "value": 70, "maturity": 78 },
+    "rationale": "Action רשמי עם דוגמת workflow מוכנה לסקירה אוטומטית והרשאות כלים מפורשות. ההטמעה דורשת הרשאת admin והגדרת סוד API, וכל ריצה צורכת טוקנים. הערכה עריכתית לפי תיעוד; לא נמדדה איכות ההערות בהרצה.",
+    "evidence": [
+      { "title": "anthropics/claude-code-action", "url": "https://github.com/anthropics/claude-code-action" },
+      { "title": "Solutions guide", "url": "https://github.com/anthropics/claude-code-action/blob/main/docs/solutions.md" }
+    ]
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "openai-news",
+    "name": "OpenAI News",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/news/rss.xml",
+    "homepage": "https://openai.com/news/",
+    "kind": "rss",
+    "category": "models",
+    "allowed_domains": ["openai.com"],
+    "max_items_per_run": 30
+  },
+  {
+    "id": "github-changelog-copilot",
+    "name": "GitHub Changelog — Copilot",
+    "publisher": "GitHub",
+    "url": "https://github.blog/changelog/label/copilot/feed/",
+    "homepage": "https://github.blog/changelog/label/copilot/",
+    "kind": "rss",
+    "category": "dev-tools",
+    "allowed_domains": ["github.blog"],
+    "max_items_per_run": 30
+  },
+  {
+    "id": "huggingface-blog",
+    "name": "Hugging Face Blog",
+    "publisher": "Hugging Face",
+    "url": "https://huggingface.co/blog/feed.xml",
+    "homepage": "https://huggingface.co/blog",
+    "kind": "rss",
+    "category": "research",
+    "allowed_domains": ["huggingface.co"],
+    "max_items_per_run": 30
+  }
+]

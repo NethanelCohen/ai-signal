@@ -1,0 +1,53 @@
+{
+  "slug": "ollama",
+  "type": "tool",
+  "category": "local-models",
+  "tags": ["מודלים מקומיים", "פרטיות", "קוד פתוח", "API"],
+  "aliases": ["Ollama"],
+  "name": "Ollama",
+  "repo": "ollama/ollama",
+  "homepage": "https://ollama.com",
+  "goal": "להריץ מודלי שפה פתוחים על המחשב שלכם ולגשת אליהם דרך שורת פקודה או REST API מקומי.",
+  "audience": "מפתחים וארגונים שצריכים לעבוד עם מודל בלי לשלוח נתונים לשירות חיצוני, או לפתח אופליין.",
+  "example_task": "להריץ מודל מקומי ולשלוח לו שאלה דרך ה־API המקומי מתוך סקריפט.",
+  "pros": [
+    "קוד פתוח ברישיון MIT.",
+    "התקנה בפקודה אחת ב־macOS, ‏Windows ו־Linux.",
+    "API מקומי על פורט 11434 שקל לחבר לסקריפטים ולאפליקציות."
+  ],
+  "cons": [
+    "הביצועים תלויים בחומרה המקומית (זיכרון ו־GPU).",
+    "מודלים פתוחים קטנים עשויים להיות חלשים ממודלי ענן מובילים במשימות מורכבות."
+  ],
+  "prerequisites": [
+    "מחשב עם macOS, ‏Windows או Linux וזיכרון פנוי לגודל המודל.",
+    "חיבור אינטרנט להורדת המודל בפעם הראשונה."
+  ],
+  "setup": {
+    "code": [
+      { "label": "macOS / Linux", "lang": "bash", "content": "curl -fsSL https://ollama.com/install.sh | sh" },
+      { "label": "Windows PowerShell", "lang": "powershell", "content": "irm https://ollama.com/install.ps1 | iex" }
+    ]
+  },
+  "steps": [
+    { "title": "הריצו מודל", "body": "הפקודה מורידה את המודל (בפעם הראשונה) ופותחת שיחה בטרמינל.", "code": { "label": "הרצת מודל", "lang": "bash", "content": "ollama run gemma4" } },
+    { "title": "שלחו בקשה ל־API המקומי", "body": "השרת המקומי מאזין ב־localhost:11434.", "code": { "label": "REST API", "lang": "bash", "content": "curl http://localhost:11434/api/chat -d '{\n  \"model\": \"gemma4\",\n  \"messages\": [{ \"role\": \"user\", \"content\": \"Why is the sky blue?\" }],\n  \"stream\": false\n}'" } }
+  ],
+  "verification": {
+    "how": "הריצו את בקשת ה־curl וודאו שהתקבלה תשובת JSON.",
+    "expected": "תשובת JSON שבה השדה message.content מכיל טקסט מהמודל."
+  },
+  "examples": [
+    { "title": "README רשמי עם Quickstart ודוגמת REST", "url": "https://github.com/ollama/ollama", "kind": "repo", "basis": "docs" }
+  ],
+  "sources": [
+    { "title": "ollama/ollama README", "url": "https://github.com/ollama/ollama", "publisher": "Ollama", "accessed": "2026-12-07" },
+    { "title": "ollama.com", "url": "https://ollama.com", "publisher": "Ollama", "accessed": "2026-12-07" }
+  ],
+  "claims": [
+    { "text": "התוכנה מופצת ברישיון MIT.", "evidence_url": "https://github.com/ollama/ollama", "evidence_quote": "MIT license" },
+    { "text": "ה־API המקומי זמין בכתובת localhost:11434.", "evidence_url": "https://github.com/ollama/ollama", "evidence_quote": "localhost:11434" }
+  ],
+  "pricing": { "status": "verified", "text": "קוד פתוח (MIT); הרצה מקומית ללא תשלום לשירות. עלות חומרה וחשמל עליכם.", "source_url": "https://github.com/ollama/ollama", "checked_at": "2026-12-07" },
+  "availability": { "status": "verified", "text": "macOS, ‏Windows ו־Linux.", "source_url": "https://github.com/ollama/ollama", "checked_at": "2026-12-07" }
+}
