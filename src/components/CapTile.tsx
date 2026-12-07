@@ -28,7 +28,7 @@ export function CapTile({ c, fresh, ago, index }: { c: Capability; fresh: boolea
       <Link href={`/c/${c.slug}`} className="tile-link">
         <span className="tile-top">
           <CatBadge category={c.category} />
-          <span className={fresh ? "tile-when is-fresh" : "tile-when"}>{fresh ? `חדש · ${ago}` : ago}</span>
+          <span className={fresh ? "tile-when is-fresh" : "tile-when"}>{fresh ? "חדש" : ago}</span>
         </span>
         <span className="tile-title">{c.title}</span>
         <span className="tile-hook">{c.hook}</span>

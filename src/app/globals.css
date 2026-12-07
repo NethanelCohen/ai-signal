@@ -201,7 +201,7 @@ kbd {
 .header-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start; /* RTL: brand sits on the right */
   gap: 0.75rem;
   flex-wrap: wrap;
   padding-block: 0.55rem;
@@ -224,10 +224,9 @@ kbd {
   width: 30px;
   height: 30px;
   border-radius: 10px;
-  background: var(--signal);
+  background: #000;
   color: #fff;
   font-size: 0.9rem;
-  box-shadow: 0 0 18px rgba(91, 61, 245, 0.23);
 }
 
 .nav-list {
@@ -2618,4 +2617,247 @@ button.need-chip {
 .pills.view-toggle button[aria-pressed="false"] {
   background: var(--surface);
   color: var(--text);
+}
+
+/* v5: header, board head, square tiles */
+.board-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block: 1.4rem 0.6rem;
+}
+.board-head h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 4.5vw, 2.4rem);
+}
+.tiles.is-grid {
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+}
+.tiles.is-grid .tile-link {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  padding: 1rem;
+  gap: 0.45rem;
+}
+.tiles.is-grid .tile-title {
+  font-size: 1.08rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.tiles.is-grid .tile-hook {
+  font-size: 0.86rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.tiles.is-grid .tile-where {
+  display: none;
+}
+.tiles.is-grid .tile-foot {
+  justify-content: flex-end;
+  margin-top: auto;
+}
+.tiles.is-grid .tile-link {
+  background: linear-gradient(180deg, var(--surface) 55%, var(--tint));
+}
+@media (max-width: 640px) {
+  .tiles.is-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+  .tiles.is-grid .tile-link {
+    padding: 0.75rem;
+    border-radius: 18px;
+  }
+  .tiles.is-grid .tile-title {
+    font-size: 0.95rem;
+    -webkit-line-clamp: 4;
+  }
+  .tiles.is-grid .tile-hook {
+    display: none;
+  }
+  .tiles.is-grid .cat {
+    font-size: 0.72rem;
+    padding: 0.15rem 0.5rem;
+  }
+  .tiles.is-grid .tile-go {
+    font-size: 0.82rem;
+    padding: 0.3rem 0.7rem;
+  }
+}
+
+/* "ננסה יחד" task carousel */
+.carousel {
+  display: grid;
+  gap: 0.8rem;
+}
+.carousel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+.carousel-dots {
+  display: flex;
+  gap: 0.4rem;
+}
+.carousel-dots button {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 999px;
+  border: 0;
+  background: var(--border-strong);
+  cursor: pointer;
+  transition:
+    width 0.25s var(--ease),
+    background 0.25s var(--ease);
+}
+.carousel-dots button.is-done {
+  background: var(--ok);
+}
+.carousel-dots button[aria-selected="true"] {
+  width: 26px;
+  background: var(--ink, var(--accent));
+}
+.carousel-viewport {
+  overflow: hidden;
+  border-radius: 20px;
+}
+.carousel-track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: stretch;
+  transform: translateX(calc(var(--at, 0) * 100%));
+  transition: transform 0.45s var(--ease);
+}
+[dir="ltr"] .carousel-track {
+  transform: translateX(calc(var(--at, 0) * -100%));
+}
+.task-card {
+  flex: 0 0 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 1.3rem;
+  border-radius: 20px;
+  background: var(--tint, var(--surface-2));
+  min-height: 260px;
+}
+.task-card[aria-hidden="true"] {
+  opacity: 0.35;
+}
+.task-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.task-num {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink, var(--accent));
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+.task-card.is-done .task-num,
+.task-finish.is-finished .task-num {
+  background: var(--ok);
+  color: #fff;
+}
+.task-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ok);
+  background: #fff;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+}
+.task-title {
+  margin: 0;
+  font-size: 1.3rem;
+  color: var(--text);
+}
+.task-detail {
+  margin: 0;
+  color: #44444e;
+}
+.task-prompt {
+  width: 100%;
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+}
+.task-prompt pre {
+  margin: 0;
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  background: #fff;
+  white-space: pre-wrap;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.task-card .btn-ghost {
+  background: #fff;
+}
+.task-actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  width: 100%;
+}
+.task-back {
+  margin-inline-start: auto;
+  color: var(--muted);
+}
+.task-finish.is-finished {
+  background: var(--ok-bg);
+}
+@media (max-width: 640px) {
+  .task-card {
+    padding: 1rem;
+    min-height: 240px;
+  }
+  .task-title {
+    font-size: 1.15rem;
+  }
+}
+.tiles.is-grid .tile-hook {
+  flex: none;
+  -webkit-line-clamp: 2;
+}
+.carousel-dots button {
+  min-height: 0;
+  min-width: 0;
+  height: 10px;
+  flex: none;
+}
+/* squares: chip, title, go — the hook shows in the rows view */
+.tiles.is-grid .tile-hook {
+  display: none;
+}
+.tiles.is-grid .tile-title {
+  flex: none;
+  font-size: 1.22rem;
+  -webkit-line-clamp: 4;
+}
+@media (max-width: 640px) {
+  .tiles.is-grid .tile-title {
+    font-size: 1rem;
+  }
 }

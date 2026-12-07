@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { NavLinks } from "@/components/NavLinks";
 import { FooterStatus } from "@/components/FooterStatus";
 import "./globals.css";
 
@@ -10,7 +9,7 @@ export const metadata: Metadata = {
   description: "מה חדש השבוע ב־AI, מדריכים מעשיים מאומתים, דירוג כלים לפי משימה וארכיון מלא — בעברית.",
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0f172a" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#faf9f6" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -27,7 +26,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </span>
               <span dir="ltr">AI Signal</span>
             </Link>
-            <NavLinks />
           </div>
         </header>
         <main id="main" className="container" tabIndex={-1}>
