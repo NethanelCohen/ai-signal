@@ -9,10 +9,11 @@ import { recordActivity, trackOpen } from "@/lib/client-store";
 type Ctx = { task?: { id: string; name: string } | null };
 
 /** The single primary action of a tool. Records local history and the anonymous open count. */
-export function ToolAction({ tool, task }: { tool: Pick<ToolLite, "slug" | "name" | "cta" | "prompt"> } & Ctx) {
+export function ToolAction({ tool, task, record = true }: { tool: Pick<ToolLite, "slug" | "name" | "cta" | "prompt">; record?: boolean } & Ctx) {
   const a = primaryAction(tool);
   const done = () => {
     trackOpen(tool.slug);
+    if (!record) return;
     recordActivity(
       task
         ? { slug: tool.slug, tool: tool.name, kind: "pick", title: task.name, href: `/do/${task.id}#rec-${tool.slug}` }

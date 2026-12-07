@@ -1,67 +1,621 @@
 [
   {
-    "id": "summarize-pdf", "name": "לסכם PDF", "category": "productivity", "icon": "doc", "featured": true, "sort_order": 10,
+    "id": "summarize-pdf",
+    "name": "לסכם PDF",
+    "category": "productivity",
+    "icon": "doc",
+    "featured": true,
+    "sort_order": 10,
     "description": "לקבל סיכום קצר ומדויק של מסמך ארוך, עם הפניה לעמודים.",
-    "keywords": ["סיכום", "לסכם", "pdf", "מסמך", "דוח", "מאמר", "קובץ", "תקציר", "summarize", "summary", "document"],
+    "keywords": [
+      "סיכום",
+      "לסכם",
+      "pdf",
+      "מסמך",
+      "דוח",
+      "מאמר",
+      "קובץ",
+      "תקציר",
+      "summarize",
+      "summary",
+      "document"
+    ],
     "picks": [
-      { "topic": "gemini-notebook", "why": "חינמי, ומחזיר תשובות שמעוגנות רק במסמכים שהעליתם עם הפניה לקטע — מתאים גם לכמה קבצים יחד." },
-      { "topic": "claude-app", "why": "מקבל PDF עד 1000 עמודים ומבין גם גרפים וטבלאות במסמכים של עד 100 עמודים. יש מסלול חינמי." },
-      { "topic": "chatgpt", "why": "אם כבר יש לכם חשבון — העלאת קובץ אפשרית גם במסלול החינמי, במכסה מוגבלת." }
-    ]
+      {
+        "topic": "gemini-notebook",
+        "why": "חינמי, ומחזיר תשובות שמעוגנות רק במסמכים שהעליתם עם הפניה לקטע — מתאים גם לכמה קבצים יחד."
+      },
+      {
+        "topic": "claude-app",
+        "why": "מקבל PDF עד 1000 עמודים ומבין גם גרפים וטבלאות במסמכים של עד 100 עמודים. יש מסלול חינמי."
+      },
+      {
+        "topic": "chatgpt",
+        "why": "אם כבר יש לכם חשבון — העלאת קובץ אפשרית גם במסלול החינמי, במכסה מוגבלת."
+      }
+    ],
+    "plan": {
+      "outcome": "סיכום קצר של המסמך עם מספר עמוד לכל נקודה, ותשובות לשאלות ההמשך שלכם.",
+      "question": {
+        "text": "באיזה חשבון נוח לכם להשתמש?",
+        "options": [
+          {
+            "id": "google",
+            "label": "Google",
+            "route": "gemini-notebook"
+          },
+          {
+            "id": "claude",
+            "label": "Claude",
+            "route": "claude-app"
+          },
+          {
+            "id": "chatgpt",
+            "label": "ChatGPT",
+            "route": "chatgpt"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "בדקו מה אתם מעלים",
+          "detail": "הקובץ יישלח לשירות שבחרתם. אם יש בו מידע אישי או סודי, הסירו אותו לפני ההעלאה."
+        },
+        {
+          "title": "פתחו את הכלי והתחברו",
+          "action": {
+            "kind": "tool"
+          }
+        },
+        {
+          "title": "צרו מחברת והוסיפו את ה־PDF כמקור",
+          "only": [
+            "google"
+          ]
+        },
+        {
+          "title": "צרפו את ה־PDF לשיחה חדשה",
+          "detail": "סמל המהדק ליד שדה הכתיבה.",
+          "only": [
+            "claude",
+            "chatgpt"
+          ]
+        },
+        {
+          "title": "הדביקו את הפרומפט ושלחו",
+          "action": {
+            "kind": "copy",
+            "text": "סכם את המסמך המצורף בעברית: (1) 5–7 נקודות עיקריות, עם מספר עמוד לכל נקודה; (2) מספרים ותאריכים חשובים; (3) מה חסר או לא ברור במסמך. אל תוסיף מידע שלא מופיע במסמך."
+          }
+        },
+        {
+          "title": "בדקו שתי נקודות מול המסמך",
+          "detail": "פתחו את העמודים שצוינו וודאו שהנקודה באמת מופיעה שם."
+        },
+        {
+          "title": "שאלו שאלת המשך",
+          "detail": "למשל: \"מה ההמלצות בפרק 3?\" או \"נסח מייל קצר שמסכם את זה למנהל\"."
+        }
+      ],
+      "done_when": "יש לכם סיכום שכל נקודה בו מפנה לעמוד, ובדקתם לפחות שתי נקודות מול המקור."
+    }
   },
   {
-    "id": "meeting-to-tasks", "name": "להפוך פגישה לרשימת משימות", "category": "productivity", "icon": "meeting", "featured": true, "sort_order": 20,
+    "id": "meeting-to-tasks",
+    "name": "להפוך פגישה לרשימת משימות",
+    "category": "productivity",
+    "icon": "meeting",
+    "featured": true,
+    "sort_order": 20,
     "description": "מתמלול או מהערות — לטבלת משימות עם אחראי ותאריך יעד.",
-    "keywords": ["פגישה", "ישיבה", "משימות", "תמלול", "סיכום פגישה", "פרוטוקול", "action items", "meeting", "todo"],
+    "keywords": [
+      "פגישה",
+      "ישיבה",
+      "משימות",
+      "תמלול",
+      "סיכום פגישה",
+      "פרוטוקול",
+      "action items",
+      "meeting",
+      "todo"
+    ],
     "picks": [
-      { "topic": "meeting-action-items", "why": "פרומפט מוכן שמחייב ציטוט מהתמלול לכל משימה, כדי שלא יומצאו משימות. עובד בחינם." },
-      { "topic": "claude-app", "why": "מסלול חינמי, אפשר לצרף קובץ תמלול ישירות לצ׳אט.", "prompt": "להלן תמלול פגישה. הפק בעברית: (1) טבלת משימות עם העמודות: משימה, אחראי, תאריך יעד, ציטוט מהתמלול שמבסס אותה; (2) החלטות שהתקבלו; (3) שאלות פתוחות. אם אחראי או תאריך לא נאמרו — כתוב \"לא צוין\". אל תמציא משימות." },
-      { "topic": "chatgpt", "why": "חלופה חינמית אם כבר עובדים עם ChatGPT.", "prompt": "להלן תמלול פגישה. הפק בעברית: (1) טבלת משימות עם העמודות: משימה, אחראי, תאריך יעד, ציטוט מהתמלול שמבסס אותה; (2) החלטות שהתקבלו; (3) שאלות פתוחות. אם אחראי או תאריך לא נאמרו — כתוב \"לא צוין\". אל תמציא משימות." }
-    ]
+      {
+        "topic": "meeting-action-items",
+        "why": "פרומפט מוכן שמחייב ציטוט מהתמלול לכל משימה, כדי שלא יומצאו משימות. עובד בחינם."
+      },
+      {
+        "topic": "claude-app",
+        "why": "מסלול חינמי, אפשר לצרף קובץ תמלול ישירות לצ׳אט.",
+        "prompt": "להלן תמלול פגישה. הפק בעברית: (1) טבלת משימות עם העמודות: משימה, אחראי, תאריך יעד, ציטוט מהתמלול שמבסס אותה; (2) החלטות שהתקבלו; (3) שאלות פתוחות. אם אחראי או תאריך לא נאמרו — כתוב \"לא צוין\". אל תמציא משימות."
+      },
+      {
+        "topic": "chatgpt",
+        "why": "חלופה חינמית אם כבר עובדים עם ChatGPT.",
+        "prompt": "להלן תמלול פגישה. הפק בעברית: (1) טבלת משימות עם העמודות: משימה, אחראי, תאריך יעד, ציטוט מהתמלול שמבסס אותה; (2) החלטות שהתקבלו; (3) שאלות פתוחות. אם אחראי או תאריך לא נאמרו — כתוב \"לא צוין\". אל תמציא משימות."
+      }
+    ],
+    "plan": {
+      "outcome": "טבלת משימות עם אחראי ותאריך יעד, החלטות ושאלות פתוחות, מוכנה לשליחה לצוות.",
+      "question": {
+        "text": "באיזה צ׳אט אתם משתמשים?",
+        "options": [
+          {
+            "id": "claude",
+            "label": "Claude",
+            "route": "claude-app"
+          },
+          {
+            "id": "chatgpt",
+            "label": "ChatGPT",
+            "route": "chatgpt"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "הכינו את התמלול או ההערות",
+          "detail": "ייצאו תמלול מ־Zoom, ‏Teams או Meet, או הדביקו הערות. הסירו פרטים רגישים שלא נחוצים."
+        },
+        {
+          "title": "העתיקו את הפרומפט",
+          "action": {
+            "kind": "copy",
+            "text": "להלן תמלול פגישה. הפק בעברית: (1) טבלת משימות עם העמודות: משימה, אחראי, תאריך יעד, ציטוט מהתמלול שמבסס אותה; (2) החלטות שהתקבלו; (3) שאלות פתוחות. אם אחראי או תאריך לא נאמרו — כתוב \"לא צוין\". אל תמציא משימות.\n\n[הדביקו כאן את התמלול]"
+          }
+        },
+        {
+          "title": "פתחו את הצ׳אט",
+          "action": {
+            "kind": "tool"
+          }
+        },
+        {
+          "title": "הדביקו, החליפו את השורה האחרונה בתמלול ושלחו"
+        },
+        {
+          "title": "עברו על הטבלה",
+          "detail": "לכל משימה יש ציטוט מהפגישה. מחקו משימה בלי ציטוט ותקנו אחראי או תאריך."
+        },
+        {
+          "title": "שלחו לצוות",
+          "detail": "בקשו: \"נסח הודעת סיכום קצרה לצוות עם הטבלה\" והעתיקו למייל או לצ׳אט הצוות."
+        }
+      ],
+      "done_when": "לכל משימה בטבלה יש אחראי (או \"לא צוין\"), תאריך וציטוט מהפגישה."
+    }
   },
   {
-    "id": "write-tests", "name": "לכתוב בדיקות לקוד", "category": "coding", "icon": "test", "featured": true, "sort_order": 30,
+    "id": "write-tests",
+    "name": "לכתוב בדיקות לקוד",
+    "category": "coding",
+    "icon": "test",
+    "featured": true,
+    "sort_order": 30,
     "description": "בדיקות יחידה לקוד קיים, שרצות ומכסות מקרי קצה.",
-    "keywords": ["בדיקות", "טסטים", "test", "tests", "unit test", "בדיקות יחידה", "qa", "כיסוי"],
+    "keywords": [
+      "בדיקות",
+      "טסטים",
+      "test",
+      "tests",
+      "unit test",
+      "בדיקות יחידה",
+      "qa",
+      "כיסוי"
+    ],
     "picks": [
-      { "topic": "claude-code", "why": "כותב את הבדיקות, מריץ אותן ומתקן כשלים בעצמו — מתאים למודול שלם. דורש מנוי.", "prompt": "write tests for the auth module, run them, and fix any failures" },
-      { "topic": "github-copilot", "why": "בתוך העורך, עם מסלול Free — הכי מהיר לבדיקות לפונקציה אחת." },
-      { "topic": "codex-cli", "why": "חלופה בטרמינל למי שיש תוכנית ChatGPT בתשלום." }
-    ]
+      {
+        "topic": "claude-code",
+        "why": "כותב את הבדיקות, מריץ אותן ומתקן כשלים בעצמו — מתאים למודול שלם. דורש מנוי.",
+        "prompt": "write tests for the auth module, run them, and fix any failures"
+      },
+      {
+        "topic": "github-copilot",
+        "why": "בתוך העורך, עם מסלול Free — הכי מהיר לבדיקות לפונקציה אחת."
+      },
+      {
+        "topic": "codex-cli",
+        "why": "חלופה בטרמינל למי שיש תוכנית ChatGPT בתשלום."
+      }
+    ],
+    "plan": {
+      "outcome": "בדיקות יחידה שרצות, עוברות, ונכשלות כשמכניסים באג.",
+      "question": {
+        "text": "איפה אתם כותבים קוד?",
+        "options": [
+          {
+            "id": "editor",
+            "label": "בעורך (VS Code או JetBrains)",
+            "route": "github-copilot"
+          },
+          {
+            "id": "claude",
+            "label": "בטרמינל, עם מנוי Claude",
+            "route": "claude-code"
+          },
+          {
+            "id": "codex",
+            "label": "בטרמינל, עם ChatGPT בתשלום",
+            "route": "codex-cli"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "בחרו יחידה אחת לבדיקה",
+          "detail": "פונקציה או מודול אחד עם התנהגות ברורה. מתחילים קטן."
+        },
+        {
+          "title": "התקינו את הכלי",
+          "action": {
+            "kind": "tool"
+          }
+        },
+        {
+          "title": "בקשו את הבדיקות",
+          "action": {
+            "kind": "copy",
+            "text": "כתוב בדיקות יחידה ל־[שם הפונקציה או המודול] עם מסגרת הבדיקות שכבר קיימת בפרויקט. כסה מקרה רגיל, מקרי קצה וקלט שגוי. אל תשנה את קוד המקור. בסוף הרץ את הבדיקות ודווח מה עבר ומה נכשל."
+          }
+        },
+        {
+          "title": "הריצו את הבדיקות",
+          "detail": "בפקודה הרגילה של הפרויקט, למשל npm test או pytest. בקשו תיקון לכל כשל."
+        },
+        {
+          "title": "ודאו שהבדיקה תופסת באג",
+          "detail": "שנו זמנית שורה בקוד ובדקו שלפחות בדיקה אחת נכשלת. אחר כך החזירו את השינוי."
+        },
+        {
+          "title": "שמרו ב־commit נפרד",
+          "detail": "רק קובצי הבדיקות, עם הודעה שמתארת מה נבדק."
+        }
+      ],
+      "done_when": "הבדיקות רצות ועוברות, ולפחות אחת נכשלת כשמכניסים באג מכוון."
+    }
   },
   {
-    "id": "agentic-coding", "name": "להעביר משימת פיתוח לסוכן", "category": "coding", "icon": "code", "featured": false, "sort_order": 40,
+    "id": "agentic-coding",
+    "name": "להעביר משימת פיתוח לסוכן",
+    "category": "coding",
+    "icon": "code",
+    "featured": false,
+    "sort_order": 40,
     "description": "סוכן שקורא קוד, עורך קבצים, מריץ בדיקות ומחזיר שינוי מוכן.",
-    "keywords": ["סוכן", "באג", "פיצ׳ר", "פיתוח", "קוד", "agent", "refactor", "ריפקטור"],
+    "keywords": [
+      "סוכן",
+      "באג",
+      "פיצ׳ר",
+      "פיתוח",
+      "קוד",
+      "agent",
+      "refactor",
+      "ריפקטור"
+    ],
     "picks": [
-      { "topic": "claude-code", "why": "מכסה את כל מחזור המשימה במאגר, מקומית או בענן, עד commit או pull request." },
-      { "topic": "codex-cli", "why": "סוכן טרמינל עם התחברות דרך תוכנית ChatGPT קיימת." },
-      { "topic": "copilot-cloud-agent", "why": "עובד ברקע בענן ב־GitHub ומחזיר pull request, בלי התקנה מקומית." }
-    ]
+      {
+        "topic": "claude-code",
+        "why": "מכסה את כל מחזור המשימה במאגר, מקומית או בענן, עד commit או pull request."
+      },
+      {
+        "topic": "codex-cli",
+        "why": "סוכן טרמינל עם התחברות דרך תוכנית ChatGPT קיימת."
+      },
+      {
+        "topic": "copilot-cloud-agent",
+        "why": "עובד ברקע בענן ב־GitHub ומחזיר pull request, בלי התקנה מקומית."
+      }
+    ],
+    "plan": {
+      "outcome": "שינוי קוד אחד שהסוכן ביצע, עבר את הסקירה שלכם והבדיקות עוברות עליו.",
+      "question": {
+        "text": "איפה הקוד ואיזה מנוי יש לכם?",
+        "options": [
+          {
+            "id": "claude",
+            "label": "במחשב, עם מנוי Claude",
+            "route": "claude-code"
+          },
+          {
+            "id": "codex",
+            "label": "במחשב, עם ChatGPT בתשלום",
+            "route": "codex-cli"
+          },
+          {
+            "id": "cloud",
+            "label": "ב־GitHub, עם Copilot בתשלום",
+            "route": "copilot-cloud-agent"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "נסחו משימה אחת ברורה",
+          "detail": "מה צריך לקרות, איפה בקוד, ואיך יודעים שזה עובד."
+        },
+        {
+          "title": "הכינו את המאגר",
+          "detail": "ענף חדש ב־git, ובדיקות שרצות לפני השינוי."
+        },
+        {
+          "title": "הגדירו את הסוכן",
+          "action": {
+            "kind": "tool"
+          }
+        },
+        {
+          "title": "תנו לו את המשימה",
+          "action": {
+            "kind": "copy",
+            "text": "המשימה: [תיאור]. לפני שאתה משנה קוד, תכנן בקצרה ושאל אם משהו לא ברור. אחרי השינוי הרץ את הבדיקות, תקן כשלים, וסכם מה שינית ולמה."
+          }
+        },
+        {
+          "title": "עברו על השינוי",
+          "detail": "קראו את ה־diff כמו סקירת קוד. בקשו תיקון אחד בכל פעם."
+        },
+        {
+          "title": "הריצו בדיקות ושמרו",
+          "detail": "אם הכול עובר, commit או pull request."
+        }
+      ],
+      "done_when": "השינוי עבר את הסקירה שלכם והבדיקות עוברות."
+    }
   },
   {
-    "id": "pr-review", "name": "סקירת קוד אוטומטית ב־Pull Request", "category": "automation", "icon": "review", "featured": false, "sort_order": 50,
+    "id": "pr-review",
+    "name": "סקירת קוד אוטומטית ב־Pull Request",
+    "category": "automation",
+    "icon": "review",
+    "featured": false,
+    "sort_order": 50,
     "description": "הערות AI אוטומטיות על כל pull request לפני הסקירה האנושית.",
-    "keywords": ["סקירת קוד", "code review", "pull request", "pr", "ביקורת קוד"],
+    "keywords": [
+      "סקירת קוד",
+      "code review",
+      "pull request",
+      "pr",
+      "ביקורת קוד"
+    ],
     "picks": [
-      { "topic": "ai-pr-review", "why": "Action רשמי עם workflow מוכן והרשאות כלים מפורשות. ההרצות מחויבות לפי שימוש ב־API." }
-    ]
+      {
+        "topic": "ai-pr-review",
+        "why": "Action רשמי עם workflow מוכן והרשאות כלים מפורשות. ההרצות מחויבות לפי שימוש ב־API."
+      }
+    ],
+    "plan": {
+      "outcome": "כל pull request חדש מקבל הערות סקירה אוטומטיות, עם תקרת הוצאה ידועה.",
+      "steps": [
+        {
+          "title": "ודאו שיש לכם הרשאת admin במאגר"
+        },
+        {
+          "title": "קבעו תקרת הוצאה ל־API",
+          "detail": "הסקירות מחויבות לפי שימוש ב־Claude API. הגדירו תקרה חודשית בחשבון לפני שמתחילים."
+        },
+        {
+          "title": "התקינו את אפליקציית GitHub",
+          "action": {
+            "kind": "copy",
+            "text": "/install-github-app",
+            "label": "העתק פקודה"
+          },
+          "detail": "הריצו בתוך Claude Code. הפקודה מתקינה את האפליקציה ומגדירה את הסוד."
+        },
+        {
+          "title": "הוסיפו את קובץ ה־workflow",
+          "action": {
+            "kind": "guide"
+          }
+        },
+        {
+          "title": "פתחו pull request קטן לבדיקה",
+          "detail": "ובדקו בלשונית Actions שה־job ירוק ושנוספה תגובת סקירה."
+        }
+      ],
+      "done_when": "pull request חדש מקבל תגובת סקירה אוטומטית, ויש תקרת הוצאה מוגדרת."
+    }
   },
   {
-    "id": "local-llm", "name": "להריץ מודל שפה על המחשב שלי", "category": "local-models", "icon": "chip", "featured": true, "sort_order": 60,
+    "id": "local-llm",
+    "name": "להריץ מודל שפה על המחשב שלי",
+    "category": "local-models",
+    "icon": "chip",
+    "featured": true,
+    "sort_order": 60,
     "description": "מודל שפה בלי לשלוח נתונים לשירות חיצוני.",
-    "keywords": ["מקומי", "אופליין", "פרטיות", "local", "offline", "llm", "מודל"],
+    "keywords": [
+      "מקומי",
+      "אופליין",
+      "פרטיות",
+      "local",
+      "offline",
+      "llm",
+      "מודל"
+    ],
     "picks": [
-      { "topic": "ollama", "why": "חינמי וקוד פתוח, התקנה בפקודה אחת ו־API מקומי. הנתונים לא יוצאים מהמחשב." }
-    ]
+      {
+        "topic": "ollama",
+        "why": "חינמי וקוד פתוח, התקנה בפקודה אחת ו־API מקומי. הנתונים לא יוצאים מהמחשב."
+      }
+    ],
+    "plan": {
+      "outcome": "מודל שפה שעונה לכם במחשב, בלי לשלוח נתונים לשירות חיצוני.",
+      "question": {
+        "text": "איזו מערכת הפעלה יש לכם?",
+        "options": [
+          {
+            "id": "unix",
+            "label": "macOS או Linux",
+            "route": "ollama"
+          },
+          {
+            "id": "windows",
+            "label": "Windows",
+            "route": "ollama"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "בדקו שיש מספיק זיכרון",
+          "detail": "מודל קטן מתאים לרוב המחשבים עם 8GB זיכרון ומעלה."
+        },
+        {
+          "title": "התקינו את Ollama",
+          "action": {
+            "kind": "copy",
+            "text": "curl -fsSL https://ollama.com/install.sh | sh",
+            "label": "העתק פקודה"
+          },
+          "detail": "הדביקו בטרמינל.",
+          "only": [
+            "unix"
+          ]
+        },
+        {
+          "title": "התקינו את Ollama",
+          "action": {
+            "kind": "copy",
+            "text": "irm https://ollama.com/install.ps1 | iex",
+            "label": "העתק פקודה"
+          },
+          "detail": "הדביקו ב־PowerShell.",
+          "only": [
+            "windows"
+          ]
+        },
+        {
+          "title": "הורידו והריצו מודל",
+          "action": {
+            "kind": "copy",
+            "text": "ollama run gemma4",
+            "label": "העתק פקודה"
+          }
+        },
+        {
+          "title": "שאלו שאלה",
+          "detail": "כתבו בטרמינל. אחרי ההורדה לא צריך אינטרנט."
+        },
+        {
+          "title": "חברו לאפליקציה (רשות)",
+          "detail": "ה־API המקומי זמין ב־localhost:11434.",
+          "action": {
+            "kind": "guide"
+          }
+        }
+      ],
+      "done_when": "המודל עונה בטרמינל, בלי חיבור לשירות חיצוני."
+    }
   },
   {
-    "id": "connect-tools", "name": "לחבר AI לכלים ולנתונים שלי", "category": "integration", "icon": "plug", "featured": false, "sort_order": 70,
+    "id": "connect-tools",
+    "name": "לחבר AI לכלים ולנתונים שלי",
+    "category": "integration",
+    "icon": "plug",
+    "featured": false,
+    "sort_order": 70,
     "description": "חיבור עוזר AI למערכות חיצוניות וקבלת פלט שקוד יכול לצרוך.",
-    "keywords": ["חיבור", "אינטגרציה", "mcp", "api", "json", "כלים", "נתונים"],
+    "keywords": [
+      "חיבור",
+      "אינטגרציה",
+      "mcp",
+      "api",
+      "json",
+      "כלים",
+      "נתונים"
+    ],
     "picks": [
-      { "topic": "mcp", "why": "תקן פתוח וחינמי שנתמך ב־Claude, ‏ChatGPT, ‏VS Code ו־Cursor." },
-      { "topic": "structured-outputs", "why": "כשצריך שהתשובה תהיה JSON תקין לקוד. דורש Claude API בתשלום לפי שימוש." }
-    ]
+      {
+        "topic": "mcp",
+        "why": "תקן פתוח וחינמי שנתמך ב־Claude, ‏ChatGPT, ‏VS Code ו־Cursor."
+      },
+      {
+        "topic": "structured-outputs",
+        "why": "כשצריך שהתשובה תהיה JSON תקין לקוד. דורש Claude API בתשלום לפי שימוש."
+      }
+    ],
+    "plan": {
+      "outcome": "עוזר AI שעובד עם המערכות שלכם, או קוד שמקבל תשובה כ־JSON תקין.",
+      "question": {
+        "text": "מה אתם רוצים לחבר?",
+        "options": [
+          {
+            "id": "mcp",
+            "label": "עוזר AI למערכת (Notion, GitHub ועוד)",
+            "route": "mcp"
+          },
+          {
+            "id": "json",
+            "label": "קוד שלי שצריך תשובה כ־JSON",
+            "route": "structured-outputs"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "בחרו את המערכת לחיבור",
+          "detail": "חפשו שרת MCP רשמי של השירות. הסוכן יקבל גישה לנתונים לפי ההרשאות שתאשרו.",
+          "only": [
+            "mcp"
+          ]
+        },
+        {
+          "title": "הוסיפו את השרת ל־Claude Code",
+          "action": {
+            "kind": "copy",
+            "text": "claude mcp add --transport http notion https://mcp.notion.com/mcp",
+            "label": "העתק פקודה"
+          },
+          "detail": "הדוגמה מחברת את Notion. החליפו בשם ובכתובת של השרת שבחרתם.",
+          "only": [
+            "mcp"
+          ]
+        },
+        {
+          "title": "התחברו ובדקו שהחיבור פעיל",
+          "action": {
+            "kind": "copy",
+            "text": "claude mcp list",
+            "label": "העתק פקודה"
+          },
+          "detail": "השרת צריך להופיע כ־Connected.",
+          "only": [
+            "mcp"
+          ]
+        },
+        {
+          "title": "בקשו משימה שמשתמשת בחיבור",
+          "detail": "למשל: \"חפש ב־Notion את מסמך האפיון האחרון וסכם אותו\".",
+          "only": [
+            "mcp"
+          ]
+        },
+        {
+          "title": "הגדירו את מבנה ה־JSON",
+          "detail": "רשמו את השדות שהקוד שלכם צריך ואת הסוג של כל אחד.",
+          "only": [
+            "json"
+          ]
+        },
+        {
+          "title": "קבעו תקרת הוצאה ל־API",
+          "detail": "Claude API מחויב לפי שימוש. הגדירו תקרה בחשבון.",
+          "only": [
+            "json"
+          ]
+        },
+        {
+          "title": "הריצו את הדוגמה",
+          "action": {
+            "kind": "guide"
+          },
+          "only": [
+            "json"
+          ]
+        }
+      ],
+      "done_when": "הכלי המחובר מחזיר תוצאות אמיתיות, או שהקוד מקבל JSON שעובר את הסכמה."
+    }
   }
 ]

@@ -211,8 +211,55 @@ export const taskSchema = z.object({
     )
     .min(1)
     .max(5),
+  /** End-to-end plan the site walks the user through. Steps never introduce new URLs: actions use the chosen tool. */
+  plan: z
+    .object({
+      outcome: z.string().min(10).max(160),
+      question: z
+        .object({
+          text: z.string().min(5).max(80),
+          options: z
+            .array(z.object({ id: z.string().regex(/^[a-z0-9-]+$/), label: z.string().min(2).max(60), route: z.string() }))
+            .min(2)
+            .max(4),
+        })
+        .optional(),
+      steps: z
+        .array(
+          z.object({
+            title: z.string().min(3).max(70),
+            detail: z.string().min(5).max(220).optional(),
+            action: z
+              .discriminatedUnion("kind", [
+                z.object({ kind: z.literal("tool") }),
+                z.object({ kind: z.literal("guide") }),
+                z.object({ kind: z.literal("copy"), text: z.string().min(10), label: z.string().max(30).optional() }),
+              ])
+              .optional(),
+            only: z.array(z.string()).optional(),
+          }),
+        )
+        .min(3)
+        .max(8),
+      done_when: z.string().min(10).max(220),
+    })
+    .superRefine((p, ctx) => {
+      const ids = new Set(p.question?.options.map((o) => o.id) ?? []);
+      p.steps.forEach((s, i) =>
+        s.only?.forEach((o) => {
+          if (!ids.has(o)) ctx.addIssue({ code: "custom", path: ["steps", i, "only"], message: `unknown option ${o}` });
+        }),
+      );
+    })
+    .optional(),
+}).superRefine((t, ctx) => {
+  const picks = new Set(t.picks.map((p) => p.topic));
+  t.plan?.question?.options.forEach((o, i) => {
+    if (!picks.has(o.route)) ctx.addIssue({ code: "custom", path: ["plan", "question", "options", i, "route"], message: `route ${o.route} is not one of the task's picks` });
+  });
 });
 export type TaskInput = z.infer<typeof taskSchema>;
+export type TaskPlan = NonNullable<TaskInput["plan"]>;
 export type TaskPick = TaskInput["picks"][number];
 
 export const scoringMethodSchema = z.object({

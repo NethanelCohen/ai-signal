@@ -1,6 +1,9 @@
 /** Client-safe tool directory types and pure helpers (search, top-5). No DB access here. */
 import { matchTasks, normalize } from "./task-match";
 
+/** sessionStorage key: idea typed on the dashboard, picked up by /idea. */
+export const IDEA_DRAFT_KEY = "ais:idea-draft";
+
 export type ToolCta = { kind: "open" | "setup" | "copy"; label: string; url: string };
 
 export type ToolLite = {
@@ -19,7 +22,48 @@ export type ToolLite = {
   best_score: number | null; // best editorial score across tasks
 };
 
-export type TaskLite = { id: string; name: string; description: string; keywords: string[]; featured: boolean; picks: { slug: string; why: string }[] };
+export type PlanStep = {
+  title: string;
+  detail?: string;
+  action?: { kind: "tool"; slug?: string } | { kind: "guide"; slug?: string } | { kind: "copy"; text: string; label?: string };
+  only?: string[];
+};
+export type TaskPlanLite = {
+  outcome: string;
+  question?: { text: string; options: { id: string; label: string; route: string }[] };
+  steps: PlanStep[];
+  done_when: string;
+};
+export type TaskLite = {
+  id: string;
+  name: string;
+  description: string;
+  keywords: string[];
+  featured: boolean;
+  picks: { slug: string; why: string }[];
+  plan: TaskPlanLite | null;
+};
+
+/** Steps that apply to the chosen option. */
+export function planSteps(plan: TaskPlanLite, optionId: string | null): PlanStep[] {
+  return plan.steps.filter((s) => !s.only || (optionId !== null && s.only.includes(optionId)));
+}
+
+/** Task search for the dashboard: up to `limit` tasks, best first. */
+export function searchTasks(query: string, tasks: TaskLite[], limit = 3): TaskLite[] {
+  return matchTasks(query, tasks)
+    .map((m) => m.task)
+    .slice(0, limit);
+}
+
+/** Direct tool-name hits only (no task expansion), for the "looking for a tool?" line. */
+export function searchToolNames(query: string, tools: ToolLite[], limit = 2): ToolLite[] {
+  const q = normalize(query);
+  if (q.length < 2) return [];
+  return tools
+    .filter((t) => [t.name, t.slug.replace(/-/g, " "), ...t.aliases].map(normalize).some((n) => n === q || n.startsWith(q) || n.split(" ").some((w) => w.startsWith(q))))
+    .slice(0, limit);
+}
 
 export type SearchHit = { tool: ToolLite; reason: string; task: { id: string; name: string } | null };
 

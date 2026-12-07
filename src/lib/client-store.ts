@@ -46,7 +46,7 @@ export function clearHistory() {
   safeSet(HISTORY_KEY, null);
   for (let i = window.localStorage.length - 1; i >= 0; i--) {
     const k = window.localStorage.key(i);
-    if (k?.startsWith("ais:steps:")) safeSet(k, null);
+    if (k?.startsWith("ais:steps:") || k?.startsWith("ais:plan:")) safeSet(k, null);
   }
   window.dispatchEvent(new Event(EVENT));
 }

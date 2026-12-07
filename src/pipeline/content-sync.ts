@@ -128,10 +128,11 @@ export async function syncContent(
 
   for (const raw of bundle.tasks) {
     const t = taskSchema.parse(raw);
-    await sql`insert into ais.tasks (id, name, category, description, icon, keywords, featured, picks, sort_order)
-      values (${t.id}, ${t.name}, ${t.category}, ${t.description}, ${t.icon}, ${t.keywords}, ${t.featured}, ${sql.json(t.picks)}, ${t.sort_order})
+    await sql`insert into ais.tasks (id, name, category, description, icon, keywords, featured, picks, sort_order, plan)
+      values (${t.id}, ${t.name}, ${t.category}, ${t.description}, ${t.icon}, ${t.keywords}, ${t.featured}, ${sql.json(t.picks)}, ${t.sort_order}, ${t.plan ? sql.json(t.plan) : null})
       on conflict (id) do update set name = excluded.name, category = excluded.category, description = excluded.description,
-        icon = excluded.icon, keywords = excluded.keywords, featured = excluded.featured, picks = excluded.picks, sort_order = excluded.sort_order`;
+        icon = excluded.icon, keywords = excluded.keywords, featured = excluded.featured, picks = excluded.picks, sort_order = excluded.sort_order,
+        plan = excluded.plan`;
   }
 
   const methods = bundle.scoring.map((m) => scoringMethodSchema.parse(m));

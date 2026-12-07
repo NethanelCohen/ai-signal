@@ -3,7 +3,7 @@ import { connection } from "next/server";
 import { readOnly } from "./db";
 import type { TopicContent, ScoreKey, TaskPick } from "./content-schema";
 import { rank, totalScore, type Scores, type Weights } from "./scoring";
-import type { TaskLite, ToolLite } from "./tools";
+import type { TaskLite, TaskPlanLite, ToolLite } from "./tools";
 
 export type UpdateRow = {
   id: string;
@@ -266,8 +266,8 @@ export const getDirectory = cache(async function getDirectory(): Promise<{ tools
       best_score: best.get(r.slug) ?? null,
     }));
     const published = new Set(tools.map((t) => t.slug));
-    const taskRows = await sql<{ id: string; name: string; description: string; keywords: string[]; featured: boolean; picks: TaskPick[] }[]>`
-      select id, name, description, keywords, featured, picks from ais.tasks order by sort_order, id`;
+    const taskRows = await sql<{ id: string; name: string; description: string; keywords: string[]; featured: boolean; picks: TaskPick[]; plan: TaskPlanLite | null }[]>`
+      select id, name, description, keywords, featured, picks, plan from ais.tasks order by sort_order, id`;
     const tasks: TaskLite[] = taskRows.map((t) => {
       const ranked = rankings.tasks.find((x) => x.id === t.id)?.tools ?? [];
       const order = (slug: string) => ranked.find((x) => x.slug === slug)?.rank ?? 999;
@@ -276,7 +276,7 @@ export const getDirectory = cache(async function getDirectory(): Promise<{ tools
         .map((p, i) => ({ slug: p.topic, why: p.why, i }))
         .sort((a, b) => order(a.slug) - order(b.slug) || a.i - b.i)
         .map(({ slug, why }) => ({ slug, why }));
-      return { id: t.id, name: t.name, description: t.description, keywords: t.keywords, featured: t.featured, picks };
+      return { id: t.id, name: t.name, description: t.description, keywords: t.keywords, featured: t.featured, picks, plan: t.plan };
     });
     return { tools, tasks };
   });

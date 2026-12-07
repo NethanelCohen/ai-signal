@@ -1746,7 +1746,8 @@ button.need-chip {
     border-color 0.2s var(--ease),
     background 0.2s var(--ease);
 }
-.seg button[aria-pressed="true"] {
+.seg button[aria-pressed="true"],
+.seg button[aria-checked="true"] {
   color: #0b1020;
   background: var(--signal);
   border-color: transparent;
@@ -1836,5 +1837,327 @@ button.need-chip {
   }
   .continue-item {
     flex-wrap: wrap;
+  }
+}
+
+/* task plan (ready + personal) */
+.plan {
+  display: grid;
+  gap: 1rem;
+}
+.plan-outcome {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  margin: 0;
+  font-size: 1.08rem;
+}
+.plan-outcome svg {
+  flex: none;
+  margin-top: 0.25rem;
+  color: var(--cyan);
+}
+.plan-q {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.plan-q legend {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.plan-tool {
+  margin: 0;
+}
+.plan-progress {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.plan-bar {
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  position: relative;
+  overflow: hidden;
+}
+.plan-bar::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--p, 0%);
+  background: var(--signal);
+  border-radius: inherit;
+  transition: width 0.4s var(--ease);
+}
+.plan-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.plan-steps li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.8rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  scroll-margin-top: 90px;
+  transition:
+    border-color 0.2s var(--ease),
+    opacity 0.2s var(--ease);
+}
+.plan-steps li.is-done {
+  opacity: 0.62;
+}
+.plan-steps li.is-done strong {
+  text-decoration: line-through;
+  text-decoration-color: var(--muted);
+}
+.plan-steps li:target,
+.plan-steps li.is-target {
+  border-color: var(--cyan);
+  box-shadow: var(--glow);
+}
+.plan-check {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  cursor: pointer;
+}
+.plan-check input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.plan-num {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+.plan-check input:checked + .plan-num {
+  background: var(--ok);
+  color: #06210f;
+  border-color: transparent;
+}
+.plan-check input:focus-visible + .plan-num {
+  box-shadow: var(--focus);
+}
+.plan-body {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.plan-body p {
+  margin: 0;
+}
+.plan-action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.3rem;
+}
+.plan-done {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border-strong);
+}
+.plan-done svg {
+  flex: none;
+  margin-top: 0.2rem;
+}
+.plan-done.is-finished {
+  border: 1px solid var(--ok);
+  background: var(--ok-bg);
+}
+.plan-others summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+.plan-others ul {
+  margin: 0.5rem 0 0;
+  padding-inline-start: 1.2rem;
+  display: grid;
+  gap: 0.3rem;
+}
+
+/* personal plan */
+.idea-page,
+.idea {
+  display: grid;
+  gap: 1.2rem;
+}
+.idea-form {
+  display: grid;
+  gap: 0.6rem;
+}
+.idea-label {
+  font-weight: 700;
+}
+.idea-form textarea,
+.key-panel input[type="password"],
+.key-panel select,
+.key-panel-select {
+  width: 100%;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface-solid);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.9rem;
+}
+.idea-form textarea {
+  resize: vertical;
+  min-height: 7rem;
+  line-height: 1.6;
+}
+.idea-form textarea:focus,
+.key-panel input:focus,
+.key-panel select:focus {
+  outline: none;
+  box-shadow: var(--focus);
+}
+.idea-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+.idea-error {
+  margin: 0;
+  color: var(--danger);
+}
+.key-panel {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.key-panel p {
+  margin: 0;
+}
+.key-panel .btn {
+  justify-self: start;
+}
+.key-panel select {
+  width: auto;
+  padding: 0.4rem 0.6rem;
+}
+.key-title {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0;
+  font-size: 1.08rem;
+}
+.key-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.check-line {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.key-panel details ul {
+  margin: 0.5rem 0 0;
+  padding-inline-start: 1.2rem;
+  display: grid;
+  gap: 0.3rem;
+}
+.key-panel summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+.idea-ready h2,
+.idea-saved h2 {
+  font-size: 1.05rem;
+  margin: 0 0 0.4rem;
+}
+.ready-list {
+  margin: 0;
+  padding-inline-start: 1.2rem;
+  display: grid;
+  gap: 0.35rem;
+}
+.ready-list .link-btn {
+  margin-inline-start: 0.6rem;
+}
+.idea-quote {
+  margin: -0.4rem 0 0.6rem;
+}
+.idea-foot {
+  margin-top: 1rem;
+}
+.personal-cta {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  width: 100%;
+  text-align: start;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border-strong);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.2s var(--ease),
+    background 0.2s var(--ease);
+}
+.personal-cta svg {
+  flex: none;
+  color: var(--violet);
+}
+.personal-cta:hover {
+  border-color: var(--violet);
+  background: var(--surface-2);
+}
+.personal-cta.is-main {
+  border-style: solid;
+  border-color: var(--violet);
+  box-shadow: var(--glow);
+}
+.empty-state {
+  display: grid;
+  gap: 0.8rem;
+  justify-items: start;
+}
+@media (max-width: 640px) {
+  .plan-steps li {
+    padding: 0.8rem;
+    gap: 0.6rem;
+  }
+  .key-row {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }

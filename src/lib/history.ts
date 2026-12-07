@@ -8,7 +8,7 @@ const MAX = 12;
 const RANK: Record<HistoryKind, number> = { opened: 0, guide: 1, pick: 2, step: 3 };
 
 export function isSafeHref(href: string) {
-  return /^\/(topics|do)\/[a-z0-9-]+(#[a-z0-9-]+)?$/.test(href);
+  return /^\/(topics|do|idea)\/[a-z0-9-]+(#[a-z0-9-]+)?$/.test(href);
 }
 
 /** One entry per tool: a newer event replaces it; within the same minute, the more specific context wins. */
