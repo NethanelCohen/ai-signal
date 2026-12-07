@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { usePathname } from "next/navigation";
 
 const LINKS = [
-  { href: "/", label: "דאשבורד", match: (p: string) => p === "/" || p.startsWith("/topics/") || p.startsWith("/do/") },
+  { href: "/", label: "דאשבורד", match: (p: string) => p === "/" || p.startsWith("/c/") || p.startsWith("/topics/") || p.startsWith("/do/") },
 ];
 
 function Nav({ pathname }: { pathname: string | null }) {

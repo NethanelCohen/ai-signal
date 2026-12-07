@@ -1,38 +1,28 @@
 "use client";
 
-import Link from "next/link";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
+import { CapTile } from "./CapTile";
 import { Icon } from "./Icon";
-import { Mark } from "./Mark";
-import { ToolAction } from "./ToolAction";
-import { PAGE_SIZE, filterBoard, isNew, type BoardFilter, type ToolLite } from "@/lib/tools";
+import { CAP_CATEGORIES, PAGE_SIZE, agoLabel, filterCapabilities, isFresh, type CapFilter, type Capability } from "@/lib/capabilities";
 
 type View = "grid" | "list";
 const VIEW_KEY = "ais:view";
-const FILTERS: { id: BoardFilter; label: string }[] = [
+const FILTERS: { id: CapFilter; label: string }[] = [
   { id: "all", label: "הכול" },
   { id: "new", label: "חדש השבוע" },
   { id: "free", label: "יש חינם" },
 ];
 
-/** The dashboard: practical AI capabilities, 10 at a time, filter + view toggle. Click opens the detail page. */
-export function CapabilityBoard({
-  tools,
-  categoryLabels,
-  initial,
-}: {
-  tools: ToolLite[];
-  categoryLabels: Record<string, string>;
-  initial: { q: string; filter: BoardFilter; category: string };
-}) {
+/** The dashboard: capabilities to try, 10 at a time, filters + view toggle. */
+export function CapabilityBoard({ caps, now, initial }: { caps: Capability[]; now: number; initial: { q: string; filter: CapFilter; category: string } }) {
   const [q, setQ] = useState(initial.q);
-  const [filter, setFilter] = useState<BoardFilter>(initial.filter);
+  const [filter, setFilter] = useState<CapFilter>(initial.filter);
   const [category, setCategory] = useState(initial.category);
   const [view, setView] = useState<View>("grid");
   const [limit, setLimit] = useState(PAGE_SIZE);
   const dq = useDeferredValue(q);
-  const categories = useMemo(() => [...new Set(tools.map((t) => t.category))].sort(), [tools]);
-  const shown = useMemo(() => filterBoard(tools, { q: dq, filter, category }), [tools, dq, filter, category]);
+  const categories = useMemo(() => [...new Set(caps.map((c) => c.category))], [caps]);
+  const shown = useMemo(() => filterCapabilities(caps, { q: dq, filter, category }, now), [caps, dq, filter, category, now]);
 
   useEffect(() => {
     try {
@@ -72,34 +62,32 @@ export function CapabilityBoard({
 
   return (
     <div className="board">
-      <div className="board-bar" role="search">
-        <label className="finder-box slim board-q">
-          <span className="finder-icon">
-            <Icon name="search" />
-          </span>
+      <div className="board-bar">
+        <label className="board-q">
+          <Icon name="search" size={18} />
           <span className="sr-only">חיפוש</span>
           <input type="search" value={q} onChange={(e) => reset(() => setQ(e.target.value))} placeholder="חיפוש" autoComplete="off" />
         </label>
-        <div className="seg" role="group" aria-label="סינון">
+        <div className="pills" role="group" aria-label="סינון">
           {FILTERS.map((f) => (
             <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => reset(() => setFilter(f.id))}>
               {f.label}
             </button>
           ))}
+          <label className="pill-select">
+            <span className="sr-only">תחום</span>
+            <select value={category} onChange={(e) => reset(() => setCategory(e.target.value))}>
+              <option value="">כל התחומים</option>
+              {categories.map((c) => (
+                <option key={c} value={c}>
+                  {CAP_CATEGORIES[c]}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
-        <label className="board-cat">
-          <span className="sr-only">תחום</span>
-          <select value={category} onChange={(e) => reset(() => setCategory(e.target.value))}>
-            <option value="">כל התחומים</option>
-            {categories.map((c) => (
-              <option key={c} value={c}>
-                {categoryLabels[c] ?? c}
-              </option>
-            ))}
-          </select>
-        </label>
-        <div className="seg view-toggle" role="group" aria-label="תצוגה">
-          <button type="button" aria-pressed={view === "grid"} onClick={() => changeView("grid")} aria-label="כרטיסים" title="כרטיסים">
+        <div className="pills view-toggle" role="group" aria-label="תצוגה">
+          <button type="button" aria-pressed={view === "grid"} onClick={() => changeView("grid")} aria-label="אריחים" title="אריחים">
             <span className="vt vt-grid" aria-hidden="true" />
           </button>
           <button type="button" aria-pressed={view === "list"} onClick={() => changeView("list")} aria-label="רשימה" title="רשימה">
@@ -109,7 +97,7 @@ export function CapabilityBoard({
       </div>
 
       <p className="sr-only" aria-live="polite">
-        {shown.length} תוצאות
+        {shown.length} יכולות
       </p>
 
       {shown.length === 0 ? (
@@ -120,23 +108,9 @@ export function CapabilityBoard({
           </button>
         </p>
       ) : (
-        <ul className={`board-items is-${view}`}>
-          {shown.slice(0, limit).map((t, i) => (
-            <li key={t.slug} className="cap" style={{ animationDelay: `${Math.min(i, 10) * 40}ms` }}>
-              <Link href={`/topics/${t.slug}`} className="cap-link">
-                <Mark tool={t} size={view === "grid" ? "lg" : "sm"} />
-                <span className="cap-text">
-                  <span className="cap-name">
-                    <bdi>{t.name}</bdi>
-                    {isNew(t) && <span className="badge-new">חדש</span>}
-                  </span>
-                  <span className="cap-line">{t.goal}</span>
-                </span>
-              </Link>
-              <div className="cap-act">
-                <ToolAction tool={t} />
-              </div>
-            </li>
+        <ul className={`tiles is-${view}`}>
+          {shown.slice(0, limit).map((c, i) => (
+            <CapTile key={c.slug} c={c} index={i} fresh={isFresh(c, now)} ago={agoLabel(c.added, now)} />
           ))}
         </ul>
       )}

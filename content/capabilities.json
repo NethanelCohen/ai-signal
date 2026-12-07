@@ -1,0 +1,848 @@
+[
+  {
+    "slug": "install-ai-app",
+    "title": "להפוך כלי שבניתם עם Claude לאפליקציה במחשב",
+    "hook": "מתארים כלי קטן, Claude בונה אותו, ובלחיצה הוא מותקן כאפליקציה עם אייקון וחלון משלו.",
+    "category": "build",
+    "added": "2026-12-07",
+    "why_now": "נפתח בבטא בתחילת דצמבר 2026: Artifacts אפשר להתקין כאפליקציות ל־Mac ול־Windows, עם התראות וקיצורי מקלדת.",
+    "where": [
+      {
+        "name": "Claude לדסקטופ",
+        "url": "https://claude.com/download",
+        "access": "free",
+        "note": "בטא, בכל התוכניות"
+      }
+    ],
+    "availability": "Claude ל־Mac ול־Windows, בכל התוכניות (בטא). לא בארגוני HIPAA.",
+    "uses": [
+      {
+        "title": "טיימר בשורת התפריטים",
+        "example": "טיימר פומודורו שמראה את הזמן בשורת התפריטים ושולח התראה בסוף כל סבב."
+      },
+      {
+        "title": "מעקב הוצאות",
+        "example": "מוסיפים הוצאה בשתי לחיצות ורואים סיכום חודשי לפי קטגוריה."
+      },
+      {
+        "title": "מחשבון לעבודה",
+        "example": "הצעת מחיר: שעות כפול תעריף, פלוס מע״מ, עם כפתור העתקה."
+      }
+    ],
+    "benefits": [
+      "בלי קוד, חתימה או מפתח API",
+      "מתעדכן לבד כשמשנים את ה־Artifact",
+      "התראות, קיצורי מקלדת וחלון 'תמיד למעלה'"
+    ],
+    "limits": [
+      "צריך חיבור לאינטרנט וחשבון Claude מחובר",
+      "פניות של האפליקציה ל־Claude נספרות במכסת התוכנית",
+      "אל תתנו 'גישה מלאה למחשב' לאפליקציה שלא אתם בניתם"
+    ],
+    "guide": {
+      "time": "10 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "עדכנו את Claude לדסקטופ",
+          "action": {
+            "kind": "open",
+            "url": "https://claude.com/download",
+            "label": "הורדת Claude"
+          }
+        },
+        {
+          "title": "בקשו מ־Claude לבנות את הכלי",
+          "detail": "הדביקו את הפרומפט ובדקו שהכלי עובד בתוך ה־Artifact.",
+          "action": {
+            "kind": "copy",
+            "text": "בנה לי טיימר פומודורו פשוט: 25 דקות עבודה, 5 דקות הפסקה, כפתורי התחל ועצור, ספירת סבבים להיום והתראה בסוף כל סבב. עיצוב נקי בעברית."
+          }
+        },
+        {
+          "title": "לחצו Install as app",
+          "detail": "הכפתור מופיע ב־Artifact, או בתפריט Share."
+        },
+        {
+          "title": "בחרו הרשאות",
+          "detail": "התחילו בברירת המחדל. הוסיפו התראות או קיצורי מקלדת רק אם צריך."
+        },
+        {
+          "title": "שפרו בשיחה",
+          "detail": "בקשו שינוי. האפליקציה תתעדכן, ו־Claude יבקש לאשר את ההרשאות שוב."
+        }
+      ],
+      "done_when": "האפליקציה נפתחת מהאייקון שלה, בחלון נפרד מ־Claude."
+    },
+    "sources": [
+      {
+        "title": "Install an artifact as an app — Claude",
+        "url": "https://claude.com/resources/articles/install-as-app",
+        "checked": "2026-12-07"
+      }
+    ],
+    "keywords": [
+      "install as app",
+      "artifact",
+      "claude desktop app"
+    ]
+  },
+  {
+    "slug": "ai-background-tasks",
+    "title": "משימות רקע שה־AI מבצע בשבילכם",
+    "hook": "נותנים ל־Gemini משימה חוזרת, כמו מעקב מחירים או סיכום ניוזלטרים, והוא עובד ברקע ומעדכן.",
+    "category": "agents",
+    "added": "2026-12-07",
+    "why_now": "ב־2 בדצמבר 2026 Google פתחה את Gemini Tasks בחינם ב־190 מדינות.",
+    "where": [
+      {
+        "name": "Gemini",
+        "url": "https://gemini.google.com",
+        "access": "free",
+        "note": "עד 15 משימות במקביל"
+      }
+    ],
+    "availability": "חינם ב־190 מדינות, לא באירופה. זמינות בישראל טרם אומתה. שיחות ותשלומים בשמכם רק בארה״ב.",
+    "uses": [
+      {
+        "title": "מעקב מחירי טיסות",
+        "example": "עקוב אחרי טיסות מתל אביב לאתונה ב־10 עד 14 במרץ, ותתריע אם יש מתחת ל־800 ש״ח."
+      },
+      {
+        "title": "תיבת מייל נקייה",
+        "example": "כל בוקר: סכם את הניוזלטרים מאתמול בנקודות והעבר אותם לארכיון."
+      },
+      {
+        "title": "מחקר שמגיע כקובץ",
+        "example": "אסוף 10 מקורות על מחירי מערכות סולאריות לבית והכן גיליון השוואה."
+      }
+    ],
+    "benefits": [
+      "ממשיך לרוץ כשהאפליקציה סגורה, ושולח התראות",
+      "מחזיר תוצרים כמסמך, גיליון או מצגת",
+      "אפשר להשהות ולחדש בלשונית Scheduled"
+    ],
+    "limits": [
+      "לא זמין באירופה בשלב זה",
+      "בדקו כל פעולה שנוגעת בכסף או בשליחת הודעות",
+      "הדרך להתחיל מבוססת על דיווחים, לא על מדריך רשמי"
+    ],
+    "guide": {
+      "time": "5 דקות",
+      "basis": "reported",
+      "steps": [
+        {
+          "title": "פתחו את Gemini",
+          "action": {
+            "kind": "open",
+            "url": "https://gemini.google.com",
+            "label": "פתח את Gemini"
+          }
+        },
+        {
+          "title": "בחרו Task ליד Chat",
+          "detail": "האפשרות מופיעה ליד תיבת הכתיבה. אם היא חסרה, הפיצ'ר עוד לא הגיע לחשבון."
+        },
+        {
+          "title": "תארו את המשימה",
+          "action": {
+            "kind": "copy",
+            "text": "עקוב כל יום אחרי מחירי טיסות מתל אביב לאתונה בתאריכים 10–14 במרץ, ותתריע לי אם יש טיסה ישירה הלוך־חזור מתחת ל־800 ש״ח."
+          }
+        },
+        {
+          "title": "עקבו בלשונית Scheduled",
+          "detail": "שם רואים את המשימה, משהים או מחדשים."
+        }
+      ],
+      "done_when": "הגיעה ההתראה או הקובץ הראשון מהמשימה."
+    },
+    "sources": [
+      {
+        "title": "Gemini Tasks is now free in 190 countries — 9to5Google",
+        "url": "https://9to5google.com/2026/12/02/gemini-tasks-free-world/",
+        "checked": "2026-12-07"
+      }
+    ],
+    "keywords": [
+      "gemini tasks",
+      "gemini spark",
+      "background task"
+    ]
+  },
+  {
+    "slug": "always-on-agent",
+    "title": "סוכן שממשיך לעבוד אחרי שסגרתם את הצ'אט",
+    "hook": "Dots ב־ChatGPT מקבל מחשב וירטואלי משלו, זוכר את ההעדפות שלכם ומטפל במשימות מתמשכות.",
+    "category": "agents",
+    "added": "2026-12-07",
+    "why_now": "ב־2 בדצמבר 2026 OpenAI התחילה לפתוח את Dots למנויי ChatGPT Plus.",
+    "where": [
+      {
+        "name": "ChatGPT",
+        "url": "https://chatgpt.com",
+        "access": "paid",
+        "note": "Plus, נפתח בהדרגה"
+      }
+    ],
+    "availability": "ChatGPT Plus, בפריסה הדרגתית. דווח גם על אירופה, בריטניה ושווייץ. זמינות בישראל טרם אומתה.",
+    "uses": [
+      {
+        "title": "מעקב אחרי שינויים",
+        "example": "עקוב אחרי דף ההרשמה לקורס ותעדכן אותי ברגע שנפתחים מקומות."
+      },
+      {
+        "title": "ירידת מחיר",
+        "example": "עקוב אחרי המחיר של מוצר בשלוש חנויות ותעדכן כשהוא יורד מתחת לסכום שקבעתי."
+      },
+      {
+        "title": "טיוטות קבועות",
+        "example": "כל יום ראשון הכן טיוטת מייל עם סיכום השבוע מהיומן שלי."
+      }
+    ],
+    "benefits": [
+      "ממשיך בין שיחות ומדווח בעצמו",
+      "מתחבר לאלפי תוספים, כמו Gmail ו־Slack",
+      "לוח פעילות שבו רואים ועוצרים כל משימה"
+    ],
+    "limits": [
+      "רכישות דרך Wallet רק בארה״ב",
+      "כניסה לאתרים עם סיסמה שמורה רק באישור שלכם",
+      "חלק מהיכולות, כמו כתובת מייל לסוכן, עוד לא זמינות"
+    ],
+    "guide": {
+      "time": "5 דקות",
+      "basis": "reported",
+      "steps": [
+        {
+          "title": "פתחו את ChatGPT",
+          "detail": "באפליקציה לנייד יש לשונית Dots שאפשר להצמיד.",
+          "action": {
+            "kind": "open",
+            "url": "https://chatgpt.com",
+            "label": "פתח את ChatGPT"
+          }
+        },
+        {
+          "title": "תנו משימה מתמשכת",
+          "action": {
+            "kind": "copy",
+            "text": "עקוב אחרי הדף הזה פעם ביום ותעדכן אותי רק כשמשהו בו משתנה: <הדביקו קישור>"
+          }
+        },
+        {
+          "title": "אשרו רק את מה שצריך",
+          "detail": "כשהסוכן מבקש גישה לחשבון או לאתר, אשרו רק את מה שהמשימה דורשת."
+        },
+        {
+          "title": "עקבו בלוח הפעילות",
+          "detail": "שם רואים מה רץ, ושם עוצרים."
+        }
+      ],
+      "done_when": "הסוכן שלח עדכון ראשון בלי שפתחתם שיחה."
+    },
+    "sources": [
+      {
+        "title": "OpenAI rolls out Dots agent to ChatGPT Plus — TechCrunch",
+        "url": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/",
+        "checked": "2026-12-07"
+      }
+    ],
+    "keywords": [
+      "dots",
+      "always-on agent",
+      "chatgpt agent"
+    ]
+  },
+  {
+    "slug": "live-voice-translation",
+    "title": "תרגום דיבור חי באמצע שיחה",
+    "hook": "מדברים בשפה שלכם, והצד השני שומע תרגום תוך פחות משתי שניות, בטלפון או בפגישת Meet.",
+    "category": "voice",
+    "added": "2026-12-07",
+    "why_now": "ב־2 בדצמבר 2026 Google השיקה את Gemini 4 Live Translate: השהיה של פחות משתי שניות ויותר מ־70 שפות.",
+    "where": [
+      {
+        "name": "Google Translate",
+        "url": "https://translate.google.com",
+        "access": "free"
+      },
+      {
+        "name": "Gemini",
+        "url": "https://gemini.google.com",
+        "access": "free"
+      },
+      {
+        "name": "Google Meet",
+        "url": "https://meet.google.com",
+        "access": "paid",
+        "note": "למנויים זכאים"
+      }
+    ],
+    "availability": "בפריסה באפליקציות Gemini, Translate ו־Meet. התמיכה בעברית טרם אומתה.",
+    "uses": [
+      {
+        "title": "בחו״ל",
+        "example": "שיחה עם נהג מונית או במסעדה, כשכל צד מדבר בשפה שלו."
+      },
+      {
+        "title": "פגישת עבודה",
+        "example": "פגישת Meet עם לקוח שלא מדבר אנגלית, עם תרגום בזמן אמת."
+      },
+      {
+        "title": "תרגול שפה",
+        "example": "שיחה קצרה בשפה שלומדים, עם תרגום כשנתקעים."
+      }
+    ],
+    "benefits": [
+      "פחות משתי שניות עד שהתרגום מתחיל",
+      "יותר מ־70 שפות",
+      "מסנן הד בשיחות בדיבורית"
+    ],
+    "limits": [
+      "התמיכה בעברית לא אומתה",
+      "ב־Meet רק למנויים זכאים",
+      "בדקו מספרים, שמות וסכומים בתרגום"
+    ],
+    "guide": {
+      "time": "3 דקות",
+      "basis": "reported",
+      "steps": [
+        {
+          "title": "פתחו את Google Translate",
+          "detail": "עדכנו את האפליקציה בטלפון לגרסה האחרונה.",
+          "action": {
+            "kind": "open",
+            "url": "https://translate.google.com",
+            "label": "פתח את Translate"
+          }
+        },
+        {
+          "title": "בחרו מצב שיחה חי",
+          "detail": "בחרו את שתי השפות של השיחה."
+        },
+        {
+          "title": "דברו במשפטים קצרים",
+          "detail": "חכו שהתרגום יסתיים לפני שממשיכים."
+        }
+      ],
+      "done_when": "הצד השני ענה לתרגום שלכם, והבנתם את התשובה."
+    },
+    "sources": [
+      {
+        "title": "Google Gemini 4 Live Translate launch — Android Headlines",
+        "url": "https://androidheadlines.com/2026/12/google-gemini-4-live-translate-launch.html",
+        "checked": "2026-12-07"
+      }
+    ],
+    "keywords": [
+      "live translate",
+      "gemini live",
+      "speech translation"
+    ]
+  },
+  {
+    "slug": "automation-from-description",
+    "title": "אוטומציה שנבנית מתיאור במילים",
+    "hook": "כותבים ל־Claude או ל־ChatGPT מה צריך לקרות, והסוכן בונה, בודק ומפעיל אוטומציה ב־Zapier.",
+    "category": "automation",
+    "added": "2026-12-07",
+    "why_now": "Next Gen Zaps נפתחו בבטא פתוחה, ומ־1 בדצמבר 2026 כל ריצה נספרת במכסת המשימות.",
+    "where": [
+      {
+        "name": "Zapier",
+        "url": "https://zapier.com",
+        "access": "beta",
+        "note": "ריצות נספרות במכסת המשימות"
+      }
+    ],
+    "availability": "בטא פתוחה. דף ההכרזה לא מפרט אילו תוכניות כלולות.",
+    "uses": [
+      {
+        "title": "חשבוניות מסודרות",
+        "example": "כל חשבונית PDF שמגיעה במייל נשמרת בתיקייה ב־Drive ונכנסת לגיליון הוצאות."
+      },
+      {
+        "title": "לידים",
+        "example": "כל טופס חדש באתר הופך לשורה בגיליון ולהודעה בערוץ צוות."
+      },
+      {
+        "title": "סיכום בוקר",
+        "example": "כל יום ב־8:00 נשלח מייל עם הפגישות של היום."
+      }
+    ],
+    "benefits": [
+      "בלי לבנות שלבים ידנית",
+      "כשריצה נכשלת, סוכן מאבחן ומציע תיקון",
+      "רץ לפי טריגר או לוח זמנים, גם כשהצ'אט סגור"
+    ],
+    "limits": [
+      "בטא: ההתנהגות עשויה להשתנות",
+      "כל ריצה נספרת במכסת המשימות של Zapier",
+      "תנו גישה רק לחשבונות שהאוטומציה צריכה"
+    ],
+    "guide": {
+      "time": "15 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "פתחו את Zapier",
+          "detail": "Automations > Next Gen Zaps > + Create.",
+          "action": {
+            "kind": "open",
+            "url": "https://zapier.com/app",
+            "label": "פתח את Zapier"
+          }
+        },
+        {
+          "title": "תארו את האוטומציה",
+          "action": {
+            "kind": "copy",
+            "text": "כשמגיע מייל עם קובץ PDF של חשבונית, שמור את הקובץ בתיקייה 'חשבוניות/<שנה>-<חודש>' ב־Google Drive, והוסף שורה לגיליון 'הוצאות' עם שם הספק, התאריך והסכום."
+          }
+        },
+        {
+          "title": "בדקו ריצה לדוגמה",
+          "detail": "שלחו לעצמכם מייל עם חשבונית ובדקו את התיקייה והגיליון."
+        },
+        {
+          "title": "הפעילו",
+          "detail": "בחרו אם תיקונים יוחלו לבד או רק אחרי אישור שלכם."
+        }
+      ],
+      "done_when": "האוטומציה רצה לבד פעם אחת, והתוצאה הגיעה ליעד."
+    },
+    "sources": [
+      {
+        "title": "Now in open beta: Next Gen Zaps — Zapier Community",
+        "url": "https://community.zapier.com/next-gen-zaps-144/now-in-open-beta-next-gen-zaps-54150",
+        "checked": "2026-12-07"
+      }
+    ],
+    "keywords": [
+      "zapier",
+      "next gen zaps",
+      "automation"
+    ]
+  },
+  {
+    "slug": "coding-agent-swarm",
+    "title": "צוות סוכנים שעובד במקביל על אותה משימת קוד",
+    "hook": "פקודה אחת מפעילה כמה סוכנים במקביל, ובודק נפרד מריץ בדיקות ומאתגר את השינויים.",
+    "category": "dev",
+    "added": "2026-12-07",
+    "why_now": "‏/swarm נכנס בתצוגה מקדימה ל־Google Antigravity, יחד עם Gemini 4 Carbon.",
+    "where": [
+      {
+        "name": "Google Antigravity",
+        "url": "https://antigravity.google",
+        "access": "paid",
+        "note": "Google AI Ultra או ארגוני"
+      }
+    ],
+    "availability": "תצוגה מקדימה בפריסה הדרגתית. דורש Google AI Ultra או חשבון ארגוני.",
+    "uses": [
+      {
+        "title": "פיצ'ר עם בדיקות",
+        "example": "להוסיף pagination ל־API, לעדכן בדיקות ולתת לבודק לחפש מקרי קצה."
+      },
+      {
+        "title": "שדרוג רוחבי",
+        "example": "להחליף ספרייה ישנה בכל הפרויקט, מודול אחרי מודול."
+      },
+      {
+        "title": "כיסוי בדיקות",
+        "example": "לכתוב בדיקות לכל מודול שאין לו כאלה."
+      }
+    ],
+    "benefits": [
+      "כל סוכן ב־worktree נפרד, בלי התנגשויות",
+      "בודק נפרד מריץ בדיקות ומאתגר כל diff",
+      "לוח הודעות שמראה איך הגיעו לקוד"
+    ],
+    "limits": [
+      "שורף מכסה הרבה יותר מהר מצ'אט רגיל",
+      "בתשלום ובתצוגה מקדימה",
+      "סקרו את השינויים לפני merge"
+    ],
+    "guide": {
+      "time": "20 דקות",
+      "basis": "reported",
+      "steps": [
+        {
+          "title": "פתחו את Antigravity",
+          "action": {
+            "kind": "open",
+            "url": "https://antigravity.google",
+            "label": "פתח את Antigravity"
+          }
+        },
+        {
+          "title": "פתחו פרויקט git נקי",
+          "detail": "התחילו במשימה קטנה בענף נפרד."
+        },
+        {
+          "title": "הפעילו swarm",
+          "action": {
+            "kind": "copy",
+            "text": "/swarm Add cursor-based pagination to the users API, update the tests, and have the verifier check edge cases and error handling."
+          }
+        },
+        {
+          "title": "עקבו בלוח",
+          "detail": "ב־CLI: ‏/swarm board או Alt+S."
+        },
+        {
+          "title": "סקרו ומזגו",
+          "detail": "עברו על ה־diff והבדיקות לפני merge."
+        }
+      ],
+      "done_when": "השינוי עבר בדיקות, והבודק לא השאיר הערות פתוחות."
+    },
+    "sources": [
+      {
+        "title": "How to use /swarm in Google Antigravity — SmartScope",
+        "url": "https://smartscope.blog/en/blog/google-antigravity-use-swarm-run-multiple-agents-parallel-2026/",
+        "checked": "2026-12-07"
+      }
+    ],
+    "keywords": [
+      "antigravity",
+      "swarm",
+      "multi-agent"
+    ]
+  },
+  {
+    "slug": "short-ai-video",
+    "title": "סרטון AI של 15 שניות, עם עריכה בשיחה",
+    "hook": "כותבים מה רוצים לראות, מקבלים סרטון של 15 שניות, ומתקנים אותו בעוד הודעה.",
+    "category": "create",
+    "added": "2026-12-07",
+    "why_now": "בנובמבר 2026 Google הודיעה על סרטונים של 15 שניות, עקביות ויזואלית טובה יותר ועלות נמוכה ב־30%.",
+    "where": [
+      {
+        "name": "Google Vids",
+        "url": "https://workspace.google.com/products/vids/",
+        "access": "free",
+        "note": "עד 3 סרטונים בחודש"
+      },
+      {
+        "name": "Google AI Studio",
+        "url": "https://aistudio.google.com",
+        "access": "paid",
+        "note": "Gemini API"
+      }
+    ],
+    "availability": "ב־Google Vids: עד שלושה סרטונים של 15 שניות בחודש לכל חשבון Google.",
+    "uses": [
+      {
+        "title": "פתיח לסרטון מוצר",
+        "example": "15 שניות של המוצר על שולחן, באור בוקר, עם תנועת מצלמה איטית."
+      },
+      {
+        "title": "פוסט לרשתות",
+        "example": "קליפ קצר שממחיש רעיון אחד, לפני שמשקיעים בצילום."
+      },
+      {
+        "title": "סטוריבורד",
+        "example": "גרסה גסה של סצנה כדי לבדוק אם הרעיון עובד."
+      }
+    ],
+    "benefits": [
+      "15 שניות רצופות",
+      "עריכה בכמה סבבים בלי להתחיל מחדש",
+      "זול ב־30% ב־API"
+    ],
+    "limits": [
+      "3 סרטונים בחודש בחינם ב־Vids",
+      "בדקו זכויות ושימוש מסחרי לפני פרסום",
+      "טקסט בתוך הווידאו עלול לצאת משובש"
+    ],
+    "guide": {
+      "time": "10 דקות",
+      "basis": "reported",
+      "steps": [
+        {
+          "title": "פתחו את Google Vids",
+          "action": {
+            "kind": "open",
+            "url": "https://workspace.google.com/products/vids/",
+            "label": "פתח את Vids"
+          }
+        },
+        {
+          "title": "צרו סרטון חדש עם AI",
+          "detail": "בחרו יצירת וידאו מטקסט."
+        },
+        {
+          "title": "תארו את הסצנה",
+          "action": {
+            "kind": "copy",
+            "text": "15 שניות: כוס קפה על שולחן עץ ליד חלון בבוקר, אדים עולים, המצלמה מתקרבת לאט, אור חם, בלי טקסט."
+          }
+        },
+        {
+          "title": "תקנו בהודעה",
+          "detail": "בקשו שינוי אחד בכל פעם, למשל: 'אותו דבר, אבל בערב'."
+        }
+      ],
+      "done_when": "יש סרטון של 15 שניות שאפשר להוריד ולשתף."
+    },
+    "sources": [
+      {
+        "title": "The latest AI news we announced in November 2026 — Google",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/",
+        "checked": "2026-12-07"
+      }
+    ],
+    "keywords": [
+      "veo",
+      "google vids",
+      "video generation"
+    ]
+  },
+  {
+    "slug": "botless-meeting-notes",
+    "title": "סיכום פגישה בלי בוט שמצטרף לשיחה",
+    "hook": "Notion מתמללת את הפגישה מהמחשב שלכם, בכל כלי וידאו, ומוציאה סיכום עם משימות.",
+    "category": "meetings",
+    "added": "2026-12-07",
+    "why_now": "Notion Notetaker הושק ב־1 בדצמבר 2026.",
+    "where": [
+      {
+        "name": "Notion",
+        "url": "https://www.notion.com/meet",
+        "access": "paid",
+        "note": "Business, ‏20$ למשתמש לחודש"
+      }
+    ],
+    "availability": "בתוכניות Business ו־Enterprise, לא ב־Free וב־Plus. התמיכה בעברית טרם אומתה.",
+    "uses": [
+      {
+        "title": "שיחת לקוח",
+        "example": "סיכום עם משימות, בעלים ותאריכים, ישר לדף הפרויקט."
+      },
+      {
+        "title": "הקלטה עצמית",
+        "example": "מדברים רעיון לבד, ומקבלים מסמך מסודר."
+      },
+      {
+        "title": "מייל המשך",
+        "example": "טיוטת מייל אחרי פגישה, בסגנון שלכם."
+      }
+    ],
+    "benefits": [
+      "אף בוט לא נכנס לשיחה",
+      "עובד עם כל כלי וידאו",
+      "הסיכום נשמר ב־Notion והופך למשימות"
+    ],
+    "limits": [
+      "בתשלום: Business ומעלה",
+      "ידעו את המשתתפים שאתם מקליטים",
+      "התמיכה בעברית לא אומתה"
+    ],
+    "guide": {
+      "time": "10 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "פתחו את Notion Notetaker",
+          "action": {
+            "kind": "open",
+            "url": "https://www.notion.com/meet",
+            "label": "פתח את Notetaker"
+          }
+        },
+        {
+          "title": "חברו את היומן",
+          "detail": "כך ההקלטה תתחיל לבד בפגישות."
+        },
+        {
+          "title": "התקינו את אפליקציית הדסקטופ",
+          "detail": "ל־Meet יש תוסף Chrome לתיוג דוברים."
+        },
+        {
+          "title": "הקליטו פגישה אחת",
+          "detail": "בסוף בדקו את הסיכום והמשימות."
+        }
+      ],
+      "done_when": "יש סיכום עם משימות מהפגישה הראשונה."
+    },
+    "sources": [
+      {
+        "title": "Notion releases — December 1, 2026",
+        "url": "https://www.notion.com/releases/2026-12-01",
+        "checked": "2026-12-07"
+      },
+      {
+        "title": "AI News for December 4, 2026 — Russ McGuire",
+        "url": "https://aisdg.substack.com/p/ai-news-for-december-4-2026",
+        "checked": "2026-12-07"
+      }
+    ],
+    "keywords": [
+      "notion notetaker",
+      "meeting notes",
+      "notetaker"
+    ]
+  },
+  {
+    "slug": "always-on-bug-hunter",
+    "title": "סוכן שמחפש באגים בקוד ופותח תיקונים לבד",
+    "hook": "מחברים את הקוד והמדדים, והסוכן מחפש באגים ובעיות אבטחה ושולח pull request לבדיקה.",
+    "category": "dev",
+    "added": "2026-12-07",
+    "why_now": "Google הציגה בנובמבר 2026 את Stitch Loop כניסוי ב־Google Labs.",
+    "where": [
+      {
+        "name": "Google Labs",
+        "url": "https://labs.google",
+        "access": "beta",
+        "note": "ניסיוני"
+      }
+    ],
+    "availability": "ניסוי ב־Google Labs. פרטי הגישה לא פורסמו.",
+    "uses": [
+      {
+        "title": "סריקה קבועה",
+        "example": "פרויקט צד שנבדק כל הזמן לבעיות אבטחה."
+      },
+      {
+        "title": "מהלוגים לתיקון",
+        "example": "שגיאה שחוזרת במדדים הופכת ל־PR עם תיקון."
+      },
+      {
+        "title": "תחזוקה שוטפת",
+        "example": "PR קטנים לבעיות שנשכחו בקוד."
+      }
+    ],
+    "benefits": [
+      "עובד כל הזמן, לא רק כשמבקשים",
+      "מחבר קוד למדדים כדי למצוא בעיות אמיתיות",
+      "כל תיקון מגיע כ־PR שאתם מאשרים"
+    ],
+    "limits": [
+      "ניסיוני, הגישה לא מובטחת",
+      "תנו גישה רק למאגר שאתם מוכנים לחשוף",
+      "סקרו כל PR לפני merge"
+    ],
+    "guide": {
+      "time": "15 דקות",
+      "basis": "reported",
+      "steps": [
+        {
+          "title": "פתחו את Google Labs",
+          "action": {
+            "kind": "open",
+            "url": "https://labs.google",
+            "label": "פתח את Labs"
+          }
+        },
+        {
+          "title": "חפשו את Stitch Loop והצטרפו",
+          "detail": "אם יש רשימת המתנה, הירשמו אליה."
+        },
+        {
+          "title": "חברו מאגר קטן אחד",
+          "detail": "התחילו בפרויקט צד, לא בקוד של לקוח."
+        },
+        {
+          "title": "סקרו את ה־PR הראשון",
+          "detail": "בדקו שהתיקון נכון ושהבדיקות עוברות."
+        }
+      ],
+      "done_when": "הגיע PR ראשון מהסוכן, וסקרתם אותו."
+    },
+    "sources": [
+      {
+        "title": "The latest AI news we announced in November 2026 — Google",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/",
+        "checked": "2026-12-07"
+      }
+    ],
+    "keywords": [
+      "stitch loop",
+      "google labs",
+      "code agent"
+    ]
+  },
+  {
+    "slug": "connect-ai-to-apps",
+    "title": "לחבר את Claude לאפליקציות שלכם",
+    "hook": "מחברים את Claude ל־Drive, Gmail, Notion או GitHub, והוא עובד ישירות על המידע שלכם.",
+    "category": "automation",
+    "added": "2026-12-07",
+    "why_now": "קטלוג המחברים של Claude משותף עכשיו לאתר, לדסקטופ, לנייד, ל־Claude Code ול־Cowork.",
+    "where": [
+      {
+        "name": "Claude",
+        "url": "https://claude.ai/customize/connectors",
+        "access": "free",
+        "note": "בתוכניות Team, בעל הארגון מוסיף"
+      }
+    ],
+    "availability": "זמין ב־claude.ai, בדסקטופ ובנייד. בתוכניות Team ו־Enterprise בעל הארגון מוסיף את המחבר.",
+    "uses": [
+      {
+        "title": "מסמכים",
+        "example": "מצא ב־Drive את ההצעה האחרונה ללקוח וסכם מה השתנה מהגרסה הקודמת."
+      },
+      {
+        "title": "מייל",
+        "example": "אילו מיילים מהשבוע מחכים לתשובה שלי? תן רשימה עם טיוטה קצרה לכל אחד."
+      },
+      {
+        "title": "קוד",
+        "example": "מה נפתח ב־GitHub בפרויקט שלי השבוע, ומה תקוע?"
+      }
+    ],
+    "benefits": [
+      "עובד על המידע האמיתי, בלי העתק־הדבק",
+      "אותו חיבור בכל מוצרי Claude",
+      "Claude מציע מחבר כשהוא רלוונטי למשימה"
+    ],
+    "limits": [
+      "'מאומת' בקטלוג אינו ביקורת אבטחה",
+      "תנו לכל מחבר רק את ההרשאות שצריך",
+      "בארגון: רק בעל הארגון מוסיף מחברים"
+    ],
+    "guide": {
+      "time": "5 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "פתחו את מסך המחברים",
+          "action": {
+            "kind": "open",
+            "url": "https://claude.ai/customize/connectors",
+            "label": "פתח מחברים"
+          }
+        },
+        {
+          "title": "בחרו אפליקציה והתחברו",
+          "detail": "אשרו את ההרשאות בחלון של השירות."
+        },
+        {
+          "title": "שאלו על המידע שלכם",
+          "action": {
+            "kind": "copy",
+            "text": "אילו מיילים מהשבוע האחרון עדיין מחכים לתשובה שלי? תן רשימה קצרה ומשפט טיוטה לכל אחד."
+          }
+        }
+      ],
+      "done_when": "Claude ענה עם מידע מהאפליקציה שחיברתם."
+    },
+    "sources": [
+      {
+        "title": "Connectors directory — Claude Docs",
+        "url": "https://claude.com/docs/connectors/directory",
+        "checked": "2026-12-07"
+      }
+    ],
+    "keywords": [
+      "connector",
+      "mcp",
+      "connectors directory"
+    ]
+  }
+]

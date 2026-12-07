@@ -20,7 +20,8 @@ async function main() {
     if (!ok) failures.push(msg);
   };
   for (const [path, marker] of [
-    ["/", "הצג עוד"],
+    ["/", "מה אפשר לנסות היום"],
+    ["/c/install-ai-app", "ננסה יחד"],
     ["/do/summarize-pdf", "פתח את הכלי"],
     ["/week", "מה חדש השבוע"],
     ["/rankings", "דירוג כלים לפי משימה"],

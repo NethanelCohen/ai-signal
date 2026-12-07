@@ -48,6 +48,20 @@ export async function getWeekUpdates(weekStart: string, category?: string) {
   );
 }
 
+/** Recent news whose title or summary mentions one of the keywords (newest first). */
+export async function getNewsFor(keywords: string[], limit = 3) {
+  await connection();
+  const pats = keywords.map((k) => `%${k.replace(/[%_\\]/g, "")}%`).filter((p) => p.length > 3);
+  if (!pats.length) return [];
+  return readOnly(
+    (sql) => sql<UpdateRow[]>`
+      select ${updateCols(sql)}
+      from ais.updates u join ais.sources s on s.id = u.source_id left join ais.topics t on t.id = u.topic_id
+      where u.title_original ilike any(${pats}) or u.summary_original ilike any(${pats})
+      order by u.published_at desc limit ${limit}`,
+  );
+}
+
 export type TopicCard = {
   slug: string;
   type: TopicContent["type"];
