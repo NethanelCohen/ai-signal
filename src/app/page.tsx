@@ -1,93 +1,65 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { TaskFinder } from "@/components/TaskFinder";
-import { Icon } from "@/components/Icon";
+import { ContinueList } from "@/components/ContinueList";
+import { DashboardSearch } from "@/components/DashboardSearch";
+import { ToolCard } from "@/components/ToolCard";
 import { Loading, RequireDb } from "@/components/States";
-import { getTasks, getWeekUpdates } from "@/lib/queries";
-import { currentWeekStart, formatHeDate } from "@/lib/week";
+import { getDirectory, getOpenCounts } from "@/lib/queries";
+import { pickTopTools } from "@/lib/tools";
 
-export default function HomePage() {
+export default function Dashboard() {
   return (
-    <>
-      <section className="hero" aria-labelledby="hero-h">
+    <div className="dashboard">
+      <section className="hero" aria-labelledby="q-h">
         <div className="hero-signal" aria-hidden="true" />
-        <p className="eyebrow">
-          <span className="pulse" aria-hidden="true" /> AI Signal · מתעדכן מדי יום ממקורות רשמיים
-        </p>
-        <h1 id="hero-h">מה אתה רוצה לעשות עכשיו?</h1>
-        <p className="lead">כתבו משימה או בחרו צורך נפוץ. תקבלו כלי מתאים, מה צריך כדי להתחיל, אם יש מסלול חינמי — ופעולה ישירה לשלב הבא.</p>
+        <h1 id="q-h">מה אתה רוצה לעשות עכשיו?</h1>
         <RequireDb>
-          <Suspense fallback={<Loading label="טוען משימות…" />}>
-            <Finder />
+          <Suspense fallback={<Loading label="טוען…" />}>
+            <Search />
           </Suspense>
         </RequireDb>
       </section>
 
       <RequireDb>
-        <Suspense fallback={<Loading label="טוען את חדש השבוע…" />}>
-          <WeekTeaser />
+        <Suspense fallback={<Loading label="טוען כלים…" />}>
+          <TopTools />
         </Suspense>
       </RequireDb>
-    </>
+
+      <section className="dash-section" aria-labelledby="cont-h">
+        <h2 id="cont-h">המשך מאיפה שעצרת</h2>
+        <ContinueList />
+      </section>
+    </div>
   );
 }
 
-async function Finder() {
-  const tasks = await getTasks();
-  return (
-    <>
-      <TaskFinder tasks={tasks} />
-      <nav aria-label="כל המשימות" className="all-tasks">
-        <h2 className="sr-only">כל המשימות</h2>
-        <ul className="task-grid">
-          {tasks.map((t, i) => (
-            <li key={t.id} style={{ animationDelay: `${i * 50}ms` }}>
-              <Link href={`/do/${t.id}`} className="task-tile">
-                <span className="task-icon">
-                  <Icon name={t.icon} />
-                </span>
-                <span className="task-tile-text">
-                  <strong>{t.name}</strong>
-                  <span className="muted small">{t.description}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </>
-  );
+async function Search() {
+  const { tools, tasks } = await getDirectory();
+  return <DashboardSearch tools={tools} tasks={tasks} />;
 }
 
-async function WeekTeaser() {
-  const updates = (await getWeekUpdates(currentWeekStart())).slice(0, 4);
+async function TopTools() {
+  const [{ tools }, opens] = await Promise.all([getDirectory(), getOpenCounts()]);
+  const top = pickTopTools(tools, opens, 5);
   return (
-    <section className="teaser" aria-labelledby="teaser-h">
+    <section className="dash-section" aria-labelledby="top-h" data-basis={top.basis}>
       <div className="section-head">
-        <h2 id="teaser-h">חדש השבוע</h2>
-        <Link href="/week" className="more-link">
-          כל העדכונים ←
+        <h2 id="top-h">{top.basis === "opens" ? "הכלים שנפתחו הכי הרבה באתר" : "5 כלים מומלצים להתחלה"}</h2>
+        <Link href="/catalog" className="more-link">
+          לכל הכלים ←
         </Link>
       </div>
-      {updates.length === 0 ? (
-        <p className="muted">
-          עדיין לא פורסמו עדכונים השבוע. <Link href="/archive">לארכיון</Link>
-        </p>
-      ) : (
-        <ul className="teaser-list">
-          {updates.map((u) => (
-            <li key={u.id}>
-              <a href={u.canonical_url} target="_blank" rel="noopener noreferrer" dir={u.title_he ? "rtl" : "ltr"} lang={u.title_he ? "he" : "en"}>
-                {u.title_he ?? u.title_original}
-              </a>
-              <span className="muted small">
-                {" "}
-                · {u.publisher} · {formatHeDate(u.published_at)}
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
+      <ol className="top-list">
+        {top.tools.map((t, i) => (
+          <li key={t.slug}>
+            <span className="top-rank" aria-hidden="true">
+              {i + 1}
+            </span>
+            <ToolCard tool={t} index={i} meta={top.basis === "opens" && "opens" in t ? `${t.opens} פתיחות השבוע` : undefined} />
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

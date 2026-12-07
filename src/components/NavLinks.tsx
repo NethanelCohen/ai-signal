@@ -5,11 +5,8 @@ import { Suspense } from "react";
 import { usePathname } from "next/navigation";
 
 const LINKS = [
-  { href: "/", label: "משימות" },
-  { href: "/week", label: "השבוע" },
-  { href: "/catalog", label: "קטלוג" },
-  { href: "/rankings", label: "דירוג" },
-  { href: "/archive", label: "ארכיון" },
+  { href: "/", label: "דאשבורד", match: (p: string) => p === "/" || p.startsWith("/do/") },
+  { href: "/catalog", label: "כל הכלים", match: (p: string) => p.startsWith("/catalog") || p.startsWith("/topics/") },
 ];
 
 function Nav({ pathname }: { pathname: string | null }) {
@@ -17,7 +14,7 @@ function Nav({ pathname }: { pathname: string | null }) {
     <nav aria-label="ניווט ראשי">
       <ul className="nav-list">
         {LINKS.map((l) => {
-          const active = pathname !== null && (l.href === "/" ? pathname === "/" : pathname.startsWith(l.href));
+          const active = pathname !== null && l.match(pathname);
           return (
             <li key={l.href}>
               <Link href={l.href} aria-current={active ? "page" : undefined} className="nav-link">
@@ -35,7 +32,7 @@ function ActiveNav() {
   return <Nav pathname={usePathname()} />;
 }
 
-/** Static links prerender instantly; the active-page highlight streams in. */
+/** Two tabs only. Static links prerender instantly; the active highlight streams in. */
 export function NavLinks() {
   return (
     <Suspense fallback={<Nav pathname={null} />}>

@@ -3,7 +3,9 @@ import { NOW, closeSql, deps, fakeFetch, resetDb, rss } from "./helpers";
 import { runPipeline } from "@/pipeline/run";
 import type { ContentBundle } from "@/pipeline/content-sync";
 import type { Enricher } from "@/pipeline/enrich";
-import { getArchiveWeeks, getRankings, getTaskRecommendations, getTasks, getTopic, getWeekUpdates } from "@/lib/queries";
+import { getArchiveWeeks, getDirectory, getOpenCounts, getRankings, getTopic, getWeekUpdates } from "@/lib/queries";
+import { pickTopTools, searchTools } from "@/lib/tools";
+import { POST as openBeacon } from "@/app/api/open/route";
 import { readOnly } from "@/lib/db";
 import { currentWeekStart } from "@/lib/week";
 import { contentBundle } from "../content";
@@ -231,27 +233,57 @@ describe("live ranking", () => {
   });
 });
 
-describe("task-first recommendations", () => {
-  it("lists tasks and returns ranked, actionable recommendations", async () => {
+describe("dashboard: directory, search, top tools and open measurement", () => {
+  const beacon = (slug: string, vid: string) => openBeacon(new Request("http://x/api/open", { method: "POST", body: JSON.stringify({ slug, vid }) }));
+  const vid = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
+
+  it("search by task or tool name returns up to 3 actionable tools", async () => {
     const fetch = fakeFetch({ [FEED_A]: { status: 200, body: rss([]) }, [FEED_B]: { status: 200, body: rss([]) } });
     await runPipeline(sql, deps({ fetch }), { trigger: "test", content: bundle() });
-    const tasks = await getTasks();
-    expect(tasks.map((t) => t.id)).toContain("summarize-pdf");
-    expect(tasks.find((t) => t.id === "summarize-pdf")!.pick_names.length).toBeGreaterThan(0);
-    const res = await getTaskRecommendations("summarize-pdf");
-    expect(res).not.toBeNull();
-    expect(res!.recs.length).toBeGreaterThanOrEqual(2);
-    for (const r of res!.recs) {
-      expect(r.why.length).toBeGreaterThan(5);
-      expect(r.outcome.length).toBeGreaterThan(5);
-      expect(r.start_needs.length).toBeGreaterThan(0);
-      expect(["yes", "limited", "no"]).toContain(r.free_tier.available);
-      expect(r.cta.url).toMatch(/^https:\/\//);
-      expect(r.example.url).toMatch(/^https:\/\//);
+    const { tools, tasks } = await getDirectory();
+    expect(tools.length).toBe(12);
+    for (const t of tools) {
+      expect(t.goal.length).toBeGreaterThan(10);
+      expect(t.start_line.length).toBeGreaterThan(3);
     }
-    const ranks = res!.recs.map((r) => r.rank).filter((x): x is number => x !== null);
-    expect([...ranks].sort((a, b) => a - b)).toEqual(ranks);
-    expect(await getTaskRecommendations("no-such-task")).toBeNull();
+    const byTask = searchTools("לסכם PDF", tools, tasks);
+    expect(byTask.length).toBe(3);
+    expect(byTask.every((h) => h.task?.id === "summarize-pdf")).toBe(true);
+    expect(searchTools("ollama", tools, tasks)[0].tool.slug).toBe("ollama");
+    expect(searchTools("קלוד", tools, tasks).length).toBeLessThanOrEqual(3);
+  });
+
+  it("top 5 uses the rating until there is enough real usage, then opens (deduplicated)", async () => {
+    const fetch = fakeFetch({ [FEED_A]: { status: 200, body: rss([]) }, [FEED_B]: { status: 200, body: rss([]) } });
+    await runPipeline(sql, deps({ fetch }), { trigger: "test", content: bundle() });
+    const { tools } = await getDirectory();
+    expect(pickTopTools(tools, await getOpenCounts()).basis).toBe("rated");
+
+    // repeated clicks / refreshes from the same browser on the same day count once
+    for (let i = 0; i < 5; i++) expect((await beacon("ollama", vid(1))).status).toBe(204);
+    expect((await getOpenCounts()).ollama).toBe(1);
+    // invalid input and unpublished slugs are ignored
+    expect((await beacon("../etc", vid(1))).status).toBe(400);
+    await beacon("no-such-tool", vid(2));
+    expect((await getOpenCounts())["no-such-tool"]).toBeUndefined();
+
+    // a little usage: still below the threshold -> heading stays "recommended"
+    for (let i = 2; i < 12; i++) await beacon("ollama", vid(i));
+    expect(pickTopTools(tools, await getOpenCounts()).basis).toBe("rated");
+
+    // enough usage across enough tools -> ranked by opens
+    const slugs = ["ollama", "mcp", "chatgpt", "claude-app", "codex-cli"];
+    let n = 100;
+    for (const [k, s] of slugs.entries()) for (let i = 0; i < 12 - k; i++) await beacon(s, vid(n++));
+    const top = pickTopTools(tools, await getOpenCounts());
+    expect(top.basis).toBe("opens");
+    expect(top.tools[0].slug).toBe("ollama");
+    expect(top.tools.length).toBe(5);
+
+    // only aggregates are public; no raw rows, no visitor keys
+    await expect(readOnly((tx) => tx`select * from ais.tool_opens`)).rejects.toThrow();
+    const [row] = await sql`select visitor_key from ais.tool_opens limit 1`;
+    expect(row.visitor_key).toMatch(/^[0-9a-f]{64}$/);
   });
 });
 

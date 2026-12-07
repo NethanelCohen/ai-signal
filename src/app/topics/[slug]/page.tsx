@@ -2,13 +2,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CodeBlock } from "@/components/CodeBlock";
-import { CopyButton } from "@/components/CopyButton";
-import { FreeTierBadge } from "@/components/FreeTierBadge";
+import { HashFocus } from "@/components/HashFocus";
+import { QuickstartSteps } from "@/components/QuickstartSteps";
+import { ToolAction } from "@/components/ToolAction";
 import { Icon } from "@/components/Icon";
 import { UpdateCard } from "@/components/UpdateCard";
 import { Loading, RequireDb } from "@/components/States";
 import { getTopic } from "@/lib/queries";
-import { CATEGORY_LABEL, TOPIC_TYPE_LABEL } from "@/lib/content-schema";
+import { primaryAction } from "@/lib/tools";
 import { formatHeDate, formatHeDateTime } from "@/lib/week";
 
 export default function TopicPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -49,26 +50,20 @@ async function Topic({ params }: { params: Promise<{ slug: string }> }) {
   const t = await getTopic(slug);
   if (!t) notFound();
   const c = t.content;
+  const action = primaryAction({ slug: t.slug, cta: c.cta, prompt: c.quickstart.prompt ?? null });
+  const startLine = c.start_line ?? c.start_needs[0];
 
   return (
     <article className="topic">
+      <HashFocus />
       <nav aria-label="פירורי לחם" className="crumbs">
-        <Link href="/catalog">קטלוג</Link> <span aria-hidden="true">/</span> <bdi>{c.name}</bdi>
+        <Link href="/catalog">כל הכלים</Link> <span aria-hidden="true">/</span> <bdi>{c.name}</bdi>
       </nav>
       <header className="topic-header">
         <h1>
           <bdi>{c.name}</bdi>
         </h1>
-        <p className="meta">
-          <span className="chip">{TOPIC_TYPE_LABEL[c.type]}</span>
-          <span className="chip chip-outline">{CATEGORY_LABEL[c.category] ?? c.category}</span>
-          <span className="muted small">
-            גרסה {t.version} · פורסמה {formatHeDateTime(t.published_at)}
-          </span>
-        </p>
-        <p className="lead">
-          <strong>מטרה:</strong> {c.goal}
-        </p>
+        <p className="lead">{c.goal}</p>
       </header>
 
       <section id="quickstart" className="quickstart" aria-labelledby="qs-h">
@@ -76,66 +71,73 @@ async function Topic({ params }: { params: Promise<{ slug: string }> }) {
           <h2 id="qs-h">
             <Icon name="play" /> התחלה מהירה
           </h2>
-          <span className="muted small">זמן עד התחלה: {c.time_to_start}</span>
+          <span className="muted small">{c.time_to_start}</span>
         </div>
-        <p className="qs-outcome">
-          <strong>מה תקבלו:</strong> {c.outcome}
-        </p>
-        <div className="qs-grid">
-          <div className="qs-col">
-            <h3>מה צריך</h3>
-            <ul>
-              {c.start_needs.map((n) => (
-                <li key={n}>{n}</li>
-              ))}
-            </ul>
-            <p>
-              <FreeTierBadge tier={c.free_tier} /> <span className="small">{c.free_tier.text}</span>
-            </p>
-          </div>
-          <div className="qs-col">
-            <h3>קלט לדוגמה</h3>
-            <p className="qs-sample">{c.quickstart.sample_input}</p>
-            <h3>שלבים</h3>
-            <ol className="qs-steps">
-              {c.quickstart.steps.map((st) => (
-                <li key={st}>{st}</li>
-              ))}
-            </ol>
-          </div>
-          <div className="qs-col">
-            <h3>תוצאה צפויה</h3>
-            <p className="qs-expected">{c.quickstart.expected_output}</p>
-            <h3>דוגמה אמיתית</h3>
-            <p>
-              <a href={c.quickstart.example.url} target="_blank" rel="noopener noreferrer">
-                {c.quickstart.example.title}
-              </a>{" "}
-              <span className={c.quickstart.example.basis === "run" ? "badge badge-ok" : "badge badge-muted"}>
-                {c.quickstart.example.basis === "run" ? "אומתה בהרצה" : "מבוססת תיעוד"}
-              </span>
-            </p>
-          </div>
-        </div>
-        {c.quickstart.prompt && <CodeBlock label="פרומפט מוכן" lang="prompt" content={c.quickstart.prompt} />}
+
         {c.data_notice && (
           <p className="data-notice" role="note">
-            <Icon name="shield" size={18} /> <strong>לפני שמתחילים — מה נשלח ולאן:</strong> {c.data_notice.sends} יישלח ל־<bdi>{c.data_notice.service}</bdi>.{" "}
+            <Icon name="shield" size={18} /> <strong>נשלח אל <bdi>{c.data_notice.service}</bdi>:</strong> {c.data_notice.sends}.{" "}
             {c.data_notice.policy_url ? (
               <a href={c.data_notice.policy_url} target="_blank" rel="noopener noreferrer">
                 מדיניות הנתונים
               </a>
             ) : (
-              "מדיניות השימוש בנתונים טרם אומתה — אל תעלו מידע רגיש לפני שבדקתם."
+              "מדיניות הנתונים טרם אומתה. אל תעלו מידע רגיש לפני שבדקתם."
             )}
           </p>
         )}
-        <div className="rec-actions">
-          <a href={c.cta.url} target="_blank" rel="noopener noreferrer" className="btn btn-glow">
-            <Icon name={c.cta.kind === "setup" ? "gear" : "external"} size={18} /> {c.cta.kind === "copy" ? "פתח את הכלי" : c.cta.label}
-          </a>
-          {c.quickstart.prompt && <CopyButton text={c.quickstart.prompt} />}
+        {action.kind !== "quickstart" && (
+          <div className="qs-action">
+            <ToolAction tool={{ slug: t.slug, name: c.name, cta: c.cta, prompt: c.quickstart.prompt ?? null }} />
+            <span className="tool-needs">{startLine}</span>
+          </div>
+        )}
+        {action.kind === "quickstart" && <p className="tool-needs">{startLine}</p>}
+
+        <div className="qs-grid">
+          <div className="qs-col">
+            <h3>קלט לדוגמה</h3>
+            <p className="qs-sample">{c.quickstart.sample_input}</p>
+          </div>
+          <div className="qs-col">
+            <h3>שלבים</h3>
+            <QuickstartSteps slug={t.slug} tool={c.name} steps={c.quickstart.steps} />
+          </div>
+          <div className="qs-col">
+            <h3>תוצאה צפויה</h3>
+            <p className="qs-expected">{c.quickstart.expected_output}</p>
+            <h3>דוגמה</h3>
+            <p>
+              <a href={c.quickstart.example.url} target="_blank" rel="noopener noreferrer">
+                {c.quickstart.example.title}
+              </a>{" "}
+              <span className={c.quickstart.example.basis === "run" ? "badge badge-ok" : "badge badge-muted"}>
+                {c.quickstart.example.basis === "run" ? "אומתה בהרצה" : "לפי התיעוד"}
+              </span>
+            </p>
+          </div>
         </div>
+        {c.quickstart.prompt &&
+          (action.kind === "copy" ? (
+            <pre className="prompt-plain" dir="auto">
+              {c.quickstart.prompt}
+            </pre>
+          ) : (
+            <CodeBlock label="פרומפט" lang="prompt" content={c.quickstart.prompt} />
+          ))}
+        {c.setup && c.setup.code.length > 0 && action.kind === "quickstart" && (
+          <div className="stack">
+            {c.setup.intro && <p>{c.setup.intro}</p>}
+            {c.setup.code.map((b) => (
+              <CodeBlock key={b.label} {...b} />
+            ))}
+          </div>
+        )}
+        <p className="small">
+          <a href={c.cta.url} target="_blank" rel="noopener noreferrer">
+            {c.cta.kind === "setup" ? "מדריך ההתקנה הרשמי" : "האתר הרשמי"} <span className="sr-only">(נפתח בלשונית חדשה)</span>
+          </a>
+        </p>
       </section>
 
       <h2 className="section-divider">המדריך המלא</h2>
@@ -180,7 +182,7 @@ async function Topic({ params }: { params: Promise<{ slug: string }> }) {
             </ul>
           </section>
 
-          {c.setup && (c.setup.code.length > 0 || c.setup.intro) && (
+          {c.setup && action.kind !== "quickstart" && (c.setup.code.length > 0 || c.setup.intro) && (
             <section aria-labelledby="setup-h" className="card">
               <h2 id="setup-h">התקנה והגדרות</h2>
               {c.setup.intro && <p>{c.setup.intro}</p>}
@@ -217,9 +219,13 @@ async function Topic({ params }: { params: Promise<{ slug: string }> }) {
           <section aria-labelledby="facts-h" className="card">
             <h2 id="facts-h">מחיר וזמינות</h2>
             <dl className="facts">
+              <Fact label="שימוש חינמי" fact={c.free_tier} />
               <Fact label="מחיר" fact={c.pricing} />
               <Fact label="זמינות" fact={c.availability} />
             </dl>
+            <p className="muted small">
+              גרסה {t.version} · עודכנה {formatHeDateTime(t.published_at)}
+            </p>
           </section>
 
           <section aria-labelledby="ex-h" className="card">

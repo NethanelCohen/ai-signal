@@ -99,6 +99,7 @@
     "מאגר ב־GitHub עם הרשאת כתיבה"
   ],
   "time_to_start": "כ־2 דקות",
+  "start_line": "נדרש: תוכנית Copilot בתשלום · מאגר GitHub",
   "free_tier": {
     "status": "verified",
     "available": "no",
@@ -107,9 +108,9 @@
     "checked_at": "2026-12-07"
   },
   "cta": {
-    "label": "פתח את הכלי",
+    "label": "התחל בהגדרה",
     "url": "https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent",
-    "kind": "open"
+    "kind": "setup"
   },
   "quickstart": {
     "sample_input": "באג בפענוח תאריכים בקובץ src/utils/date.ts.",

@@ -1,7 +1,9 @@
+import { cache } from "react";
 import { connection } from "next/server";
 import { readOnly } from "./db";
 import type { TopicContent, ScoreKey, TaskPick } from "./content-schema";
 import { rank, totalScore, type Scores, type Weights } from "./scoring";
+import type { TaskLite, ToolLite } from "./tools";
 
 export type UpdateRow = {
   id: string;
@@ -126,7 +128,7 @@ export type RankedTool = {
 
 export type TaskRanking = { id: string; name: string; category: string; description: string; tools: RankedTool[] };
 
-export async function getRankings(): Promise<{ method: { version: string; weights: Weights; description: string }; tasks: TaskRanking[]; version: string }> {
+export const getRankings = cache(async function getRankings(): Promise<{ method: { version: string; weights: Weights; description: string }; tasks: TaskRanking[]; version: string }> {
   await connection();
   return readOnly(async (sql) => {
     const [method] = await sql<{ version: string; weights: Weights; description: string }[]>`
@@ -184,7 +186,7 @@ export async function getRankings(): Promise<{ method: { version: string; weight
     });
     return { method, tasks: out, version: v ?? "none" };
   });
-}
+});
 
 export async function getRankingsVersion(): Promise<string> {
   await connection();
@@ -234,87 +236,57 @@ export async function getUpdateCategories() {
 export { totalScore };
 export type { ScoreKey };
 
-// ------------------------------------------------------------------ task-first discovery
+// ------------------------------------------------------------------ dashboard / all tools
 
-export type TaskSummary = {
-  id: string;
-  name: string;
-  description: string;
-  icon: string;
-  keywords: string[];
-  featured: boolean;
-  category: string;
-  pick_names: string[];
-};
 
-export async function getTasks(): Promise<TaskSummary[]> {
-  await connection();
-  return readOnly(async (sql) => {
-    const rows = await sql<(Omit<TaskSummary, "pick_names"> & { picks: TaskPick[] })[]>`
-      select id, name, description, icon, keywords, featured, category, picks from ais.tasks order by sort_order, id`;
-    const topics = await sql<{ slug: string; name: string }[]>`select slug, name from ais.topics`;
-    const name = new Map(topics.map((t) => [t.slug, t.name]));
-    return rows.map(({ picks, ...r }) => ({ ...r, pick_names: picks.map((p) => name.get(p.topic)).filter((x): x is string => Boolean(x)) }));
-  });
-}
-
-export type Recommendation = {
-  slug: string;
-  name: string;
-  type: TopicContent["type"];
-  why: string;
-  prompt: string | null;
-  outcome: string;
-  start_needs: string[];
-  time_to_start: string;
-  free_tier: TopicContent["free_tier"];
-  pricing: TopicContent["pricing"];
-  cta: TopicContent["cta"];
-  example: TopicContent["quickstart"]["example"];
-  data_notice: TopicContent["data_notice"] | null;
-  score: number | null;
-  rank: number | null;
-  evaluated_at: string | null;
-};
-
-/** Recommendations for one task: picks ordered by published score (rated first), each with first-glance facts. */
-export async function getTaskRecommendations(taskId: string) {
+/** Everything the dashboard search and the tool list need, in one small payload. */
+export const getDirectory = cache(async function getDirectory(): Promise<{ tools: ToolLite[]; tasks: TaskLite[] }> {
   await connection();
   const rankings = await getRankings();
-  const ranking = rankings.tasks.find((t) => t.id === taskId);
   return readOnly(async (sql) => {
-    const [task] = await sql<{ id: string; name: string; description: string; icon: string; picks: TaskPick[] }[]>`
-      select id, name, description, icon, picks from ais.tasks where id = ${taskId}`;
-    if (!task || !ranking) return null;
-    const slugs = task.picks.map((p) => p.topic);
-    const topics = await sql<{ slug: string; name: string; type: TopicContent["type"]; content: TopicContent }[]>`
-      select t.slug, t.name, t.type, v.content from ais.topics t join ais.topic_versions v on v.id = t.published_version_id
-      where t.slug = any(${slugs})`;
-    const recs: Recommendation[] = [];
-    for (const pick of task.picks) {
-      const t = topics.find((x) => x.slug === pick.topic);
-      if (!t) continue; // not published (yet)
-      const r = ranking.tools.find((x) => x.slug === pick.topic);
-      recs.push({
-        slug: t.slug,
-        name: t.name,
-        type: t.type,
-        why: pick.why,
-        prompt: pick.prompt ?? t.content.quickstart.prompt ?? null,
-        outcome: t.content.outcome,
-        start_needs: t.content.start_needs,
-        time_to_start: t.content.time_to_start,
-        free_tier: t.content.free_tier,
-        pricing: t.content.pricing,
-        cta: t.content.cta,
-        example: t.content.quickstart.example,
-        data_notice: t.content.data_notice ?? null,
-        score: r?.total ?? null,
-        rank: r?.rank ?? null,
-        evaluated_at: r?.evaluated_at ?? null,
-      });
-    }
-    recs.sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999));
-    return { task: { id: task.id, name: task.name, description: task.description, icon: task.icon }, recs, method: rankings.method.version };
+    const rows = await sql<{ slug: string; name: string; type: string; category: string; aliases: string[]; tags: string[]; content: TopicContent }[]>`
+      select t.slug, t.name, t.type, t.category, t.aliases, t.tags, v.content
+      from ais.topics t join ais.topic_versions v on v.id = t.published_version_id order by t.name`;
+    const best = new Map<string, number>();
+    for (const task of rankings.tasks)
+      for (const r of task.tools) if (r.total !== null && r.total > (best.get(r.slug) ?? -1)) best.set(r.slug, r.total);
+    const tools: ToolLite[] = rows.map((r) => ({
+      slug: r.slug,
+      name: r.name,
+      type: r.type,
+      category: r.category,
+      goal: r.content.goal,
+      start_line: r.content.start_line ?? r.content.start_needs[0],
+      free: r.content.free_tier.available,
+      cta: r.content.cta,
+      prompt: r.content.quickstart.prompt ?? null,
+      aliases: r.aliases,
+      tags: r.tags,
+      data_notice: r.content.data_notice ? { sends: r.content.data_notice.sends, service: r.content.data_notice.service } : null,
+      best_score: best.get(r.slug) ?? null,
+    }));
+    const published = new Set(tools.map((t) => t.slug));
+    const taskRows = await sql<{ id: string; name: string; description: string; keywords: string[]; featured: boolean; picks: TaskPick[] }[]>`
+      select id, name, description, keywords, featured, picks from ais.tasks order by sort_order, id`;
+    const tasks: TaskLite[] = taskRows.map((t) => {
+      const ranked = rankings.tasks.find((x) => x.id === t.id)?.tools ?? [];
+      const order = (slug: string) => ranked.find((x) => x.slug === slug)?.rank ?? 999;
+      const picks = t.picks
+        .filter((p) => published.has(p.topic))
+        .map((p, i) => ({ slug: p.topic, why: p.why, i }))
+        .sort((a, b) => order(a.slug) - order(b.slug) || a.i - b.i)
+        .map(({ slug, why }) => ({ slug, why }));
+      return { id: t.id, name: t.name, description: t.description, keywords: t.keywords, featured: t.featured, picks };
+    });
+    return { tools, tasks };
+  });
+});
+
+/** Distinct-visitor opens per tool over the last 7 days (aggregates only). */
+export async function getOpenCounts(): Promise<Record<string, number>> {
+  await connection();
+  return readOnly(async (sql) => {
+    const rows = await sql<{ slug: string; opens: number }[]>`select slug, opens from ais.tool_open_counts_7d`;
+    return Object.fromEntries(rows.map((r) => [r.slug, Number(r.opens)]));
   });
 }

@@ -2,42 +2,31 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "./Icon";
+import { copyText } from "@/lib/copy";
 
-/** Legacy copy path for browsers/webviews that block the async Clipboard API. */
-function legacyCopy(text: string): boolean {
-  const ta = document.createElement("textarea");
-  ta.value = text;
-  ta.setAttribute("readonly", "");
-  ta.style.position = "fixed";
-  ta.style.opacity = "0";
-  document.body.appendChild(ta);
-  ta.select();
-  let ok = false;
-  try {
-    ok = document.execCommand("copy");
-  } catch {
-    ok = false;
-  }
-  ta.remove();
-  return ok;
-}
-
-export function CopyButton({ text, label = "העתק פרומפט", className = "btn btn-ghost" }: { text: string; label?: string; className?: string }) {
+export function CopyButton({
+  text,
+  label = "העתק פרומפט",
+  className = "btn btn-ghost",
+  onCopied,
+}: {
+  text: string;
+  label?: string;
+  className?: string;
+  onCopied?: () => void;
+}) {
   const [state, setState] = useState<"idle" | "ok" | "fail">("idle");
   const manualRef = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
     if (state === "fail") manualRef.current?.select();
   }, [state]);
   const copy = async () => {
-    let ok = false;
-    try {
-      await navigator.clipboard.writeText(text);
-      ok = true;
-    } catch {
-      ok = legacyCopy(text);
-    }
+    const ok = await copyText(text);
     setState(ok ? "ok" : "fail");
-    if (ok) setTimeout(() => setState("idle"), 2200);
+    if (ok) {
+      onCopied?.();
+      setTimeout(() => setState("idle"), 2200);
+    }
   };
   return (
     <>

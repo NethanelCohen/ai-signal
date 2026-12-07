@@ -131,6 +131,9 @@ export async function runPipeline(
       }
     }
 
+    // Retention: anonymous open counts are only needed for the 7-day top list.
+    await sql`delete from ais.tool_opens where opened_on < ${now}::date - 30`.catch((err: Error) => log("warn", `tool_opens cleanup failed: ${err.message}`));
+
     // 2. ingest each source independently
     const topics = await sql<{ id: string; slug: string; category: string; aliases: string[]; name: string }[]>`
       select id, slug, category, aliases, name from ais.topics where status = 'published'`;

@@ -6,9 +6,14 @@ Hebrew, RTL site that helps people pick a current AI tool for a task and start w
 Product decisions live in project memory; this file holds repo rules only. Details: `docs/`.
 
 ## Product rules
-- Home is task-first ("מה אתה רוצה לעשות עכשיו?"). Every recommendation shows: outcome, what's needed to start, free path + limits, one direct next action. Week/ranking/archive are secondary discovery.
-- Topic pages open with the quickstart (sample input, steps, expected result, real example), then the full guide, limits and sources.
+- Goal of every screen: the user sees a tool, understands in one sentence what it does, and can start using it right away. Keep only text that helps choose a tool, shows what's needed, or performs an action. No duplicate headings, explanatory paragraphs, decorative tags or blocks that repeat the same info. Futuristic feel comes from typography, layout and action feedback.
+- Main nav has exactly two tabs: "דאשבורד" (`/`) and "כל הכלים" (`/catalog`). Week/ranking/archive stay live (footer + inside tool pages) but are not in the main nav.
+- Dashboard, in order: (1) "מה אתה רוצה לעשות עכשיו?" one search field for tool name or task, max 3 results, each = name + one sentence + one clear action (+ secondary "התחלה מהירה" link); (2) top 5 tools: "הכלים שנפתחו הכי הרבה באתר" by 7-day opens only once `OPENS_THRESHOLD` is met, otherwise "5 כלים מומלצים להתחלה" by rating; heading must reflect the real basis; link "לכל הכלים"; (3) "המשך מאיפה שעצרת": last 3 local activities, "המשך" when the exact context/step can be restored, "פתח שוב" when only the tool page can; clear-history button; short empty state.
+- Tool card (`ToolCard`): name, one sentence, ONE primary button, and a short line with what's needed to start (account / install / payment, `start_line`).
+- Button labels match what happens: "פתח את הכלי" opens the service, "העתק פרומפט" copies with feedback (with fallback when the clipboard is blocked), "התחל בהגדרה" goes to the quickstart. "הרץ" only for something that actually runs.
+- Topic pages open with the quickstart (data notice, action, sample input, checkable steps, expected result, example), then the full guide, limits and sources.
 - If a task sends files/personal data to an external service, show what is sent and to whom *before* the action (`data_notice`).
+- Privacy: history lives only in localStorage (site slugs/titles, never user content). Open measurement stores slug + day + per-day hashed visitor key; no IP, no task text; 30-day retention; public sees aggregates only.
 - Never present a fact as verified without a source URL and check date; otherwise "טרם אומת". Examples state `basis: docs|run`; `run` requires a run log.
 
 ## Budget (hard rule)

@@ -1,4 +1,6 @@
 import { matchTasks } from "@/lib/task-match";
+import { actionLabel, addHistory, parseHistory, type HistoryItem } from "@/lib/history";
+import { primaryAction } from "@/lib/tools";
 import { checkLink } from "@/pipeline/http";
 import { describe, expect, it } from "vitest";
 import { weekStartOf, nextWeekStart, isValidWeekStart, formatWeekLabel } from "@/lib/week";
@@ -148,5 +150,40 @@ describe("link check", () => {
     const r = await checkLink(fetchBy({ HEAD: 404, GET: 404 }), "https://x.test/a");
     expect(r.ok).toBe(false);
     expect(r.retryable).toBe(true);
+  });
+});
+
+describe("local history", () => {
+  const base = { slug: "ollama", tool: "Ollama", title: "מדריך התחלה מהירה", href: "/topics/ollama#quickstart" } as const;
+  it("keeps one entry per tool, newest first, max 12", () => {
+    let l: HistoryItem[] = [];
+    l = addHistory(l, { ...base, kind: "guide", at: 1 });
+    l = addHistory(l, { slug: "mcp", tool: "MCP", kind: "guide", title: "x", href: "/topics/mcp", at: 2 });
+    l = addHistory(l, { ...base, kind: "step", title: "שלב 2 מתוך 4", href: "/topics/ollama#qs-step-2", at: 3 });
+    expect(l.map((x) => x.slug)).toEqual(["ollama", "mcp"]);
+    expect(l[0].kind).toBe("step");
+    for (let i = 0; i < 20; i++) l = addHistory(l, { ...base, slug: `t${i}`, kind: "guide", href: `/topics/t${i}`, at: 10 + i });
+    expect(l.length).toBe(12);
+  });
+  it("a page view right after a step does not erase the more specific context", () => {
+    let l = addHistory([], { ...base, kind: "step", title: "שלב 3", href: "/topics/ollama#qs-step-3", at: 1000 });
+    l = addHistory(l, { ...base, kind: "guide", at: 2000 });
+    expect(l[0].href).toBe("/topics/ollama#qs-step-3");
+    expect(actionLabel(l[0])).toBe("המשך");
+    expect(actionLabel({ ...l[0], kind: "guide" })).toBe("פתח שוב");
+  });
+  it("ignores unsafe links and corrupted storage", () => {
+    expect(addHistory([], { ...base, kind: "guide", href: "https://evil.example/", at: 1 })).toEqual([]);
+    expect(parseHistory("not json")).toEqual([]);
+    expect(parseHistory(JSON.stringify([{ ...base, kind: "guide", at: 1 }, { foo: 1 }]))).toHaveLength(1);
+  });
+});
+
+describe("primary action labels", () => {
+  it("matches what the button actually does", () => {
+    expect(primaryAction({ slug: "a", cta: { kind: "open", label: "x", url: "https://a.test" }, prompt: null }).label).toBe("פתח את הכלי");
+    expect(primaryAction({ slug: "a", cta: { kind: "copy", label: "x", url: "https://a.test" }, prompt: "p" }).label).toBe("העתק פרומפט");
+    const setup = primaryAction({ slug: "a", cta: { kind: "setup", label: "x", url: "https://a.test" }, prompt: null });
+    expect(setup).toEqual({ kind: "quickstart", label: "התחל בהגדרה", href: "/topics/a#quickstart" });
   });
 });

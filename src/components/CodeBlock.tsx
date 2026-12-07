@@ -1,16 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { copyText } from "@/lib/copy";
 
 export function CodeBlock({ label, lang, content }: { label: string; lang: string; content: string }) {
   const [copied, setCopied] = useState<"idle" | "ok" | "fail">("idle");
   const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(content);
-      setCopied("ok");
-    } catch {
-      setCopied("fail");
-    }
+    setCopied((await copyText(content)) ? "ok" : "fail");
     setTimeout(() => setCopied("idle"), 2000);
   };
   return (

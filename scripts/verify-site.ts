@@ -23,7 +23,7 @@ async function main() {
     ["/", "מה אתה רוצה לעשות עכשיו"],
     ["/do/summarize-pdf", "פתח את הכלי"],
     ["/week", "מה חדש השבוע"],
-    ["/catalog", "קטלוג"],
+    ["/catalog", "כל הכלים"],
     ["/rankings", "דירוג כלים לפי משימה"],
     ["/archive", "ארכיון"],
     ["/topics/claude-code", "Claude Code"],

@@ -130,6 +130,7 @@
     "התקנה ב־npm, Homebrew או סקריפט רשמי"
   ],
   "time_to_start": "כ־5 דקות",
+  "start_line": "נדרש: ChatGPT בתשלום או מפתח API · התקנה בטרמינל",
   "free_tier": {
     "status": "verified",
     "available": "no",

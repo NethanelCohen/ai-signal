@@ -114,6 +114,8 @@ export const topicContentSchema = z
     /** what is needed to start: account, install, plan, permissions */
     start_needs: z.array(z.string().min(3)).min(1).max(5),
     time_to_start: z.string().min(2).max(40),
+    /** One short line shown next to the main action: account / install / payment needed to start. */
+    start_line: z.string().min(3).max(70),
     free_tier: datedFact.extend({ available: z.enum(["yes", "limited", "no"]) }),
     cta: z.object({ label: z.string().min(2).max(40), url, kind: z.enum(CTA_KINDS) }),
     quickstart: z.object({

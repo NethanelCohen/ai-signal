@@ -114,6 +114,7 @@
     "Node.js עם @anthropic-ai/sdk ו־zod"
   ],
   "time_to_start": "כ־10 דקות",
+  "start_line": "נדרש: מפתח Claude API בתשלום לפי שימוש",
   "free_tier": {
     "status": "unverified",
     "available": "no",

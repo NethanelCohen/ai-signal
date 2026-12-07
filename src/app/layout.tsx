@@ -38,8 +38,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Suspense fallback={<p className="muted">טוען סטטוס…</p>}>
               <FooterStatus />
             </Suspense>
-            <p className="muted small">
-              התוכן נאסף ממקורות רשמיים ומאומת בקוד לפני פרסום. כל טענה מהותית מקושרת למקור.{" "}
+            <p className="muted small footer-links">
+              <Link href="/week">עדכוני השבוע</Link> · <Link href="/rankings">דירוג</Link> · <Link href="/archive">ארכיון</Link> ·{" "}
               <Link href="/about">איך זה עובד</Link>
             </p>
           </div>

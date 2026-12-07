@@ -123,6 +123,7 @@
     "Claude Code להתקנה המהירה"
   ],
   "time_to_start": "כ־15 דקות",
+  "start_line": "נדרש: admin במאגר GitHub ומפתח API בתשלום לפי שימוש",
   "free_tier": {
     "status": "unverified",
     "available": "limited",

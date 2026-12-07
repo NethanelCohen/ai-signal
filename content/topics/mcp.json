@@ -137,6 +137,7 @@
     "שרת MCP (מוכן או משלכם)"
   ],
   "time_to_start": "כ־5 דקות לשרת מוכן",
+  "start_line": "נדרש: לקוח שתומך ב־MCP · חינמי",
   "free_tier": {
     "status": "verified",
     "available": "yes",
