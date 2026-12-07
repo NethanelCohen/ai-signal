@@ -92,5 +92,44 @@
     "text": "החל מ־28 באוקטובר 2026 זמין למשתמשים עם תוכנית Copilot בתשלום, בכפוף למדיניות הארגון.",
     "source_url": "https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent",
     "checked_at": "2026-12-07"
+  },
+  "outcome": "Pull request מוכן לסקירה שנבנה ברקע בסביבת ענן, עם בדיקות שרצו.",
+  "start_needs": [
+    "תוכנית Copilot בתשלום",
+    "מאגר ב־GitHub עם הרשאת כתיבה"
+  ],
+  "time_to_start": "כ־2 דקות",
+  "free_tier": {
+    "status": "verified",
+    "available": "no",
+    "text": "החוויה החדשה זמינה לבעלי תוכנית Copilot בתשלום; משתמשי Free נשארים בחוויית הצ׳אט הישנה.",
+    "source_url": "https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent",
+    "checked_at": "2026-12-07"
+  },
+  "cta": {
+    "label": "פתח את הכלי",
+    "url": "https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent",
+    "kind": "open"
+  },
+  "quickstart": {
+    "sample_input": "באג בפענוח תאריכים בקובץ src/utils/date.ts.",
+    "steps": [
+      "פתחו את לשונית Agents במאגר ב־GitHub",
+      "הדביקו את הפרומפט והפעילו",
+      "המתינו ל־pull request ועברו עליו",
+      "בקשו תיקונים בתגובה אם צריך"
+    ],
+    "expected_output": "Pull request עם התיקון ובדיקת רגרסיה, CI ירוק.",
+    "prompt": "Fix the failing date parsing in src/utils/date.ts, add a regression test, and make sure `npm test` passes.",
+    "example": {
+      "title": "About Copilot cloud agent — תיעוד רשמי",
+      "url": "https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent",
+      "basis": "docs"
+    }
+  },
+  "data_notice": {
+    "sends": "תוכן המאגר שהסוכן עובד עליו",
+    "service": "GitHub",
+    "verified": false
   }
 }

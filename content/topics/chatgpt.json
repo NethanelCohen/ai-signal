@@ -1,0 +1,115 @@
+{
+  "slug": "chatgpt",
+  "type": "tool",
+  "category": "productivity",
+  "tags": [
+    "צ׳אט",
+    "סיכום מסמכים",
+    "PDF",
+    "כתיבה"
+  ],
+  "aliases": [
+    "ChatGPT"
+  ],
+  "name": "ChatGPT",
+  "homepage": "https://chatgpt.com",
+  "goal": "לשוחח עם ChatGPT כדי לסכם קבצים, לכתוב ולנתח טקסט — בדפדפן או באפליקציה.",
+  "audience": "משתמשים שכבר עובדים עם ChatGPT ורוצים לעבד מסמכים או טקסט במהירות.",
+  "example_task": "להעלות תמלול פגישה ולקבל רשימת משימות עם אחראים ותאריכים.",
+  "pros": [
+    "מסלול חינמי עם צ׳אט טקסט ללא הגבלה (בכפוף למדיניות).",
+    "תומך בהעלאת קבצים גם במסלול החינמי (מוגבל)."
+  ],
+  "cons": [
+    "במסלול החינמי ההודעות עם העלאות קבצים מוגבלות.",
+    "מחירי התוכניות בתשלום לא הופיעו בעמוד התמחור בזמן הבדיקה."
+  ],
+  "prerequisites": [
+    "חשבון ChatGPT (אפשר חינמי)"
+  ],
+  "steps": [
+    {
+      "title": "פתחו שיחה",
+      "body": "היכנסו ל־chatgpt.com."
+    },
+    {
+      "title": "צרפו קובץ והדביקו פרומפט",
+      "body": "צרפו את הקובץ, הדביקו את הפרומפט ושלחו."
+    }
+  ],
+  "verification": {
+    "how": "השוו 2–3 פרטים מהתשובה למקור.",
+    "expected": "הפרטים תואמים למסמך המקורי."
+  },
+  "examples": [
+    {
+      "title": "עמוד התוכניות של ChatGPT",
+      "url": "https://chatgpt.com/pricing",
+      "kind": "docs",
+      "basis": "docs"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ChatGPT pricing",
+      "url": "https://chatgpt.com/pricing",
+      "publisher": "OpenAI",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "claims": [
+    {
+      "text": "במסלול החינמי ההודעות עם העלאות מוגבלות.",
+      "evidence_url": "https://chatgpt.com/pricing",
+      "evidence_quote": "Limited messages with uploads"
+    }
+  ],
+  "pricing": {
+    "status": "unverified",
+    "text": "מסלול חינמי קיים; מחירי Go, ‏Plus ו־Pro לא הוצגו בעמוד התמחור בזמן הבדיקה."
+  },
+  "availability": {
+    "status": "verified",
+    "text": "דפדפן ואפליקציות.",
+    "source_url": "https://chatgpt.com/pricing",
+    "checked_at": "2026-12-07"
+  },
+  "outcome": "סיכום או עיבוד של קובץ או טקסט מתוך שיחה, בלי התקנה.",
+  "start_needs": [
+    "חשבון ChatGPT חינמי",
+    "דפדפן"
+  ],
+  "time_to_start": "פחות מ־2 דקות",
+  "free_tier": {
+    "status": "verified",
+    "available": "limited",
+    "text": "חינמי; הודעות עם העלאת קבצים מוגבלות במסלול החינמי.",
+    "source_url": "https://chatgpt.com/pricing",
+    "checked_at": "2026-12-07"
+  },
+  "cta": {
+    "label": "פתח את הכלי",
+    "url": "https://chatgpt.com",
+    "kind": "open"
+  },
+  "quickstart": {
+    "sample_input": "קובץ PDF או טקסט ארוך.",
+    "steps": [
+      "פתחו את chatgpt.com",
+      "צרפו את הקובץ",
+      "הדביקו את הפרומפט ושלחו"
+    ],
+    "expected_output": "סיכום מובנה בעברית לפי המבנה שבפרומפט.",
+    "prompt": "סכם את הקובץ המצורף בעברית: משפט מטרה, 5 נקודות מפתח ורשימת מספרים והחלטות. אל תוסיף מידע שלא מופיע בקובץ.",
+    "example": {
+      "title": "עמוד התוכניות של ChatGPT",
+      "url": "https://chatgpt.com/pricing",
+      "basis": "docs"
+    }
+  },
+  "data_notice": {
+    "sends": "הקובץ שאתם מצרפים ותוכן השיחה",
+    "service": "OpenAI (ChatGPT)",
+    "verified": false
+  }
+}

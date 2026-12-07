@@ -16,6 +16,7 @@ export const CATEGORY_LABEL: Record<string, string> = {
   models: "מודלים ופלטפורמות",
   research: "מחקר וקוד פתוח",
   "dev-tools": "כלי פיתוח",
+  productivity: "פרודוקטיביות ומסמכים",
 };
 
 const url = z.string().url().refine((u) => u.startsWith("https://"), "must be https");
@@ -33,6 +34,8 @@ const datedFact = z.object({
   source_url: url.optional(),
   checked_at: isoDate.optional(),
 });
+
+export const CTA_KINDS = ["open", "setup", "copy"] as const;
 
 export const topicContentSchema = z
   .object({
@@ -106,11 +109,35 @@ export const topicContentSchema = z
       .default([]),
     pricing: datedFact,
     availability: datedFact,
+    /** what the user gets — shown at first glance on recommendations */
+    outcome: z.string().min(10).max(200),
+    /** what is needed to start: account, install, plan, permissions */
+    start_needs: z.array(z.string().min(3)).min(1).max(5),
+    time_to_start: z.string().min(2).max(40),
+    free_tier: datedFact.extend({ available: z.enum(["yes", "limited", "no"]) }),
+    cta: z.object({ label: z.string().min(2).max(40), url, kind: z.enum(CTA_KINDS) }),
+    quickstart: z.object({
+      sample_input: z.string().min(5),
+      steps: z.array(z.string().min(5)).min(2).max(6),
+      expected_output: z.string().min(5),
+      prompt: z.string().min(10).optional(),
+      example: z.object({ title: z.string().min(2), url, basis: z.enum(["docs", "run"]) }),
+    }),
+    /** shown before any step that uploads personal or sensitive data to an external service */
+    data_notice: z
+      .object({
+        sends: z.string().min(5),
+        service: z.string().min(2),
+        policy_url: url.optional(),
+        verified: z.boolean(),
+      })
+      .optional(),
   })
   .superRefine((t, ctx) => {
     for (const [key, fact] of [
       ["pricing", t.pricing],
       ["availability", t.availability],
+      ["free_tier", t.free_tier],
     ] as const) {
       if (fact.status === "verified" && (!fact.source_url || !fact.checked_at)) {
         ctx.addIssue({ code: "custom", path: [key], message: "verified facts need source_url and checked_at" });
@@ -161,13 +188,30 @@ export const evaluationSchema = z.object({
 });
 export type EvaluationInput = z.infer<typeof evaluationSchema>;
 
+export const TASK_ICONS = ["doc", "meeting", "test", "code", "review", "chip", "plug", "spark"] as const;
+
 export const taskSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
-  name: z.string(),
+  name: z.string().min(3),
   category: z.string(),
-  description: z.string(),
-  candidates: z.array(z.string()).default([]),
+  description: z.string().min(10),
+  icon: z.enum(TASK_ICONS),
+  keywords: z.array(z.string().min(2)).min(1),
+  featured: z.boolean().default(false),
+  sort_order: z.number().int().default(100),
+  picks: z
+    .array(
+      z.object({
+        topic: z.string(),
+        why: z.string().min(10).max(220),
+        prompt: z.string().min(10).optional(),
+      }),
+    )
+    .min(1)
+    .max(5),
 });
+export type TaskInput = z.infer<typeof taskSchema>;
+export type TaskPick = TaskInput["picks"][number];
 
 export const scoringMethodSchema = z.object({
   version: z.string(),

@@ -1,0 +1,145 @@
+{
+  "slug": "gemini-notebook",
+  "type": "tool",
+  "category": "productivity",
+  "tags": [
+    "סיכום מסמכים",
+    "PDF",
+    "מחקר",
+    "חינמי"
+  ],
+  "aliases": [
+    "Gemini Notebook",
+    "NotebookLM"
+  ],
+  "name": "Gemini Notebook (NotebookLM)",
+  "homepage": "https://notebook.google/",
+  "goal": "לשאול שאלות ולקבל סיכומים שמבוססים רק על המסמכים שהעליתם — PDF, אתרים, סרטונים ועוד.",
+  "audience": "סטודנטים, חוקרים ואנשי מקצוע שעובדים עם כמה מסמכים ורוצים תשובות מעוגנות במקור.",
+  "example_task": "להעלות 3 קובצי PDF של מאמרים ולקבל סיכום משותף והשוואה בין המסקנות.",
+  "pros": [
+    "חינמי.",
+    "התשובות מעוגנות רק במידע שסיפקתם.",
+    "עד 50 מקורות במחברת ועד 100 מחברות במסלול החינמי."
+  ],
+  "cons": [
+    "מגבלות גודל למקור ושאילתות יומיות לא פורטו בעמוד שנבדק.",
+    "דורש חשבון Google."
+  ],
+  "prerequisites": [
+    "חשבון Google"
+  ],
+  "steps": [
+    {
+      "title": "צרו מחברת",
+      "body": "היכנסו ל־notebook.google וצרו מחברת חדשה."
+    },
+    {
+      "title": "הוסיפו מקורות",
+      "body": "העלו קובצי PDF, קישורים או מסמכי Google."
+    },
+    {
+      "title": "שאלו",
+      "body": "הדביקו את הפרומפט בצ׳אט של המחברת.",
+      "code": {
+        "label": "פרומפט",
+        "lang": "prompt",
+        "content": "סכם את כל המקורות בעברית: מה המטרה של כל מסמך, 5 תובנות משותפות, ואיפה המסמכים חלוקים. הפנה למקור בכל נקודה."
+      }
+    }
+  ],
+  "verification": {
+    "how": "לחצו על ההפניות בתשובה ובדקו שהן מובילות לקטע הנכון במקור.",
+    "expected": "כל נקודה מקושרת לקטע במסמך שתומך בה."
+  },
+  "examples": [
+    {
+      "title": "Gemini Notebook ב־Google for Education",
+      "url": "https://edu.google.com/ai-notebooklm/?pt_ref=ai",
+      "kind": "docs",
+      "basis": "docs"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Gemini Notebook — Google for Education",
+      "url": "https://edu.google.com/ai-notebooklm/?pt_ref=ai",
+      "publisher": "Google",
+      "accessed": "2026-12-07"
+    },
+    {
+      "title": "Gemini Notebook limits",
+      "url": "https://support.google.com/notebooklm/answer/16213268",
+      "publisher": "Google",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "claims": [
+    {
+      "text": "הכלי חינמי ומבוסס רק על המידע שמספקים לו.",
+      "evidence_url": "https://edu.google.com/ai-notebooklm/?pt_ref=ai",
+      "evidence_quote": "free of charge generative AI tool that is grounded only in the information you provide"
+    },
+    {
+      "text": "אפשר להעלות PDF, אתרים, סרטוני YouTube ומסמכי Google.",
+      "evidence_url": "https://edu.google.com/ai-notebooklm/?pt_ref=ai",
+      "evidence_quote": "Upload PDFs, websites, YouTube videos, Google Docs, Slides, and more"
+    },
+    {
+      "text": "במסלול החינמי עד 50 מקורות במחברת.",
+      "evidence_url": "https://support.google.com/notebooklm/answer/16213268",
+      "evidence_quote": "50/notebook"
+    }
+  ],
+  "pricing": {
+    "status": "verified",
+    "text": "חינמי; קיימות שדרוגים במסגרת תוכניות Google AI (Plus, ‏Pro, ‏Ultra).",
+    "source_url": "https://support.google.com/notebooklm/answer/16213268",
+    "checked_at": "2026-12-07"
+  },
+  "availability": {
+    "status": "verified",
+    "text": "דפדפן, עם חשבון Google.",
+    "source_url": "https://edu.google.com/ai-notebooklm/?pt_ref=ai",
+    "checked_at": "2026-12-07"
+  },
+  "outcome": "סיכום ותשובות עם הפניה מדויקת לקטע במסמך — מתאים במיוחד לכמה קובצי PDF יחד.",
+  "start_needs": [
+    "חשבון Google",
+    "בלי התקנה"
+  ],
+  "time_to_start": "כ־2 דקות",
+  "free_tier": {
+    "status": "verified",
+    "available": "yes",
+    "text": "חינמי: עד 100 מחברות ו־50 מקורות במחברת.",
+    "source_url": "https://support.google.com/notebooklm/answer/16213268",
+    "checked_at": "2026-12-07"
+  },
+  "cta": {
+    "label": "פתח את הכלי",
+    "url": "https://notebook.google/",
+    "kind": "open"
+  },
+  "quickstart": {
+    "sample_input": "שלושה מאמרים בקובצי PDF.",
+    "steps": [
+      "פתחו את notebook.google וצרו מחברת",
+      "העלו את קובצי ה־PDF כמקורות",
+      "הדביקו את הפרומפט בצ׳אט",
+      "לחצו על ההפניות כדי לבדוק"
+    ],
+    "expected_output": "סיכום בעברית עם תובנות משותפות ומחלוקות, כשכל נקודה מקושרת למקור.",
+    "prompt": "סכם את כל המקורות בעברית: מה המטרה של כל מסמך, 5 תובנות משותפות, ואיפה המסמכים חלוקים. הפנה למקור בכל נקודה.",
+    "example": {
+      "title": "Gemini Notebook — עמוד המוצר ב־Google for Education",
+      "url": "https://edu.google.com/ai-notebooklm/?pt_ref=ai",
+      "basis": "docs"
+    }
+  },
+  "data_notice": {
+    "sends": "הקבצים והקישורים שאתם מוסיפים כמקורות",
+    "service": "Google (Gemini Notebook)",
+    "verified": false
+  }
+}

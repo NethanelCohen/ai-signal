@@ -1,0 +1,146 @@
+{
+  "slug": "claude-app",
+  "type": "tool",
+  "category": "productivity",
+  "tags": [
+    "צ׳אט",
+    "סיכום מסמכים",
+    "PDF",
+    "כתיבה"
+  ],
+  "aliases": [
+    "Claude.ai",
+    "Claude app"
+  ],
+  "name": "Claude (צ׳אט)",
+  "homepage": "https://claude.ai",
+  "goal": "לשוחח עם Claude בדפדפן, בדסקטופ או בנייד כדי לסכם מסמכים, לכתוב ולנתח מידע.",
+  "audience": "כל מי שצריך לעבוד עם מסמכים וטקסט: סטודנטים, מנהלים, אנשי מקצוע — בלי התקנה.",
+  "example_task": "להעלות דוח PDF של 40 עמודים ולקבל סיכום מנהלים עם 5 נקודות מפתח והפניה לעמודים.",
+  "pros": [
+    "מסלול חינמי שכולל צ׳אט בדפדפן, בדסקטופ ובנייד.",
+    "העלאת קבצים: עד 20 קבצים בצ׳אט ועד 500MB לקובץ.",
+    "PDF עד 1000 עמודים; ניתוח חזותי מלא עד 100 עמודים."
+  ],
+  "cons": [
+    "במסלול החינמי יש מגבלת שימוש מתחדשת כל 5 שעות וכל שבוע.",
+    "PDF מעל 100 עמודים מעובד כטקסט בלבד, בלי ניתוח של תמונות וגרפים."
+  ],
+  "prerequisites": [
+    "חשבון Claude (אפשר חינמי)",
+    "דפדפן או אפליקציית Claude"
+  ],
+  "steps": [
+    {
+      "title": "פתחו צ׳אט חדש",
+      "body": "היכנסו ל־claude.ai והתחברו."
+    },
+    {
+      "title": "צרפו את הקובץ",
+      "body": "לחצו על כפתור הצירוף ובחרו את קובץ ה־PDF."
+    },
+    {
+      "title": "הדביקו פרומפט",
+      "body": "השתמשו בפרומפט מוכן שמגדיר את מבנה הסיכום.",
+      "code": {
+        "label": "פרומפט לסיכום",
+        "lang": "prompt",
+        "content": "סכם את המסמך המצורף בעברית: משפט אחד על מטרת המסמך, 5 נקודות מפתח עם מספרי עמודים, ורשימת החלטות או מספרים חשובים. אם משהו לא כתוב במסמך — אל תשלים אותו."
+      }
+    }
+  ],
+  "verification": {
+    "how": "בדקו 2–3 נקודות מהסיכום מול העמודים שצוינו במסמך.",
+    "expected": "כל נקודה מופיעה בעמוד שצוין, ואין מספרים שלא קיימים במסמך."
+  },
+  "examples": [
+    {
+      "title": "Upload files to Claude — מדריך רשמי",
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "kind": "docs",
+      "basis": "docs"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Claude pricing",
+      "url": "https://claude.com/pricing",
+      "publisher": "Anthropic",
+      "accessed": "2026-12-07"
+    },
+    {
+      "title": "Upload files to Claude",
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "publisher": "Anthropic",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "claims": [
+    {
+      "text": "במסלול החינמי יש מגבלת שימוש כל 5 שעות וכל שבוע.",
+      "evidence_url": "https://claude.com/pricing",
+      "evidence_quote": "Limited usage every 5 hours and every week"
+    },
+    {
+      "text": "עד 20 קבצים בצ׳אט אחד.",
+      "evidence_url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "evidence_quote": "Up to 20 files per chat"
+    },
+    {
+      "text": "PDF מוגבל ל־1000 עמודים.",
+      "evidence_url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "evidence_quote": "1000 pages"
+    }
+  ],
+  "pricing": {
+    "status": "verified",
+    "text": "Free ‏$0; ‏Pro ‏$20 לחודש בחיוב חודשי ($17 לחודש בחיוב שנתי); ‏Max מ־$100 לחודש.",
+    "source_url": "https://claude.com/pricing",
+    "checked_at": "2026-12-07"
+  },
+  "availability": {
+    "status": "verified",
+    "text": "דפדפן, דסקטופ ונייד.",
+    "source_url": "https://claude.com/pricing",
+    "checked_at": "2026-12-07"
+  },
+  "outcome": "סיכום, ניתוח או טיוטה מתוך המסמכים שלכם, בעברית, תוך דקה־שתיים.",
+  "start_needs": [
+    "חשבון Claude חינמי",
+    "בלי התקנה — דפדפן מספיק"
+  ],
+  "time_to_start": "פחות מ־2 דקות",
+  "free_tier": {
+    "status": "verified",
+    "available": "limited",
+    "text": "חינמי עם מגבלת שימוש שמתחדשת כל 5 שעות וכל שבוע. Pro ‏$20 לחודש מרחיב את המכסה.",
+    "source_url": "https://claude.com/pricing",
+    "checked_at": "2026-12-07"
+  },
+  "cta": {
+    "label": "פתח את הכלי",
+    "url": "https://claude.ai",
+    "kind": "open"
+  },
+  "quickstart": {
+    "sample_input": "דוח שנתי בקובץ PDF (כ־40 עמודים).",
+    "steps": [
+      "פתחו את claude.ai והתחברו",
+      "צרפו את קובץ ה־PDF",
+      "הדביקו את הפרומפט ושלחו",
+      "בדקו שתי נקודות מול העמודים שצוינו"
+    ],
+    "expected_output": "משפט מטרה, 5 נקודות מפתח עם מספרי עמודים ורשימת החלטות ומספרים — בעברית.",
+    "prompt": "סכם את המסמך המצורף בעברית: משפט אחד על מטרת המסמך, 5 נקודות מפתח עם מספרי עמודים, ורשימת החלטות או מספרים חשובים. אם משהו לא כתוב במסמך — אל תשלים אותו.",
+    "example": {
+      "title": "מדריך העלאת קבצים רשמי",
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "basis": "docs"
+    }
+  },
+  "data_notice": {
+    "sends": "הקובץ שאתם מצרפים ותוכן השיחה",
+    "service": "Anthropic (Claude)",
+    "verified": false
+  }
+}

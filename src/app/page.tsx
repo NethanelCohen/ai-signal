@@ -1,147 +1,93 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { UpdateCard } from "@/components/UpdateCard";
-import { Empty, Loading, RequireDb } from "@/components/States";
-import { getAttentionSignals, getRankings, getSiteStatus, getWeekUpdates, listTopics } from "@/lib/queries";
-import { currentWeekStart, formatHeDateTime, formatWeekLabel } from "@/lib/week";
-import { TOPIC_TYPE_LABEL } from "@/lib/content-schema";
+import { TaskFinder } from "@/components/TaskFinder";
+import { Icon } from "@/components/Icon";
+import { Loading, RequireDb } from "@/components/States";
+import { getTasks, getWeekUpdates } from "@/lib/queries";
+import { currentWeekStart, formatHeDate } from "@/lib/week";
 
-export default function ThisWeekPage() {
+export default function HomePage() {
   return (
     <>
-      <section className="hero">
-        <h1>מה חדש השבוע ב־AI</h1>
-        <p className="lead">עדכונים ממקורות רשמיים, המלצות לפי משימה ומדריכים מעשיים מאומתים — בעברית.</p>
+      <section className="hero" aria-labelledby="hero-h">
+        <div className="hero-signal" aria-hidden="true" />
+        <p className="eyebrow">
+          <span className="pulse" aria-hidden="true" /> AI Signal · מתעדכן מדי יום ממקורות רשמיים
+        </p>
+        <h1 id="hero-h">מה אתה רוצה לעשות עכשיו?</h1>
+        <p className="lead">כתבו משימה או בחרו צורך נפוץ. תקבלו כלי מתאים, מה צריך כדי להתחיל, אם יש מסלול חינמי — ופעולה ישירה לשלב הבא.</p>
+        <RequireDb>
+          <Suspense fallback={<Loading label="טוען משימות…" />}>
+            <Finder />
+          </Suspense>
+        </RequireDb>
       </section>
+
       <RequireDb>
-        <Suspense fallback={<Loading label="טוען את עדכוני השבוע…" />}>
-          <ThisWeek />
+        <Suspense fallback={<Loading label="טוען את חדש השבוע…" />}>
+          <WeekTeaser />
         </Suspense>
       </RequireDb>
     </>
   );
 }
 
-async function ThisWeek() {
-  const week = currentWeekStart();
-  const [updates, status, rankings, topics, signals] = await Promise.all([
-    getWeekUpdates(week),
-    getSiteStatus(),
-    getRankings(),
-    listTopics(),
-    getAttentionSignals(),
-  ]);
-  const linkedTopics = new Set(updates.map((u) => u.topic_slug).filter(Boolean));
-  const recommendations = rankings.tasks
-    .map((t) => ({ task: t, top: t.tools.find((x) => x.rated) }))
-    .filter((r) => r.top);
-
+async function Finder() {
+  const tasks = await getTasks();
   return (
     <>
-      <div className="week-bar">
-        <h2 className="week-label">
-          שבוע {formatWeekLabel(week)}
-        </h2>
-        <p className="muted">
-          בדיקת המקורות האחרונה:{" "}
-          {status?.last_source_check_at ? (
-            <time dateTime={new Date(status.last_source_check_at).toISOString()}>{formatHeDateTime(status.last_source_check_at)}</time>
-          ) : (
-            "טרם בוצעה"
-          )}
-        </p>
-      </div>
-
-      <div className="grid-2">
-        <section aria-labelledby="updates-h">
-          <h2 id="updates-h">עדכונים ({updates.length})</h2>
-          {updates.length === 0 ? (
-            <Empty title="עדיין לא פורסמו עדכונים השבוע.">
-              <p className="muted">
-                המערכת בודקת את המקורות מדי יום. אפשר לעיין ב<Link href="/archive">ארכיון</Link> בעדכונים משבועות קודמים.
-              </p>
-            </Empty>
-          ) : (
-            <div className="stack">
-              {updates.map((u) => (
-                <UpdateCard key={u.id} u={u} />
-              ))}
-            </div>
-          )}
-        </section>
-
-        <aside className="stack" aria-label="המלצות ומדריכים">
-          <section className="card" aria-labelledby="rec-h">
-            <h2 id="rec-h">המלצות לפי משימה</h2>
-            {recommendations.length === 0 ? (
-              <p className="muted">עדיין אין הערכות שפורסמו.</p>
-            ) : (
-              <ul className="plain-list">
-                {recommendations.map(({ task, top }) => (
-                  <li key={task.id}>
-                    <span className="muted small">{task.name}</span>
-                    <br />
-                    <Link href={`/topics/${top!.slug}`}>
-                      <bdi>{top!.name}</bdi>
-                    </Link>{" "}
-                    <span className="score-pill">{top!.total}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <Link href="/rankings" className="more-link">
-              לדירוג המלא ←
-            </Link>
-          </section>
-
-          <section className="card" aria-labelledby="guides-h">
-            <h2 id="guides-h">מדריכים זמינים</h2>
-            <ul className="plain-list">
-              {[...topics]
-                .sort((a, b) => Number(linkedTopics.has(b.slug)) - Number(linkedTopics.has(a.slug)))
-                .map((t) => (
-                  <li key={t.slug}>
-                    <Link href={`/topics/${t.slug}`}>
-                      <bdi>{t.name}</bdi>
-                    </Link>{" "}
-                    <span className="chip">{TOPIC_TYPE_LABEL[t.type]}</span>
-                    {linkedTopics.has(t.slug) && <span className="badge badge-ok">עודכן השבוע</span>}
-                  </li>
-                ))}
-            </ul>
-          </section>
-
-          <section className="card" aria-labelledby="attention-h">
-            <h2 id="attention-h">מקבלים תשומת לב</h2>
-            {signals.length === 0 ? (
-              <p className="muted small">
-                יוצג כשיהיו לפחות שתי מדידות מתוארכות (כוכבי GitHub בהפרש של שבוע לפחות). הנתון נפרד מציון ההמלצה.
-              </p>
-            ) : (
-              <ul className="plain-list">
-                {signals.map((s) => (
-                  <li key={s.slug}>
-                    <Link href={`/topics/${s.slug}`}>
-                      <bdi>{s.name}</bdi>
-                    </Link>{" "}
-                    <span className="small" dir="ltr">
-                      +{s.delta.toLocaleString("he-IL")} ★
-                    </span>
-                    <br />
-                    <span className="muted small">
-                      כוכבי GitHub בין {s.previous_on} ל־{s.latest_on} (
-                      <a href={s.source_url} target="_blank" rel="noopener noreferrer">
-                        מקור
-                      </a>
-                      )
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-        </aside>
-      </div>
+      <TaskFinder tasks={tasks} />
+      <nav aria-label="כל המשימות" className="all-tasks">
+        <h2 className="sr-only">כל המשימות</h2>
+        <ul className="task-grid">
+          {tasks.map((t, i) => (
+            <li key={t.id} style={{ animationDelay: `${i * 50}ms` }}>
+              <Link href={`/do/${t.id}`} className="task-tile">
+                <span className="task-icon">
+                  <Icon name={t.icon} />
+                </span>
+                <span className="task-tile-text">
+                  <strong>{t.name}</strong>
+                  <span className="muted small">{t.description}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </>
+  );
+}
+
+async function WeekTeaser() {
+  const updates = (await getWeekUpdates(currentWeekStart())).slice(0, 4);
+  return (
+    <section className="teaser" aria-labelledby="teaser-h">
+      <div className="section-head">
+        <h2 id="teaser-h">חדש השבוע</h2>
+        <Link href="/week" className="more-link">
+          כל העדכונים ←
+        </Link>
+      </div>
+      {updates.length === 0 ? (
+        <p className="muted">
+          עדיין לא פורסמו עדכונים השבוע. <Link href="/archive">לארכיון</Link>
+        </p>
+      ) : (
+        <ul className="teaser-list">
+          {updates.map((u) => (
+            <li key={u.id}>
+              <a href={u.canonical_url} target="_blank" rel="noopener noreferrer" dir={u.title_he ? "rtl" : "ltr"} lang={u.title_he ? "he" : "en"}>
+                {u.title_he ?? u.title_original}
+              </a>
+              <span className="muted small">
+                {" "}
+                · {u.publisher} · {formatHeDate(u.published_at)}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   );
 }

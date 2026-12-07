@@ -4,10 +4,19 @@
     "task": "agentic-coding",
     "evaluated_at": "2026-12-07",
     "method_version": "v1",
-    "scores": { "usefulness": 88, "quality": 80, "ease": 85, "value": 70, "maturity": 85 },
+    "scores": {
+      "usefulness": 88,
+      "quality": 80,
+      "ease": 85,
+      "value": 70,
+      "maturity": 85
+    },
     "rationale": "מכסה את כל מחזור המשימה לפי התיעוד: קריאת קוד, עריכה, הרצת פקודות, commits ו־pull requests, בכמה משטחים. הסוכן יכול להריץ בדיקות ולתקן כשלים, וזה תומך באיכות. התקנה בפקודה אחת עם בדיקת גרסה. התמורה לעלות נמוכה יותר כי נדרש מנוי ומחיר מדויק טרם אומת. הערכה עריכתית לפי תיעוד; לא בוצעה השוואת ביצועים בהרצה.",
     "evidence": [
-      { "title": "Claude Code overview", "url": "https://code.claude.com/docs/en/overview" }
+      {
+        "title": "Claude Code overview",
+        "url": "https://code.claude.com/docs/en/overview"
+      }
     ]
   },
   {
@@ -15,10 +24,19 @@
     "task": "agentic-coding",
     "evaluated_at": "2026-12-07",
     "method_version": "v1",
-    "scores": { "usefulness": 82, "quality": 78, "ease": 85, "value": 75, "maturity": 75 },
+    "scores": {
+      "usefulness": 82,
+      "quality": 78,
+      "ease": 85,
+      "value": 75,
+      "maturity": 75
+    },
     "rationale": "סוכן טרמינל מקומי עם כמה דרכי התקנה (סקריפט, npm, Homebrew) והתחברות עם תוכנית ChatGPT קיימת, מה שמשפר תמורה לעלות למי שכבר משלם. קוד פתוח. התיעוד אינו מפרט דרישות מערכת, ולכן ציון הבשלות שמרני. הערכה עריכתית לפי תיעוד; לא בוצעה השוואת ביצועים בהרצה.",
     "evidence": [
-      { "title": "openai/codex README", "url": "https://github.com/openai/codex" }
+      {
+        "title": "openai/codex README",
+        "url": "https://github.com/openai/codex"
+      }
     ]
   },
   {
@@ -26,10 +44,19 @@
     "task": "agentic-coding",
     "evaluated_at": "2026-12-07",
     "method_version": "v1",
-    "scores": { "usefulness": 80, "quality": 78, "ease": 82, "value": 70, "maturity": 72 },
+    "scores": {
+      "usefulness": 80,
+      "quality": 78,
+      "ease": 82,
+      "value": 70,
+      "maturity": 72
+    },
     "rationale": "עובד ברקע בסביבת ענן ומסיים ב־pull request, ומריץ בדיקות ו־linters. אין צורך בהתקנה מקומית. מגבלות מתועדות: 59 דקות לסשן ב־GitHub Actions, מאגר וענף אחד למשימה. החוויה החדשה זמינה מאז 28 באוקטובר 2026, ולכן ציון הבשלות שמרני. הערכה עריכתית לפי תיעוד.",
     "evidence": [
-      { "title": "About GitHub Copilot cloud agent", "url": "https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent" }
+      {
+        "title": "About GitHub Copilot cloud agent",
+        "url": "https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent"
+      }
     ]
   },
   {
@@ -37,10 +64,19 @@
     "task": "local-llm",
     "evaluated_at": "2026-12-07",
     "method_version": "v1",
-    "scores": { "usefulness": 85, "quality": 70, "ease": 88, "value": 92, "maturity": 85 },
+    "scores": {
+      "usefulness": 85,
+      "quality": 70,
+      "ease": 88,
+      "value": 92,
+      "maturity": 85
+    },
     "rationale": "התקנה בפקודה אחת בשלוש מערכות הפעלה, הרצת מודל בפקודה אחת ו־API מקומי. קוד פתוח ברישיון MIT ולכן תמורה גבוהה. איכות התוצאה תלויה במודל הפתוח ובחומרה, ולכן הציון בה בינוני. הערכה עריכתית לפי תיעוד.",
     "evidence": [
-      { "title": "ollama/ollama README", "url": "https://github.com/ollama/ollama" }
+      {
+        "title": "ollama/ollama README",
+        "url": "https://github.com/ollama/ollama"
+      }
     ]
   },
   {
@@ -48,11 +84,215 @@
     "task": "pr-review",
     "evaluated_at": "2026-12-07",
     "method_version": "v1",
-    "scores": { "usefulness": 80, "quality": 72, "ease": 70, "value": 70, "maturity": 78 },
+    "scores": {
+      "usefulness": 80,
+      "quality": 72,
+      "ease": 70,
+      "value": 70,
+      "maturity": 78
+    },
     "rationale": "Action רשמי עם דוגמת workflow מוכנה לסקירה אוטומטית והרשאות כלים מפורשות. ההטמעה דורשת הרשאת admin והגדרת סוד API, וכל ריצה צורכת טוקנים. הערכה עריכתית לפי תיעוד; לא נמדדה איכות ההערות בהרצה.",
     "evidence": [
-      { "title": "anthropics/claude-code-action", "url": "https://github.com/anthropics/claude-code-action" },
-      { "title": "Solutions guide", "url": "https://github.com/anthropics/claude-code-action/blob/main/docs/solutions.md" }
+      {
+        "title": "anthropics/claude-code-action",
+        "url": "https://github.com/anthropics/claude-code-action"
+      },
+      {
+        "title": "Solutions guide",
+        "url": "https://github.com/anthropics/claude-code-action/blob/main/docs/solutions.md"
+      }
+    ]
+  },
+  {
+    "topic": "gemini-notebook",
+    "task": "summarize-pdf",
+    "evaluated_at": "2026-12-07",
+    "method_version": "v1",
+    "scores": {
+      "usefulness": 88,
+      "quality": 82,
+      "ease": 90,
+      "value": 95,
+      "maturity": 80
+    },
+    "rationale": "מותאם במיוחד לסיכום מסמכים: תשובות מעוגנות רק במקורות שהועלו, תמיכה ב־PDF ובעשרות מקורות במחברת, וחינמי. מגבלות גודל ושאילתות יומיות לא פורטו בעמוד שנבדק. הערכה עריכתית לפי תיעוד רשמי.",
+    "evidence": [
+      {
+        "title": "Gemini Notebook — Google for Education",
+        "url": "https://edu.google.com/ai-notebooklm/?pt_ref=ai"
+      },
+      {
+        "title": "Gemini Notebook limits",
+        "url": "https://support.google.com/notebooklm/answer/16213268"
+      }
+    ]
+  },
+  {
+    "topic": "claude-app",
+    "task": "summarize-pdf",
+    "evaluated_at": "2026-12-07",
+    "method_version": "v1",
+    "scores": {
+      "usefulness": 86,
+      "quality": 85,
+      "ease": 92,
+      "value": 80,
+      "maturity": 85
+    },
+    "rationale": "העלאת PDF עד 1000 עמודים ו־500MB, ניתוח חזותי עד 100 עמודים, בלי התקנה. מסלול חינמי עם מגבלת שימוש מתחדשת. הערכה עריכתית לפי תיעוד רשמי.",
+    "evidence": [
+      {
+        "title": "Upload files to Claude",
+        "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+      },
+      {
+        "title": "Claude pricing",
+        "url": "https://claude.com/pricing"
+      }
+    ]
+  },
+  {
+    "topic": "chatgpt",
+    "task": "summarize-pdf",
+    "evaluated_at": "2026-12-07",
+    "method_version": "v1",
+    "scores": {
+      "usefulness": 78,
+      "quality": 78,
+      "ease": 92,
+      "value": 72,
+      "maturity": 85
+    },
+    "rationale": "תומך בהעלאת קבצים גם במסלול החינמי, אבל במכסה מוגבלת שלא פורטה במספרים. הערכה עריכתית לפי עמוד התוכניות.",
+    "evidence": [
+      {
+        "title": "ChatGPT pricing",
+        "url": "https://chatgpt.com/pricing"
+      }
+    ]
+  },
+  {
+    "topic": "meeting-action-items",
+    "task": "meeting-to-tasks",
+    "evaluated_at": "2026-12-07",
+    "method_version": "v1",
+    "scores": {
+      "usefulness": 90,
+      "quality": 80,
+      "ease": 92,
+      "value": 95,
+      "maturity": 75
+    },
+    "rationale": "פרומפט מוכן שמחייב ציטוט לכל משימה ומסמן שדות חסרים, ועובד במסלולים חינמיים. האיכות תלויה בתמלול ובעוזר שנבחר. שיטת עבודה, לא מוצר.",
+    "evidence": [
+      {
+        "title": "Upload files to Claude",
+        "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+      }
+    ]
+  },
+  {
+    "topic": "claude-app",
+    "task": "meeting-to-tasks",
+    "evaluated_at": "2026-12-07",
+    "method_version": "v1",
+    "scores": {
+      "usefulness": 84,
+      "quality": 82,
+      "ease": 90,
+      "value": 82,
+      "maturity": 85
+    },
+    "rationale": "צירוף קובץ תמלול ישירות לצ׳אט במסלול החינמי. הערכה עריכתית לפי תיעוד רשמי.",
+    "evidence": [
+      {
+        "title": "Upload files to Claude",
+        "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+      },
+      {
+        "title": "Claude pricing",
+        "url": "https://claude.com/pricing"
+      }
+    ]
+  },
+  {
+    "topic": "chatgpt",
+    "task": "meeting-to-tasks",
+    "evaluated_at": "2026-12-07",
+    "method_version": "v1",
+    "scores": {
+      "usefulness": 80,
+      "quality": 78,
+      "ease": 90,
+      "value": 75,
+      "maturity": 85
+    },
+    "rationale": "חלופה חינמית עם העלאות מוגבלות. הערכה עריכתית לפי עמוד התוכניות.",
+    "evidence": [
+      {
+        "title": "ChatGPT pricing",
+        "url": "https://chatgpt.com/pricing"
+      }
+    ]
+  },
+  {
+    "topic": "claude-code",
+    "task": "write-tests",
+    "evaluated_at": "2026-12-07",
+    "method_version": "v1",
+    "scores": {
+      "usefulness": 90,
+      "quality": 82,
+      "ease": 80,
+      "value": 65,
+      "maturity": 85
+    },
+    "rationale": "כותב בדיקות, מריץ ומתקן בלולאה אחת לפי התיעוד. דורש מנוי, ולכן ציון תמורה נמוך יותר למי שמחפש פתרון חינמי.",
+    "evidence": [
+      {
+        "title": "Claude Code overview",
+        "url": "https://code.claude.com/docs/en/overview"
+      }
+    ]
+  },
+  {
+    "topic": "github-copilot",
+    "task": "write-tests",
+    "evaluated_at": "2026-12-07",
+    "method_version": "v1",
+    "scores": {
+      "usefulness": 78,
+      "quality": 74,
+      "ease": 90,
+      "value": 90,
+      "maturity": 85
+    },
+    "rationale": "מסלול Free עם 2000 השלמות בחודש ועבודה בתוך העורך. מתאים לבדיקות ברמת פונקציה; פחות למודול שלם.",
+    "evidence": [
+      {
+        "title": "Plans for GitHub Copilot",
+        "url": "https://docs.github.com/en/copilot/get-started/plans"
+      }
+    ]
+  },
+  {
+    "topic": "codex-cli",
+    "task": "write-tests",
+    "evaluated_at": "2026-12-07",
+    "method_version": "v1",
+    "scores": {
+      "usefulness": 82,
+      "quality": 78,
+      "ease": 82,
+      "value": 72,
+      "maturity": 75
+    },
+    "rationale": "סוכן טרמינל שמוסיף ומריץ בדיקות; דורש תוכנית ChatGPT בתשלום או API.",
+    "evidence": [
+      {
+        "title": "openai/codex README",
+        "url": "https://github.com/openai/codex"
+      }
     ]
   }
 ]

@@ -1,0 +1,134 @@
+{
+  "slug": "meeting-action-items",
+  "type": "workflow",
+  "category": "productivity",
+  "tags": [
+    "פגישות",
+    "משימות",
+    "פרומפט",
+    "חינמי"
+  ],
+  "aliases": [
+    "action items",
+    "meeting notes"
+  ],
+  "name": "מפגישה לרשימת משימות",
+  "homepage": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+  "goal": "להפוך תמלול או סיכום של פגישה לרשימת משימות עם אחראי, תאריך יעד ושאלות פתוחות.",
+  "audience": "מנהלים, ראשי צוותים וכל מי שיוצא מפגישה עם הרבה החלטות ומעט זמן.",
+  "example_task": "להדביק תמלול של פגישת צוות ולקבל טבלת משימות מוכנה להעתקה למערכת ניהול המשימות.",
+  "pros": [
+    "עובד עם מסלולים חינמיים של עוזרי צ׳אט.",
+    "פרומפט אחד, תוצאה בפורמט קבוע שקל להעתיק."
+  ],
+  "cons": [
+    "תמלול פגישה עלול לכלול מידע רגיש — בדקו מה מותר לשתף.",
+    "המודל עלול לפספס משימה שנאמרה במרומז; בדקו מול התמלול."
+  ],
+  "prerequisites": [
+    "תמלול או הערות מהפגישה (טקסט או קובץ)",
+    "חשבון בעוזר צ׳אט (Claude או ChatGPT, אפשר חינמי)"
+  ],
+  "steps": [
+    {
+      "title": "הכינו את הטקסט",
+      "body": "ייצאו תמלול מכלי הפגישות או הדביקו את ההערות שלכם."
+    },
+    {
+      "title": "הדביקו את הפרומפט ואת התמלול",
+      "body": "השתמשו בפרומפט המוכן.",
+      "code": {
+        "label": "פרומפט",
+        "lang": "prompt",
+        "content": "להלן תמלול פגישה. הפק בעברית: (1) טבלת משימות עם העמודות: משימה, אחראי, תאריך יעד, ציטוט מהתמלול שמבסס אותה; (2) החלטות שהתקבלו; (3) שאלות פתוחות. אם אחראי או תאריך לא נאמרו — כתוב \"לא צוין\". אל תמציא משימות.\n\n[הדביקו כאן את התמלול]"
+      }
+    },
+    {
+      "title": "בדקו והעבירו",
+      "body": "עברו על הטבלה מול הציטוטים והעתיקו למערכת המשימות."
+    }
+  ],
+  "verification": {
+    "how": "בדקו שלכל משימה יש ציטוט מהתמלול, ושאין משימה בלי בסיס.",
+    "expected": "טבלה שבה כל שורה נתמכת בציטוט, ושדות חסרים מסומנים ״לא צוין״."
+  },
+  "examples": [
+    {
+      "title": "העלאת קובץ תמלול ל־Claude — מדריך רשמי",
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "kind": "docs",
+      "basis": "docs"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Upload files to Claude",
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "publisher": "Anthropic",
+      "accessed": "2026-12-07"
+    },
+    {
+      "title": "Claude pricing",
+      "url": "https://claude.com/pricing",
+      "publisher": "Anthropic",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "claims": [
+    {
+      "text": "אפשר לצרף עד 20 קבצים לצ׳אט אחד ב־Claude.",
+      "evidence_url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "evidence_quote": "Up to 20 files per chat"
+    }
+  ],
+  "pricing": {
+    "status": "verified",
+    "text": "אפשר לבצע במסלול החינמי של Claude (עם מגבלת שימוש מתחדשת).",
+    "source_url": "https://claude.com/pricing",
+    "checked_at": "2026-12-07"
+  },
+  "availability": {
+    "status": "verified",
+    "text": "בכל עוזר צ׳אט שמקבל טקסט או קבצים; נבדק מול Claude.",
+    "source_url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+    "checked_at": "2026-12-07"
+  },
+  "outcome": "טבלת משימות עם אחראי, תאריך יעד וציטוט תומך, ועוד רשימת החלטות ושאלות פתוחות.",
+  "start_needs": [
+    "תמלול או הערות מהפגישה",
+    "חשבון חינמי ב־Claude או ב־ChatGPT"
+  ],
+  "time_to_start": "כ־2 דקות",
+  "free_tier": {
+    "status": "verified",
+    "available": "yes",
+    "text": "עובד במסלול החינמי של Claude (מגבלת שימוש כל 5 שעות וכל שבוע).",
+    "source_url": "https://claude.com/pricing",
+    "checked_at": "2026-12-07"
+  },
+  "cta": {
+    "label": "העתק פרומפט",
+    "url": "https://claude.ai",
+    "kind": "copy"
+  },
+  "quickstart": {
+    "sample_input": "דנה: אני אסגור את הספק עד יום חמישי. יוסי: אני צריך את המספרים מהכספים לפני שנחליט על התקציב. דנה: אז נקבע שוב ביום ראשון.",
+    "steps": [
+      "העתיקו את הפרומפט",
+      "פתחו את Claude או ChatGPT והדביקו את הפרומפט עם התמלול",
+      "בדקו את הטבלה מול הציטוטים"
+    ],
+    "expected_output": "משימה: סגירת ספק · אחראי: דנה · יעד: יום חמישי. משימה: קבלת מספרים מהכספים · אחראי: יוסי · יעד: לא צוין. החלטה: פגישת המשך ביום ראשון. שאלה פתוחה: גובה התקציב.",
+    "prompt": "להלן תמלול פגישה. הפק בעברית: (1) טבלת משימות עם העמודות: משימה, אחראי, תאריך יעד, ציטוט מהתמלול שמבסס אותה; (2) החלטות שהתקבלו; (3) שאלות פתוחות. אם אחראי או תאריך לא נאמרו — כתוב \"לא צוין\". אל תמציא משימות.\n\n[הדביקו כאן את התמלול]",
+    "example": {
+      "title": "מדריך העלאת קבצים ל־Claude",
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "basis": "docs"
+    }
+  },
+  "data_notice": {
+    "sends": "תמלול הפגישה — עלול לכלול שמות, נתונים עסקיים ומידע אישי",
+    "service": "שירות הצ׳אט שבחרתם (למשל Anthropic או OpenAI)",
+    "verified": false
+  }
+}

@@ -15,11 +15,15 @@ export async function migrate(dir = join(process.cwd(), "db/migrations"), quiet 
   for (const f of files) {
     if (applied.has(f)) continue;
     const body = readFileSync(join(dir, f), "utf8");
-    await sql.begin(async (tx) => {
+    const done = await sql.begin(async (tx) => {
+      await tx`select pg_advisory_xact_lock(424242)`; // concurrent deploys: one applies, the other sees it applied
+      const [already] = await tx`select 1 from ais._migrations where name = ${f}`;
+      if (already) return false;
       await tx.unsafe(body);
       await tx`insert into ais._migrations (name) values (${f})`;
+      return true;
     });
-    if (!quiet) console.log(`applied ${f}`);
+    if (done && !quiet) console.log(`applied ${f}`);
   }
   if (!quiet) console.log("migrations up to date");
 }

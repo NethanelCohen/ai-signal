@@ -130,5 +130,42 @@
     "text": "נתמך ב־Claude, ‏ChatGPT, ‏VS Code, ‏Cursor ולקוחות נוספים.",
     "source_url": "https://modelcontextprotocol.io/docs/getting-started/intro",
     "checked_at": "2026-12-07"
+  },
+  "outcome": "הסוכן או הצ׳אט שלכם מקבלים גישה לכלים ולנתונים חיצוניים דרך חיבור סטנדרטי אחד.",
+  "start_needs": [
+    "לקוח שתומך ב־MCP (למשל Claude Code או VS Code)",
+    "שרת MCP (מוכן או משלכם)"
+  ],
+  "time_to_start": "כ־5 דקות לשרת מוכן",
+  "free_tier": {
+    "status": "verified",
+    "available": "yes",
+    "text": "הפרוטוקול פתוח וחינמי. עלות תלויה בלקוח ובשרת שבוחרים.",
+    "source_url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+    "checked_at": "2026-12-07"
+  },
+  "cta": {
+    "label": "התחל בהגדרה",
+    "url": "https://code.claude.com/docs/en/mcp",
+    "kind": "setup"
+  },
+  "quickstart": {
+    "sample_input": "רוצים ש־Claude Code יקרא מסמכים מ־Notion.",
+    "steps": [
+      "הריצו: claude mcp add --transport http notion https://mcp.notion.com/mcp",
+      "הריצו claude ואז /mcp כדי להתחבר",
+      "בקשו מהסוכן לחפש מסמך"
+    ],
+    "expected_output": "השרת מסומן ✔ Connected ב־claude mcp list, והסוכן מחזיר תוצאות מהמערכת המחוברת.",
+    "example": {
+      "title": "מדריך MCP ב־Claude Code",
+      "url": "https://code.claude.com/docs/en/mcp",
+      "basis": "docs"
+    }
+  },
+  "data_notice": {
+    "sends": "הנתונים שהכלים בשרת קוראים או כותבים",
+    "service": "השרת שמחברים ושירות ה־AI",
+    "verified": false
   }
 }

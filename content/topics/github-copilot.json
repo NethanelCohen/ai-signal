@@ -1,0 +1,132 @@
+{
+  "slug": "github-copilot",
+  "type": "tool",
+  "category": "coding",
+  "tags": [
+    "השלמת קוד",
+    "IDE",
+    "בדיקות",
+    "חינמי"
+  ],
+  "aliases": [
+    "GitHub Copilot",
+    "Copilot Free"
+  ],
+  "name": "GitHub Copilot",
+  "homepage": "https://github.com/features/copilot",
+  "goal": "לקבל השלמות קוד וצ׳אט בתוך עורך הקוד, כולל כתיבת בדיקות לקוד הקיים.",
+  "audience": "מפתחים שרוצים עזרה בתוך ה־IDE, כולל מי שמתחיל במסלול חינמי.",
+  "example_task": "לבחור פונקציה ב־VS Code ולבקש מ־Copilot לכתוב לה בדיקות יחידה.",
+  "pros": [
+    "מסלול Copilot Free עם 2000 השלמות בחודש.",
+    "עובד בתוך העורך, בלי להחליף כלי."
+  ],
+  "cons": [
+    "מכסת הצ׳אט במסלול החינמי לא מפורטת במספרים בעמוד שנבדק.",
+    "תוכניות בתשלום: Pro ‏$10 לחודש, ‏Pro+ ‏$39 לחודש."
+  ],
+  "prerequisites": [
+    "חשבון GitHub",
+    "עורך נתמך (למשל VS Code)"
+  ],
+  "steps": [
+    {
+      "title": "הפעילו את Copilot",
+      "body": "התקינו את הרחבת GitHub Copilot בעורך והתחברו לחשבון GitHub."
+    },
+    {
+      "title": "בחרו קוד ובקשו בדיקות",
+      "body": "סמנו פונקציה ופתחו את הצ׳אט עם הפרומפט.",
+      "code": {
+        "label": "פרומפט",
+        "lang": "prompt",
+        "content": "Write unit tests for the selected function. Cover normal input, edge cases and invalid input. Use the test framework already used in this project."
+      }
+    },
+    {
+      "title": "הריצו",
+      "body": "שמרו את קובץ הבדיקות והריצו את חבילת הבדיקות."
+    }
+  ],
+  "verification": {
+    "how": "הריצו את הבדיקות החדשות ושנו בכוונה את הפונקציה כדי לוודא שהן נכשלות.",
+    "expected": "הבדיקות עוברות על הקוד המקורי ונכשלות כשהקוד שבור."
+  },
+  "examples": [
+    {
+      "title": "Plans for GitHub Copilot — תיעוד רשמי",
+      "url": "https://docs.github.com/en/copilot/get-started/plans",
+      "kind": "docs",
+      "basis": "docs"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Plans for GitHub Copilot",
+      "url": "https://docs.github.com/en/copilot/get-started/plans",
+      "publisher": "GitHub",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Copilot Free מוגבל ל־2000 השלמות בחודש.",
+      "evidence_url": "https://docs.github.com/en/copilot/get-started/plans",
+      "evidence_quote": "Limited to 2000 completions per month on Copilot Free"
+    },
+    {
+      "text": "Copilot Pro עולה $10 לחודש.",
+      "evidence_url": "https://docs.github.com/en/copilot/get-started/plans",
+      "evidence_quote": "$10 USD per month"
+    }
+  ],
+  "pricing": {
+    "status": "verified",
+    "text": "Free ‏$0 (2000 השלמות בחודש); ‏Pro ‏$10 לחודש; ‏Pro+ ‏$39 לחודש.",
+    "source_url": "https://docs.github.com/en/copilot/get-started/plans",
+    "checked_at": "2026-12-07"
+  },
+  "availability": {
+    "status": "unverified",
+    "text": "עורכים נתמכים כמו VS Code ו־JetBrains; רשימה מלאה טרם אומתה."
+  },
+  "outcome": "בדיקות יחידה והשלמות קוד בתוך העורך, על הקוד שכבר פתוח אצלכם.",
+  "start_needs": [
+    "חשבון GitHub",
+    "הרחבת Copilot בעורך"
+  ],
+  "time_to_start": "כ־3 דקות",
+  "free_tier": {
+    "status": "verified",
+    "available": "limited",
+    "text": "Copilot Free: עד 2000 השלמות בחודש ומכסת AI Credits. Pro ‏$10 לחודש.",
+    "source_url": "https://docs.github.com/en/copilot/get-started/plans",
+    "checked_at": "2026-12-07"
+  },
+  "cta": {
+    "label": "התחל בהגדרה",
+    "url": "https://github.com/features/copilot",
+    "kind": "setup"
+  },
+  "quickstart": {
+    "sample_input": "פונקציה slugify(text) בלי בדיקות.",
+    "steps": [
+      "התקינו את הרחבת Copilot ב־VS Code והתחברו",
+      "סמנו את הפונקציה ופתחו את Copilot Chat",
+      "הדביקו את הפרומפט",
+      "שמרו את הבדיקות והריצו אותן"
+    ],
+    "expected_output": "קובץ בדיקות עם מקרים רגילים, מקרי קצה וקלט לא תקין — שעובר.",
+    "prompt": "Write unit tests for the selected function. Cover normal input, edge cases and invalid input. Use the test framework already used in this project.",
+    "example": {
+      "title": "Plans for GitHub Copilot",
+      "url": "https://docs.github.com/en/copilot/get-started/plans",
+      "basis": "docs"
+    }
+  },
+  "data_notice": {
+    "sends": "קטעי הקוד שבעורך ותוכן הצ׳אט",
+    "service": "GitHub (Copilot)",
+    "verified": false
+  }
+}

@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { connection } from "next/server";
 import { isDbConfigured } from "@/lib/db";
 
 export function Loading({ label = "טוען…" }: { label?: string }) {
@@ -31,8 +33,17 @@ export function NotConfigured() {
   );
 }
 
-/** Render children only when the DB is configured. */
-export function RequireDb({ children }: { children: React.ReactNode }) {
+async function DbGate({ children }: { children: React.ReactNode }) {
+  await connection(); // decide at request time, never bake "not configured" into the build
   if (!isDbConfigured()) return <NotConfigured />;
   return <>{children}</>;
+}
+
+/** Render children only when the DB is configured (checked per request). */
+export function RequireDb({ children }: { children: React.ReactNode }) {
+  return (
+    <Suspense fallback={<Loading />}>
+      <DbGate>{children}</DbGate>
+    </Suspense>
+  );
 }

@@ -1,6 +1,6 @@
 import { connection } from "next/server";
 import { readOnly } from "./db";
-import type { TopicContent, ScoreKey } from "./content-schema";
+import type { TopicContent, ScoreKey, TaskPick } from "./content-schema";
 import { rank, totalScore, type Scores, type Weights } from "./scoring";
 
 export type UpdateRow = {
@@ -131,8 +131,10 @@ export async function getRankings(): Promise<{ method: { version: string; weight
   return readOnly(async (sql) => {
     const [method] = await sql<{ version: string; weights: Weights; description: string }[]>`
       select version, weights, description from ais.scoring_methods where active`;
-    const tasks = await sql<{ id: string; name: string; category: string; description: string; candidates: string[] }[]>`
-      select id, name, category, description, candidates from ais.tasks order by id`;
+    const tasks = (
+      await sql<{ id: string; name: string; category: string; description: string; picks: TaskPick[] }[]>`
+        select id, name, category, description, picks from ais.tasks order by sort_order, id`
+    ).map((t) => ({ ...t, candidates: t.picks.map((p) => p.topic) }));
     const evals = await sql<
       { task_id: string; topic_id: string; slug: string; name: string; scores: Scores; rationale: string; evidence: { title: string; url: string }[]; evaluated_at: string; method_version: string; rn: number }[]
     >`
@@ -231,3 +233,88 @@ export async function getUpdateCategories() {
 
 export { totalScore };
 export type { ScoreKey };
+
+// ------------------------------------------------------------------ task-first discovery
+
+export type TaskSummary = {
+  id: string;
+  name: string;
+  description: string;
+  icon: string;
+  keywords: string[];
+  featured: boolean;
+  category: string;
+  pick_names: string[];
+};
+
+export async function getTasks(): Promise<TaskSummary[]> {
+  await connection();
+  return readOnly(async (sql) => {
+    const rows = await sql<(Omit<TaskSummary, "pick_names"> & { picks: TaskPick[] })[]>`
+      select id, name, description, icon, keywords, featured, category, picks from ais.tasks order by sort_order, id`;
+    const topics = await sql<{ slug: string; name: string }[]>`select slug, name from ais.topics`;
+    const name = new Map(topics.map((t) => [t.slug, t.name]));
+    return rows.map(({ picks, ...r }) => ({ ...r, pick_names: picks.map((p) => name.get(p.topic)).filter((x): x is string => Boolean(x)) }));
+  });
+}
+
+export type Recommendation = {
+  slug: string;
+  name: string;
+  type: TopicContent["type"];
+  why: string;
+  prompt: string | null;
+  outcome: string;
+  start_needs: string[];
+  time_to_start: string;
+  free_tier: TopicContent["free_tier"];
+  pricing: TopicContent["pricing"];
+  cta: TopicContent["cta"];
+  example: TopicContent["quickstart"]["example"];
+  data_notice: TopicContent["data_notice"] | null;
+  score: number | null;
+  rank: number | null;
+  evaluated_at: string | null;
+};
+
+/** Recommendations for one task: picks ordered by published score (rated first), each with first-glance facts. */
+export async function getTaskRecommendations(taskId: string) {
+  await connection();
+  const rankings = await getRankings();
+  const ranking = rankings.tasks.find((t) => t.id === taskId);
+  return readOnly(async (sql) => {
+    const [task] = await sql<{ id: string; name: string; description: string; icon: string; picks: TaskPick[] }[]>`
+      select id, name, description, icon, picks from ais.tasks where id = ${taskId}`;
+    if (!task || !ranking) return null;
+    const slugs = task.picks.map((p) => p.topic);
+    const topics = await sql<{ slug: string; name: string; type: TopicContent["type"]; content: TopicContent }[]>`
+      select t.slug, t.name, t.type, v.content from ais.topics t join ais.topic_versions v on v.id = t.published_version_id
+      where t.slug = any(${slugs})`;
+    const recs: Recommendation[] = [];
+    for (const pick of task.picks) {
+      const t = topics.find((x) => x.slug === pick.topic);
+      if (!t) continue; // not published (yet)
+      const r = ranking.tools.find((x) => x.slug === pick.topic);
+      recs.push({
+        slug: t.slug,
+        name: t.name,
+        type: t.type,
+        why: pick.why,
+        prompt: pick.prompt ?? t.content.quickstart.prompt ?? null,
+        outcome: t.content.outcome,
+        start_needs: t.content.start_needs,
+        time_to_start: t.content.time_to_start,
+        free_tier: t.content.free_tier,
+        pricing: t.content.pricing,
+        cta: t.content.cta,
+        example: t.content.quickstart.example,
+        data_notice: t.content.data_notice ?? null,
+        score: r?.total ?? null,
+        rank: r?.rank ?? null,
+        evaluated_at: r?.evaluated_at ?? null,
+      });
+    }
+    recs.sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999));
+    return { task: { id: task.id, name: task.name, description: task.description, icon: task.icon }, recs, method: rankings.method.version };
+  });
+}

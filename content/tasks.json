@@ -1,6 +1,67 @@
 [
-  { "id": "agentic-coding", "name": "סוכן שמבצע משימות פיתוח במאגר", "category": "coding", "description": "העברת משימת פיתוח שלמה (באג, בדיקות, שינוי קטן) לסוכן שקורא קוד, עורך ומריץ בדיקות.", "candidates": ["claude-code", "codex-cli", "copilot-cloud-agent"] },
-  { "id": "pr-review", "name": "סקירת קוד אוטומטית ב־Pull Request", "category": "automation", "description": "הערות AI אוטומטיות על כל pull request לפני הסקירה האנושית.", "candidates": ["ai-pr-review"] },
-  { "id": "local-llm", "name": "הרצת מודל שפה מקומית", "category": "local-models", "description": "שימוש במודל שפה בלי לשלוח נתונים לשירות חיצוני.", "candidates": ["ollama"] },
-  { "id": "connect-tools", "name": "חיבור מודל לנתונים ולכלים", "category": "integration", "description": "חיבור אפליקציית AI למערכות חיצוניות וקבלת פלט שקוד יכול לצרוך.", "candidates": ["mcp", "structured-outputs"] }
+  {
+    "id": "summarize-pdf", "name": "לסכם PDF", "category": "productivity", "icon": "doc", "featured": true, "sort_order": 10,
+    "description": "לקבל סיכום קצר ומדויק של מסמך ארוך, עם הפניה לעמודים.",
+    "keywords": ["סיכום", "לסכם", "pdf", "מסמך", "דוח", "מאמר", "קובץ", "תקציר", "summarize", "summary", "document"],
+    "picks": [
+      { "topic": "gemini-notebook", "why": "חינמי, ומחזיר תשובות שמעוגנות רק במסמכים שהעליתם עם הפניה לקטע — מתאים גם לכמה קבצים יחד." },
+      { "topic": "claude-app", "why": "מקבל PDF עד 1000 עמודים ומבין גם גרפים וטבלאות במסמכים של עד 100 עמודים. יש מסלול חינמי." },
+      { "topic": "chatgpt", "why": "אם כבר יש לכם חשבון — העלאת קובץ אפשרית גם במסלול החינמי, במכסה מוגבלת." }
+    ]
+  },
+  {
+    "id": "meeting-to-tasks", "name": "להפוך פגישה לרשימת משימות", "category": "productivity", "icon": "meeting", "featured": true, "sort_order": 20,
+    "description": "מתמלול או מהערות — לטבלת משימות עם אחראי ותאריך יעד.",
+    "keywords": ["פגישה", "ישיבה", "משימות", "תמלול", "סיכום פגישה", "פרוטוקול", "action items", "meeting", "todo"],
+    "picks": [
+      { "topic": "meeting-action-items", "why": "פרומפט מוכן שמחייב ציטוט מהתמלול לכל משימה, כדי שלא יומצאו משימות. עובד בחינם." },
+      { "topic": "claude-app", "why": "מסלול חינמי, אפשר לצרף קובץ תמלול ישירות לצ׳אט.", "prompt": "להלן תמלול פגישה. הפק בעברית: (1) טבלת משימות עם העמודות: משימה, אחראי, תאריך יעד, ציטוט מהתמלול שמבסס אותה; (2) החלטות שהתקבלו; (3) שאלות פתוחות. אם אחראי או תאריך לא נאמרו — כתוב \"לא צוין\". אל תמציא משימות." },
+      { "topic": "chatgpt", "why": "חלופה חינמית אם כבר עובדים עם ChatGPT.", "prompt": "להלן תמלול פגישה. הפק בעברית: (1) טבלת משימות עם העמודות: משימה, אחראי, תאריך יעד, ציטוט מהתמלול שמבסס אותה; (2) החלטות שהתקבלו; (3) שאלות פתוחות. אם אחראי או תאריך לא נאמרו — כתוב \"לא צוין\". אל תמציא משימות." }
+    ]
+  },
+  {
+    "id": "write-tests", "name": "לכתוב בדיקות לקוד", "category": "coding", "icon": "test", "featured": true, "sort_order": 30,
+    "description": "בדיקות יחידה לקוד קיים, שרצות ומכסות מקרי קצה.",
+    "keywords": ["בדיקות", "טסטים", "test", "tests", "unit test", "בדיקות יחידה", "qa", "כיסוי"],
+    "picks": [
+      { "topic": "claude-code", "why": "כותב את הבדיקות, מריץ אותן ומתקן כשלים בעצמו — מתאים למודול שלם. דורש מנוי.", "prompt": "write tests for the auth module, run them, and fix any failures" },
+      { "topic": "github-copilot", "why": "בתוך העורך, עם מסלול Free — הכי מהיר לבדיקות לפונקציה אחת." },
+      { "topic": "codex-cli", "why": "חלופה בטרמינל למי שיש תוכנית ChatGPT בתשלום." }
+    ]
+  },
+  {
+    "id": "agentic-coding", "name": "להעביר משימת פיתוח לסוכן", "category": "coding", "icon": "code", "featured": false, "sort_order": 40,
+    "description": "סוכן שקורא קוד, עורך קבצים, מריץ בדיקות ומחזיר שינוי מוכן.",
+    "keywords": ["סוכן", "באג", "פיצ׳ר", "פיתוח", "קוד", "agent", "refactor", "ריפקטור"],
+    "picks": [
+      { "topic": "claude-code", "why": "מכסה את כל מחזור המשימה במאגר, מקומית או בענן, עד commit או pull request." },
+      { "topic": "codex-cli", "why": "סוכן טרמינל עם התחברות דרך תוכנית ChatGPT קיימת." },
+      { "topic": "copilot-cloud-agent", "why": "עובד ברקע בענן ב־GitHub ומחזיר pull request, בלי התקנה מקומית." }
+    ]
+  },
+  {
+    "id": "pr-review", "name": "סקירת קוד אוטומטית ב־Pull Request", "category": "automation", "icon": "review", "featured": false, "sort_order": 50,
+    "description": "הערות AI אוטומטיות על כל pull request לפני הסקירה האנושית.",
+    "keywords": ["סקירת קוד", "code review", "pull request", "pr", "ביקורת קוד"],
+    "picks": [
+      { "topic": "ai-pr-review", "why": "Action רשמי עם workflow מוכן והרשאות כלים מפורשות. ההרצות מחויבות לפי שימוש ב־API." }
+    ]
+  },
+  {
+    "id": "local-llm", "name": "להריץ מודל שפה על המחשב שלי", "category": "local-models", "icon": "chip", "featured": true, "sort_order": 60,
+    "description": "מודל שפה בלי לשלוח נתונים לשירות חיצוני.",
+    "keywords": ["מקומי", "אופליין", "פרטיות", "local", "offline", "llm", "מודל"],
+    "picks": [
+      { "topic": "ollama", "why": "חינמי וקוד פתוח, התקנה בפקודה אחת ו־API מקומי. הנתונים לא יוצאים מהמחשב." }
+    ]
+  },
+  {
+    "id": "connect-tools", "name": "לחבר AI לכלים ולנתונים שלי", "category": "integration", "icon": "plug", "featured": false, "sort_order": 70,
+    "description": "חיבור עוזר AI למערכות חיצוניות וקבלת פלט שקוד יכול לצרוך.",
+    "keywords": ["חיבור", "אינטגרציה", "mcp", "api", "json", "כלים", "נתונים"],
+    "picks": [
+      { "topic": "mcp", "why": "תקן פתוח וחינמי שנתמך ב־Claude, ‏ChatGPT, ‏VS Code ו־Cursor." },
+      { "topic": "structured-outputs", "why": "כשצריך שהתשובה תהיה JSON תקין לקוד. דורש Claude API בתשלום לפי שימוש." }
+    ]
+  }
 ]

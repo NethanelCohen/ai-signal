@@ -2,8 +2,15 @@
   "slug": "claude-code",
   "type": "agent",
   "category": "coding",
-  "tags": ["סוכן קוד", "טרמינל", "Anthropic", "אוטומציה"],
-  "aliases": ["Claude Code"],
+  "tags": [
+    "סוכן קוד",
+    "טרמינל",
+    "Anthropic",
+    "אוטומציה"
+  ],
+  "aliases": [
+    "Claude Code"
+  ],
   "name": "Claude Code",
   "repo": "anthropics/claude-code",
   "homepage": "https://code.claude.com/docs/en/overview",
@@ -28,35 +35,159 @@
   "setup": {
     "intro": "התקנה רשמית (Native Install). בסיום פתחו חלון טרמינל חדש.",
     "code": [
-      { "label": "macOS, Linux, WSL", "lang": "bash", "content": "curl -fsSL https://claude.ai/install.sh | bash" },
-      { "label": "Windows PowerShell", "lang": "powershell", "content": "irm https://claude.ai/install.ps1 | iex" },
-      { "label": "Homebrew", "lang": "bash", "content": "brew install --cask claude-code" }
+      {
+        "label": "macOS, Linux, WSL",
+        "lang": "bash",
+        "content": "curl -fsSL https://claude.ai/install.sh | bash"
+      },
+      {
+        "label": "Windows PowerShell",
+        "lang": "powershell",
+        "content": "irm https://claude.ai/install.ps1 | iex"
+      },
+      {
+        "label": "Homebrew",
+        "lang": "bash",
+        "content": "brew install --cask claude-code"
+      }
     ]
   },
   "steps": [
-    { "title": "בדקו שההתקנה הצליחה", "body": "פתחו טרמינל חדש והריצו את הפקודה. התקנה תקינה מדפיסה מספר גרסה.", "code": { "label": "בדיקת גרסה", "lang": "bash", "content": "claude --version" } },
-    { "title": "הפעילו את Claude Code בפרויקט", "body": "עברו לתיקיית הפרויקט והפעילו. בשימוש הראשון תתבקשו להתחבר.", "code": { "label": "הפעלה", "lang": "bash", "content": "cd your-project\nclaude" } },
-    { "title": "תנו משימה מוגדרת", "body": "נסחו משימה עם תוצאה שאפשר לבדוק: מה לשנות, ואיך לוודא שזה עובד.", "code": { "label": "משימה לדוגמה", "lang": "bash", "content": "claude \"write tests for the auth module, run them, and fix any failures\"" } },
-    { "title": "עברו על השינויים", "body": "בדקו את ה־diff, הריצו את הבדיקות בעצמכם, ורק אז בקשו commit או pull request." }
+    {
+      "title": "בדקו שההתקנה הצליחה",
+      "body": "פתחו טרמינל חדש והריצו את הפקודה. התקנה תקינה מדפיסה מספר גרסה.",
+      "code": {
+        "label": "בדיקת גרסה",
+        "lang": "bash",
+        "content": "claude --version"
+      }
+    },
+    {
+      "title": "הפעילו את Claude Code בפרויקט",
+      "body": "עברו לתיקיית הפרויקט והפעילו. בשימוש הראשון תתבקשו להתחבר.",
+      "code": {
+        "label": "הפעלה",
+        "lang": "bash",
+        "content": "cd your-project\nclaude"
+      }
+    },
+    {
+      "title": "תנו משימה מוגדרת",
+      "body": "נסחו משימה עם תוצאה שאפשר לבדוק: מה לשנות, ואיך לוודא שזה עובד.",
+      "code": {
+        "label": "משימה לדוגמה",
+        "lang": "bash",
+        "content": "claude \"write tests for the auth module, run them, and fix any failures\""
+      }
+    },
+    {
+      "title": "עברו על השינויים",
+      "body": "בדקו את ה־diff, הריצו את הבדיקות בעצמכם, ורק אז בקשו commit או pull request."
+    }
   ],
   "verification": {
     "how": "הריצו את חבילת הבדיקות של הפרויקט אחרי שהסוכן סיים, ובדקו ב־git diff שרק הקבצים הצפויים השתנו.",
     "expected": "הבדיקות החדשות עוברות, ו־git status מציג שינויים רק במודול שביקשתם.",
-    "code": { "label": "בדיקה", "lang": "bash", "content": "git status\ngit diff --stat" }
+    "code": {
+      "label": "בדיקה",
+      "lang": "bash",
+      "content": "git status\ngit diff --stat"
+    }
   },
   "examples": [
-    { "title": "מאגר Claude Code הרשמי ב־GitHub", "url": "https://github.com/anthropics/claude-code", "kind": "repo", "basis": "docs", "note": "קוד המקור של התוספים, דוגמאות ו־CHANGELOG רשמי." },
-    { "title": "Quickstart רשמי: משימה ראשונה מקצה לקצה", "url": "https://code.claude.com/docs/en/quickstart", "kind": "docs", "basis": "docs" }
+    {
+      "title": "מאגר Claude Code הרשמי ב־GitHub",
+      "url": "https://github.com/anthropics/claude-code",
+      "kind": "repo",
+      "basis": "docs",
+      "note": "קוד המקור של התוספים, דוגמאות ו־CHANGELOG רשמי."
+    },
+    {
+      "title": "Quickstart רשמי: משימה ראשונה מקצה לקצה",
+      "url": "https://code.claude.com/docs/en/quickstart",
+      "kind": "docs",
+      "basis": "docs"
+    }
   ],
   "sources": [
-    { "title": "Claude Code overview", "url": "https://code.claude.com/docs/en/overview", "publisher": "Anthropic", "accessed": "2026-12-07" },
-    { "title": "anthropics/claude-code", "url": "https://github.com/anthropics/claude-code", "publisher": "Anthropic", "accessed": "2026-12-07" }
+    {
+      "title": "Claude Code overview",
+      "url": "https://code.claude.com/docs/en/overview",
+      "publisher": "Anthropic",
+      "accessed": "2026-12-07"
+    },
+    {
+      "title": "anthropics/claude-code",
+      "url": "https://github.com/anthropics/claude-code",
+      "publisher": "Anthropic",
+      "accessed": "2026-12-07"
+    }
   ],
   "claims": [
-    { "text": "Claude Code קורא את בסיס הקוד, עורך קבצים, מריץ פקודות ומשתלב בכלי הפיתוח.", "evidence_url": "https://code.claude.com/docs/en/overview", "evidence_quote": "reads your codebase, edits files, runs commands, and integrates with your development tools" },
-    { "text": "רוב המשטחים דורשים מנוי Claude או חשבון Anthropic Console.", "evidence_url": "https://code.claude.com/docs/en/overview", "evidence_quote": "Most surfaces require a Claude subscription or Anthropic Console account" },
-    { "text": "בדיקת התקנה: claude --version מדפיס מספר גרסה.", "evidence_url": "https://code.claude.com/docs/en/overview", "evidence_quote": "A working installation prints a version number" }
+    {
+      "text": "Claude Code קורא את בסיס הקוד, עורך קבצים, מריץ פקודות ומשתלב בכלי הפיתוח.",
+      "evidence_url": "https://code.claude.com/docs/en/overview",
+      "evidence_quote": "reads your codebase, edits files, runs commands, and integrates with your development tools"
+    },
+    {
+      "text": "רוב המשטחים דורשים מנוי Claude או חשבון Anthropic Console.",
+      "evidence_url": "https://code.claude.com/docs/en/overview",
+      "evidence_quote": "Most surfaces require a Claude subscription or Anthropic Console account"
+    },
+    {
+      "text": "בדיקת התקנה: claude --version מדפיס מספר גרסה.",
+      "evidence_url": "https://code.claude.com/docs/en/overview",
+      "evidence_quote": "A working installation prints a version number"
+    }
   ],
-  "pricing": { "status": "unverified", "text": "נדרש מנוי Claude או חשבון Console; מחיר מדויק טרם אומת מול עמוד התמחור." },
-  "availability": { "status": "verified", "text": "טרמינל (macOS, ‏Linux, ‏WSL, ‏Windows), ‏VS Code, ‏JetBrains, אפליקציית דסקטופ ודפדפן.", "source_url": "https://code.claude.com/docs/en/overview", "checked_at": "2026-12-07" }
+  "pricing": {
+    "status": "unverified",
+    "text": "נדרש מנוי Claude או חשבון Console; מחיר מדויק טרם אומת מול עמוד התמחור."
+  },
+  "availability": {
+    "status": "verified",
+    "text": "טרמינל (macOS, ‏Linux, ‏WSL, ‏Windows), ‏VS Code, ‏JetBrains, אפליקציית דסקטופ ודפדפן.",
+    "source_url": "https://code.claude.com/docs/en/overview",
+    "checked_at": "2026-12-07"
+  },
+  "outcome": "סוכן שמבצע משימת פיתוח שלמה במאגר שלכם: קוד, בדיקות שרצות, commit או pull request.",
+  "start_needs": [
+    "מנוי Claude או חשבון Anthropic Console",
+    "התקנה בפקודה אחת בטרמינל",
+    "פרויקט מקומי תחת git"
+  ],
+  "time_to_start": "כ־5 דקות",
+  "free_tier": {
+    "status": "verified",
+    "available": "no",
+    "text": "אין מסלול חינמי ל־Claude Code: רוב המשטחים דורשים מנוי Claude או חשבון Console. חלופה חינמית למשימות קוד קטנות: GitHub Copilot Free.",
+    "source_url": "https://code.claude.com/docs/en/overview",
+    "checked_at": "2026-12-07"
+  },
+  "cta": {
+    "label": "התחל בהגדרה",
+    "url": "https://code.claude.com/docs/en/quickstart",
+    "kind": "setup"
+  },
+  "quickstart": {
+    "sample_input": "מודול auth בפרויקט Node.js בלי בדיקות.",
+    "steps": [
+      "התקינו: curl -fsSL https://claude.ai/install.sh | bash",
+      "היכנסו לתיקיית הפרויקט והריצו claude",
+      "הדביקו את הפרומפט והמתינו לסיום",
+      "בדקו את ה־diff והריצו את הבדיקות בעצמכם"
+    ],
+    "expected_output": "קבצי בדיקה חדשים למודול, הרצה ירוקה של חבילת הבדיקות, ותקציר של מה שתוקן.",
+    "prompt": "write tests for the auth module, run them, and fix any failures",
+    "example": {
+      "title": "Quickstart רשמי: משימה ראשונה מקצה לקצה",
+      "url": "https://code.claude.com/docs/en/quickstart",
+      "basis": "docs"
+    }
+  },
+  "data_notice": {
+    "sends": "קטעי קוד מהמאגר ופלט פקודות שהסוכן מריץ",
+    "service": "Anthropic (Claude)",
+    "verified": false
+  }
 }

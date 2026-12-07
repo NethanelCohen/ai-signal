@@ -107,5 +107,40 @@
     "text": "Claude API, כל המודלים לפי התיעוד.",
     "source_url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
     "checked_at": "2026-12-07"
+  },
+  "outcome": "תשובה מהמודל כאובייקט JSON תקין לפי הסכמה שלכם, שקוד יכול לקרוא מיד.",
+  "start_needs": [
+    "מפתח Claude API (חיוב נפרד לפי שימוש)",
+    "Node.js עם @anthropic-ai/sdk ו־zod"
+  ],
+  "time_to_start": "כ־10 דקות",
+  "free_tier": {
+    "status": "unverified",
+    "available": "no",
+    "text": "Claude API מחויב לפי טוקנים בנפרד ממנוי Claude. מסלול חינמי טרם אומת."
+  },
+  "cta": {
+    "label": "התחל בהגדרה",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+    "kind": "setup"
+  },
+  "quickstart": {
+    "sample_input": "Jane Doe (jane@co.com) wants Enterprise and a demo.",
+    "steps": [
+      "התקינו: npm install @anthropic-ai/sdk zod",
+      "הגדירו סכמה עם zod",
+      "שלחו בקשה עם output_config.format והדפיסו parsed_output"
+    ],
+    "expected_output": "{ name: 'Jane Doe', email: 'jane@co.com', plan: 'Enterprise', demo_requested: true }",
+    "example": {
+      "title": "תיעוד Structured outputs עם דוגמאות קוד",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "basis": "docs"
+    }
+  },
+  "data_notice": {
+    "sends": "הטקסט שאתם שולחים לחילוץ",
+    "service": "Anthropic (Claude API)",
+    "verified": false
   }
 }

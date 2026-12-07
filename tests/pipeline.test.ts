@@ -3,7 +3,7 @@ import { NOW, closeSql, deps, fakeFetch, resetDb, rss } from "./helpers";
 import { runPipeline } from "@/pipeline/run";
 import type { ContentBundle } from "@/pipeline/content-sync";
 import type { Enricher } from "@/pipeline/enrich";
-import { getArchiveWeeks, getRankings, getTopic, getWeekUpdates } from "@/lib/queries";
+import { getArchiveWeeks, getRankings, getTaskRecommendations, getTasks, getTopic, getWeekUpdates } from "@/lib/queries";
 import { readOnly } from "@/lib/db";
 import { currentWeekStart } from "@/lib/week";
 import { contentBundle } from "../content";
@@ -44,7 +44,7 @@ describe("acceptance: ingest → validate → auto-publish → week → archive"
     const r = await runPipeline(sql, deps({ fetch }), { trigger: "test", content: bundle() });
     expect(r.status).toBe("success");
     expect(r.published).toBe(2);
-    expect(r.content?.topicsPublished).toBe(7);
+    expect(r.content?.topicsPublished).toBe(12);
 
     const week = currentWeekStart(NOW);
     expect(week).toBe("2026-12-06");
@@ -80,7 +80,7 @@ describe("idempotency", () => {
     const before = { updates: await count("updates"), versions: await count("topic_versions"), evals: await count("evaluations"), claims: await count("claims") };
     const again = await runPipeline(sql, deps({ fetch }), { trigger: "test", content: bundle() });
     expect(again.published).toBe(0);
-    expect(again.content?.topicsUnchanged).toBe(7);
+    expect(again.content?.topicsUnchanged).toBe(12);
     expect({ updates: await count("updates"), versions: await count("topic_versions"), evals: await count("evaluations"), claims: await count("claims") }).toEqual(before);
   });
 
@@ -228,6 +228,30 @@ describe("live ranking", () => {
     expect(coding2.tools[0].slug).toBe("codex-cli");
     expect(coding2.tools[0].trend?.direction).toBe("up");
     expect(coding2.tools[0].evaluated_at).toBe("2026-12-07");
+  });
+});
+
+describe("task-first recommendations", () => {
+  it("lists tasks and returns ranked, actionable recommendations", async () => {
+    const fetch = fakeFetch({ [FEED_A]: { status: 200, body: rss([]) }, [FEED_B]: { status: 200, body: rss([]) } });
+    await runPipeline(sql, deps({ fetch }), { trigger: "test", content: bundle() });
+    const tasks = await getTasks();
+    expect(tasks.map((t) => t.id)).toContain("summarize-pdf");
+    expect(tasks.find((t) => t.id === "summarize-pdf")!.pick_names.length).toBeGreaterThan(0);
+    const res = await getTaskRecommendations("summarize-pdf");
+    expect(res).not.toBeNull();
+    expect(res!.recs.length).toBeGreaterThanOrEqual(2);
+    for (const r of res!.recs) {
+      expect(r.why.length).toBeGreaterThan(5);
+      expect(r.outcome.length).toBeGreaterThan(5);
+      expect(r.start_needs.length).toBeGreaterThan(0);
+      expect(["yes", "limited", "no"]).toContain(r.free_tier.available);
+      expect(r.cta.url).toMatch(/^https:\/\//);
+      expect(r.example.url).toMatch(/^https:\/\//);
+    }
+    const ranks = res!.recs.map((r) => r.rank).filter((x): x is number => x !== null);
+    expect([...ranks].sort((a, b) => a - b)).toEqual(ranks);
+    expect(await getTaskRecommendations("no-such-task")).toBeNull();
   });
 });
 

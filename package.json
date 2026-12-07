@@ -14,7 +14,9 @@
     "status": "tsx scripts/status.ts",
     "content:rollback": "tsx scripts/rollback-topic.ts",
     "verify:site": "tsx scripts/verify-site.ts",
-    "ci": "npm run typecheck && npm run lint && npm test && npm run build"
+    "ci": "npm run typecheck && npm run lint && npm test && npm run build",
+    "seed:preview": "tsx scripts/seed-preview.ts",
+    "vercel-build": "tsx scripts/vercel-build.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",

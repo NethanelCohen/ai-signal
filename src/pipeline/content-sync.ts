@@ -69,6 +69,10 @@ export function topicUrls(t: TopicContent): string[] {
     ...t.claims.map((c) => c.evidence_url),
     ...(t.pricing.source_url ? [t.pricing.source_url] : []),
     ...(t.availability.source_url ? [t.availability.source_url] : []),
+    ...(t.free_tier.source_url ? [t.free_tier.source_url] : []),
+    t.cta.url,
+    t.quickstart.example.url,
+    ...(t.data_notice?.policy_url ? [t.data_notice.policy_url] : []),
   ];
 }
 
@@ -79,7 +83,7 @@ export function topicRuleIssues(t: TopicContent, now: Date): string[] {
   for (const c of t.claims) {
     if (!sourceUrls.has(c.evidence_url)) issues.push(`claim evidence not listed in sources: ${c.evidence_url}`);
   }
-  for (const f of [t.pricing, t.availability]) {
+  for (const f of [t.pricing, t.availability, t.free_tier]) {
     if (f.checked_at && new Date(`${f.checked_at}T00:00:00Z`) > now) issues.push("checked_at is in the future");
   }
   for (const s of t.sources) {
@@ -124,8 +128,10 @@ export async function syncContent(
 
   for (const raw of bundle.tasks) {
     const t = taskSchema.parse(raw);
-    await sql`insert into ais.tasks (id, name, category, description, candidates) values (${t.id}, ${t.name}, ${t.category}, ${t.description}, ${t.candidates})
-      on conflict (id) do update set name = excluded.name, category = excluded.category, description = excluded.description, candidates = excluded.candidates`;
+    await sql`insert into ais.tasks (id, name, category, description, icon, keywords, featured, picks, sort_order)
+      values (${t.id}, ${t.name}, ${t.category}, ${t.description}, ${t.icon}, ${t.keywords}, ${t.featured}, ${sql.json(t.picks)}, ${t.sort_order})
+      on conflict (id) do update set name = excluded.name, category = excluded.category, description = excluded.description,
+        icon = excluded.icon, keywords = excluded.keywords, featured = excluded.featured, picks = excluded.picks, sort_order = excluded.sort_order`;
   }
 
   const methods = bundle.scoring.map((m) => scoringMethodSchema.parse(m));

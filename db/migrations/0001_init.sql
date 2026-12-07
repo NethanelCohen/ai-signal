@@ -127,7 +127,11 @@ create table ais.tasks (
   name      text not null,
   category  text not null,
   description text not null,
-  candidates text[] not null default '{}'   -- topic slugs considered for this task
+  icon        text not null default 'spark',
+  keywords    text[] not null default '{}',  -- synonyms for task search ("מה אתה רוצה לעשות?")
+  featured    boolean not null default false,
+  picks       jsonb not null default '[]',   -- [{topic, why, prompt?}] recommended topics for this task
+  sort_order  int not null default 100
 );
 
 create table ais.scoring_methods (

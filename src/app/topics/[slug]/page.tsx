@@ -2,6 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CodeBlock } from "@/components/CodeBlock";
+import { CopyButton } from "@/components/CopyButton";
+import { FreeTierBadge } from "@/components/FreeTierBadge";
+import { Icon } from "@/components/Icon";
 import { UpdateCard } from "@/components/UpdateCard";
 import { Loading, RequireDb } from "@/components/States";
 import { getTopic } from "@/lib/queries";
@@ -67,6 +70,75 @@ async function Topic({ params }: { params: Promise<{ slug: string }> }) {
           <strong>מטרה:</strong> {c.goal}
         </p>
       </header>
+
+      <section id="quickstart" className="quickstart" aria-labelledby="qs-h">
+        <div className="qs-head">
+          <h2 id="qs-h">
+            <Icon name="play" /> התחלה מהירה
+          </h2>
+          <span className="muted small">זמן עד התחלה: {c.time_to_start}</span>
+        </div>
+        <p className="qs-outcome">
+          <strong>מה תקבלו:</strong> {c.outcome}
+        </p>
+        <div className="qs-grid">
+          <div className="qs-col">
+            <h3>מה צריך</h3>
+            <ul>
+              {c.start_needs.map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+            <p>
+              <FreeTierBadge tier={c.free_tier} /> <span className="small">{c.free_tier.text}</span>
+            </p>
+          </div>
+          <div className="qs-col">
+            <h3>קלט לדוגמה</h3>
+            <p className="qs-sample">{c.quickstart.sample_input}</p>
+            <h3>שלבים</h3>
+            <ol className="qs-steps">
+              {c.quickstart.steps.map((st) => (
+                <li key={st}>{st}</li>
+              ))}
+            </ol>
+          </div>
+          <div className="qs-col">
+            <h3>תוצאה צפויה</h3>
+            <p className="qs-expected">{c.quickstart.expected_output}</p>
+            <h3>דוגמה אמיתית</h3>
+            <p>
+              <a href={c.quickstart.example.url} target="_blank" rel="noopener noreferrer">
+                {c.quickstart.example.title}
+              </a>{" "}
+              <span className={c.quickstart.example.basis === "run" ? "badge badge-ok" : "badge badge-muted"}>
+                {c.quickstart.example.basis === "run" ? "אומתה בהרצה" : "מבוססת תיעוד"}
+              </span>
+            </p>
+          </div>
+        </div>
+        {c.quickstart.prompt && <CodeBlock label="פרומפט מוכן" lang="prompt" content={c.quickstart.prompt} />}
+        {c.data_notice && (
+          <p className="data-notice" role="note">
+            <Icon name="shield" size={18} /> <strong>לפני שמתחילים — מה נשלח ולאן:</strong> {c.data_notice.sends} יישלח ל־<bdi>{c.data_notice.service}</bdi>.{" "}
+            {c.data_notice.policy_url ? (
+              <a href={c.data_notice.policy_url} target="_blank" rel="noopener noreferrer">
+                מדיניות הנתונים
+              </a>
+            ) : (
+              "מדיניות השימוש בנתונים טרם אומתה — אל תעלו מידע רגיש לפני שבדקתם."
+            )}
+          </p>
+        )}
+        <div className="rec-actions">
+          <a href={c.cta.url} target="_blank" rel="noopener noreferrer" className="btn btn-glow">
+            <Icon name={c.cta.kind === "setup" ? "gear" : "external"} size={18} /> {c.cta.kind === "copy" ? "פתח את הכלי" : c.cta.label}
+          </a>
+          {c.quickstart.prompt && <CopyButton text={c.quickstart.prompt} />}
+        </div>
+      </section>
+
+      <h2 className="section-divider">המדריך המלא</h2>
 
       <div className="grid-2 topic-grid">
         <div className="stack">

@@ -1,3 +1,4 @@
+import { matchTasks } from "@/lib/task-match";
 import { describe, expect, it } from "vitest";
 import { weekStartOf, nextWeekStart, isValidWeekStart, formatWeekLabel } from "@/lib/week";
 import { canonicalUrl, isAllowedHost, toPlainText } from "@/pipeline/normalize";
@@ -6,7 +7,7 @@ import { rank, totalScore, trend } from "@/lib/scoring";
 import { validateUpdateFields } from "@/pipeline/validate";
 import { verifyEnrichment } from "@/pipeline/enrich";
 import { buildMatchers, matchTopic } from "@/pipeline/run";
-import { topicContentSchema } from "@/lib/content-schema";
+import { taskSchema, topicContentSchema } from "@/lib/content-schema";
 import { contentBundle } from "../content";
 
 describe("week (Sunday 00:00 Asia/Jerusalem)", () => {
@@ -118,3 +119,20 @@ describe("repository content", () => {
     }
   });
 });
+
+describe("task matching", () => {
+  const tasks = contentBundle.tasks.map((t) => taskSchema.parse(t));
+  const top = (q: string) => matchTasks(q, tasks)[0]?.task.id;
+  it("maps common Hebrew needs to tasks", () => {
+    expect(top("לסכם PDF")).toBe("summarize-pdf");
+    expect(top("סיכום מסמך")).toBe("summarize-pdf");
+    expect(top("פגישה")).toBe("meeting-to-tasks");
+    expect(top("לכתוב בדיקות לקוד")).toBe("write-tests");
+    expect(top("מודל מקומי")).toBe("local-llm");
+  });
+  it("returns nothing for empty or unrelated queries", () => {
+    expect(matchTasks("", tasks)).toEqual([]);
+    expect(matchTasks("zzzzqqq", tasks)).toEqual([]);
+  });
+});
+
