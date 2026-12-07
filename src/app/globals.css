@@ -1474,3 +1474,17 @@ details > summary {
   margin-inline-end: 0.3rem;
   color: var(--warn);
 }
+
+.copy-manual {
+  flex-basis: 100%;
+  width: 100%;
+  min-height: 6rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--warn);
+  background: rgba(7, 11, 24, 0.85);
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  resize: vertical;
+}
