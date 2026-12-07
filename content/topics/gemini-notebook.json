@@ -69,7 +69,7 @@
     },
     {
       "title": "Gemini Notebook limits",
-      "url": "https://support.google.com/notebooklm/answer/16213268",
+      "url": "https://support.google.com/notebooklm/answer/16213268?hl=en",
       "publisher": "Google",
       "accessed": "2026-12-07"
     }
@@ -87,14 +87,14 @@
     },
     {
       "text": "במסלול החינמי עד 50 מקורות במחברת.",
-      "evidence_url": "https://support.google.com/notebooklm/answer/16213268",
+      "evidence_url": "https://support.google.com/notebooklm/answer/16213268?hl=en",
       "evidence_quote": "50/notebook"
     }
   ],
   "pricing": {
     "status": "verified",
     "text": "חינמי; קיימות שדרוגים במסגרת תוכניות Google AI (Plus, ‏Pro, ‏Ultra).",
-    "source_url": "https://support.google.com/notebooklm/answer/16213268",
+    "source_url": "https://support.google.com/notebooklm/answer/16213268?hl=en",
     "checked_at": "2026-12-07"
   },
   "availability": {
@@ -113,7 +113,7 @@
     "status": "verified",
     "available": "yes",
     "text": "חינמי: עד 100 מחברות ו־50 מקורות במחברת.",
-    "source_url": "https://support.google.com/notebooklm/answer/16213268",
+    "source_url": "https://support.google.com/notebooklm/answer/16213268?hl=en",
     "checked_at": "2026-12-07"
   },
   "cta": {

@@ -18,7 +18,7 @@
     "homepage": "https://github.blog/changelog/label/copilot/",
     "kind": "rss",
     "category": "dev-tools",
-    "allowed_domains": ["github.blog"],
+    "allowed_domains": ["github.blog", "blog.github.com"],
     "max_items_per_run": 30
   },
   {

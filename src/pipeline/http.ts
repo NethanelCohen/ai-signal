@@ -71,7 +71,8 @@ export async function checkLink(fetchFn: FetchLike, url: string, timeoutMs = 10_
     });
   try {
     let res = await attempt("HEAD");
-    if (res.status === 405 || res.status === 501) res = await attempt("GET");
+    // Some servers answer HEAD with 404/405/5xx while GET works: confirm any HEAD failure with a real GET.
+    if (res.status >= 400 && ![401, 403, 429].includes(res.status)) res = await attempt("GET");
     const s = res.status;
     if (s < 400) return { ok: true, status: s, retryable: false };
     if ([401, 403, 429].includes(s)) return { ok: true, status: s, retryable: false, note: "bot-protected" };

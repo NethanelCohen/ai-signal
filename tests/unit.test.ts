@@ -1,4 +1,5 @@
 import { matchTasks } from "@/lib/task-match";
+import { checkLink } from "@/pipeline/http";
 import { describe, expect, it } from "vitest";
 import { weekStartOf, nextWeekStart, isValidWeekStart, formatWeekLabel } from "@/lib/week";
 import { canonicalUrl, isAllowedHost, toPlainText } from "@/pipeline/normalize";
@@ -136,3 +137,16 @@ describe("task matching", () => {
   });
 });
 
+
+describe("link check", () => {
+  const fetchBy = (map: Record<string, number>) => async (_u: string, init?: RequestInit) =>
+    new Response(null, { status: map[(init?.method as string) ?? "GET"] ?? 500 });
+  it("confirms a HEAD 404 with GET", async () => {
+    expect((await checkLink(fetchBy({ HEAD: 404, GET: 200 }), "https://x.test/a")).ok).toBe(true);
+  });
+  it("still holds when GET also fails", async () => {
+    const r = await checkLink(fetchBy({ HEAD: 404, GET: 404 }), "https://x.test/a");
+    expect(r.ok).toBe(false);
+    expect(r.retryable).toBe(true);
+  });
+});
