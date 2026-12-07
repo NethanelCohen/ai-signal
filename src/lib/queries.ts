@@ -247,6 +247,12 @@ export const getDirectory = cache(async function getDirectory(): Promise<{ tools
     const rows = await sql<{ slug: string; name: string; type: string; category: string; aliases: string[]; tags: string[]; content: TopicContent }[]>`
       select t.slug, t.name, t.type, t.category, t.aliases, t.tags, v.content
       from ais.topics t join ais.topic_versions v on v.id = t.published_version_id order by t.name`;
+    const newsRows = await sql<{ slug: string; latest: Date; recent: number }[]>`
+      select t.slug, max(u.published_at) as latest,
+             count(*) filter (where u.published_at > now() - interval '7 days')::int as recent
+      from ais.updates u join ais.topics t on t.id = u.topic_id
+      group by t.slug`;
+    const news = new Map(newsRows.map((n) => [n.slug, { latest: new Date(n.latest).toISOString(), recent: n.recent }]));
     const best = new Map<string, number>();
     for (const task of rankings.tasks)
       for (const r of task.tools) if (r.total !== null && r.total > (best.get(r.slug) ?? -1)) best.set(r.slug, r.total);
@@ -264,6 +270,8 @@ export const getDirectory = cache(async function getDirectory(): Promise<{ tools
       tags: r.tags,
       data_notice: r.content.data_notice ? { sends: r.content.data_notice.sends, service: r.content.data_notice.service } : null,
       best_score: best.get(r.slug) ?? null,
+      latest_at: news.get(r.slug)?.latest ?? null,
+      news_7d: news.get(r.slug)?.recent ?? 0,
     }));
     const published = new Set(tools.map((t) => t.slug));
     const taskRows = await sql<{ id: string; name: string; description: string; keywords: string[]; featured: boolean; picks: TaskPick[] }[]>`

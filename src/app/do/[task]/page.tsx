@@ -44,7 +44,7 @@ async function Recommendations({ params }: { params: Promise<{ task: string }> }
       {recs.length === 0 ? (
         <Empty title="עדיין אין כלים מאומתים למשימה הזו.">
           <p className="muted">
-            <Link href="/catalog">לכל הכלים</Link>
+            <Link href="/">לדאשבורד</Link>
           </p>
         </Empty>
       ) : (

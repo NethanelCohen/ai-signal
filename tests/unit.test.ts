@@ -187,3 +187,26 @@ describe("primary action labels", () => {
     expect(setup).toEqual({ kind: "quickstart", label: "התחל בהגדרה", href: "/topics/a#quickstart" });
   });
 });
+
+import { PAGE_SIZE, boardOrder, filterBoard } from "@/lib/tools";
+import type { ToolLite } from "@/lib/tools";
+
+describe("dashboard board", () => {
+  const mk = (slug: string, extra: Partial<ToolLite> = {}): ToolLite =>
+    ({ slug, name: slug, type: "tool", category: "coding", goal: `does ${slug}`, start_line: "", free: "yes", cta: { kind: "open", label: "", url: "" }, prompt: null, aliases: [], tags: [], data_notice: null, best_score: null, latest_at: null, news_7d: 0, ...extra }) as ToolLite;
+  const tools = [
+    mk("old", { best_score: 90 }),
+    mk("fresh", { latest_at: "2026-12-06T10:00:00Z", news_7d: 2, free: "no" }),
+    mk("mid", { latest_at: "2026-11-01T10:00:00Z", category: "automation" }),
+  ];
+  it("orders newest activity first, then score", () => {
+    expect(boardOrder(tools).map((t) => t.slug)).toEqual(["fresh", "mid", "old"]);
+  });
+  it("filters by new, free, category and text", () => {
+    expect(filterBoard(tools, { filter: "new" }).map((t) => t.slug)).toEqual(["fresh"]);
+    expect(filterBoard(tools, { filter: "free" }).map((t) => t.slug)).toEqual(["mid", "old"]);
+    expect(filterBoard(tools, { category: "automation" }).map((t) => t.slug)).toEqual(["mid"]);
+    expect(filterBoard(tools, { q: "does old" }).map((t) => t.slug)).toEqual(["old"]);
+  });
+  it("shows 10 at first", () => expect(PAGE_SIZE).toBe(10));
+});

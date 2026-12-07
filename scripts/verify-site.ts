@@ -20,10 +20,9 @@ async function main() {
     if (!ok) failures.push(msg);
   };
   for (const [path, marker] of [
-    ["/", "מה אתה רוצה לעשות עכשיו"],
+    ["/", "הצג עוד"],
     ["/do/summarize-pdf", "פתח את הכלי"],
     ["/week", "מה חדש השבוע"],
-    ["/catalog", "כל הכלים"],
     ["/rankings", "דירוג כלים לפי משימה"],
     ["/archive", "ארכיון"],
     ["/topics/claude-code", "Claude Code"],

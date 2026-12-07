@@ -17,6 +17,8 @@ export type ToolLite = {
   tags: string[];
   data_notice: { sends: string; service: string } | null;
   best_score: number | null; // best editorial score across tasks
+  latest_at: string | null; // ISO time of the newest published update about this tool
+  news_7d: number; // published updates about it in the last 7 days
 };
 
 export type TaskLite = { id: string; name: string; description: string; keywords: string[]; featured: boolean; picks: { slug: string; why: string }[] };
@@ -87,4 +89,32 @@ export function primaryAction(tool: Pick<ToolLite, "slug" | "cta" | "prompt">): 
   if (tool.cta.kind === "copy" && tool.prompt) return { kind: "copy", label: "העתק פרומפט", href: tool.cta.url };
   if (tool.cta.kind === "open") return { kind: "open", label: "פתח את הכלי", href: tool.cta.url };
   return { kind: "quickstart", label: "התחל בהגדרה", href: `/topics/${tool.slug}#quickstart` };
+}
+
+// ---- dashboard board: filter + order (pure, client-safe)
+export type BoardFilter = "all" | "new" | "free";
+export const PAGE_SIZE = 10;
+/** Has published updates from the last 7 days (computed in the DB). */
+export const isNew = (t: Pick<ToolLite, "news_7d">) => t.news_7d > 0;
+
+/** Newest activity first, then editorial score, then name. */
+export function boardOrder(tools: ToolLite[]): ToolLite[] {
+  return [...tools].sort(
+    (a, b) =>
+      (b.latest_at ? Date.parse(b.latest_at) : 0) - (a.latest_at ? Date.parse(a.latest_at) : 0) ||
+      (b.best_score ?? -1) - (a.best_score ?? -1) ||
+      a.name.localeCompare(b.name),
+  );
+}
+
+export function filterBoard(tools: ToolLite[], opts: { q?: string; filter?: BoardFilter; category?: string }): ToolLite[] {
+  const n = normalize(opts.q ?? "");
+  return boardOrder(tools).filter((t) => {
+    if (opts.category && t.category !== opts.category) return false;
+    if (opts.filter === "new" && !isNew(t)) return false;
+    if (opts.filter === "free" && t.free === "no") return false;
+    if (!n) return true;
+    const hay = normalize([t.name, t.goal, ...t.aliases, ...t.tags].join(" "));
+    return n.split(" ").every((w) => hay.includes(w));
+  });
 }

@@ -5,7 +5,7 @@ export default function NotFound() {
     <div className="empty">
       <h1>העמוד לא נמצא</h1>
       <p>
-        ייתכן שהקישור שגוי או שהנושא עדיין לא פורסם. אפשר לחפש ב<Link href="/catalog">כל הכלים</Link>.
+        ייתכן שהקישור שגוי או שהנושא עדיין לא פורסם. <Link href="/">חזרה לדאשבורד</Link>.
       </p>
     </div>
   );

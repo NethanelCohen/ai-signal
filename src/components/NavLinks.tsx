@@ -5,8 +5,7 @@ import { Suspense } from "react";
 import { usePathname } from "next/navigation";
 
 const LINKS = [
-  { href: "/", label: "דאשבורד", match: (p: string) => p === "/" || p.startsWith("/do/") },
-  { href: "/catalog", label: "כל הכלים", match: (p: string) => p.startsWith("/catalog") || p.startsWith("/topics/") },
+  { href: "/", label: "דאשבורד", match: (p: string) => p === "/" || p.startsWith("/topics/") || p.startsWith("/do/") },
 ];
 
 function Nav({ pathname }: { pathname: string | null }) {
@@ -32,7 +31,7 @@ function ActiveNav() {
   return <Nav pathname={usePathname()} />;
 }
 
-/** Two tabs only. Static links prerender instantly; the active highlight streams in. */
+/** One tab only (owner decision). Static links prerender instantly; the active highlight streams in. */
 export function NavLinks() {
   return (
     <Suspense fallback={<Nav pathname={null} />}>
