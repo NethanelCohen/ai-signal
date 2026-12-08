@@ -21,7 +21,7 @@ async function main() {
   };
   for (const [path, marker] of [
     ["/", "מה אפשר לנסות היום"],
-    ["/c/install-ai-app", "ננסה יחד"],
+    ["/c/install-ai-app", "בואו ננסה"],
     ["/do/summarize-pdf", "פתח את הכלי"],
     ["/week", "מה חדש השבוע"],
     ["/rankings", "דירוג כלים לפי משימה"],

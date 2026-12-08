@@ -2168,16 +2168,6 @@ button.need-chip {
     box-shadow 0.2s var(--ease),
     border-color 0.2s var(--ease);
 }
-.tile-link:hover {
-  transform: translateY(-3px);
-  border-color: var(--ink);
-  box-shadow: 0 14px 34px -18px color-mix(in srgb, var(--ink) 60%, transparent);
-  color: inherit;
-}
-.tile-link:hover .tile-go {
-  background: var(--ink);
-  color: #fff;
-}
 .tile-top {
   display: flex;
   justify-content: space-between;
@@ -2860,4 +2850,264 @@ button.need-chip {
   .tiles.is-grid .tile-title {
     font-size: 1rem;
   }
+}
+
+/* v6: touch behaviour, pending feedback, task mode */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+/* hover effects only on devices that really hover, so scrolling on touch never "selects" a tile */
+.tile-link:hover {
+  color: inherit;
+}
+@media (hover: hover) and (pointer: fine) {
+  .tile-link:hover {
+    transform: translateY(-3px);
+    border-color: var(--ink);
+    box-shadow: 0 14px 34px -18px color-mix(in srgb, var(--ink) 60%, transparent);
+  }
+  .tile-link:hover .tile-go {
+    background: var(--ink);
+    color: #fff;
+  }
+}
+/* a real tap: the link is navigating */
+.tile:has(.tile-go.is-pending) .tile-link {
+  border-color: var(--ink);
+  transform: scale(0.98);
+}
+.tile-go.is-pending {
+  background: var(--ink);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.spin {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  display: inline-block;
+  animation: spin 0.7s linear infinite;
+}
+.spin-lg {
+  width: 34px;
+  height: 34px;
+  border-width: 3px;
+  color: var(--accent);
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.page-loading {
+  min-height: 50vh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.8rem;
+}
+
+/* capability page bottom dock: progress always visible */
+.cap-page {
+  padding-bottom: 6rem;
+}
+.try-dock {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 20;
+  padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.try-dock[hidden] {
+  display: none;
+}
+.try-dock-btn {
+  pointer-events: auto;
+  width: min(560px, 100%);
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.7rem 0.8rem 0.7rem 0.7rem;
+  border: 0;
+  border-radius: 999px;
+  background: #17171c;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.45);
+  text-align: start;
+}
+.try-dock-text {
+  display: grid;
+  line-height: 1.25;
+  padding-inline-start: 0.5rem;
+}
+.try-dock-text .small {
+  opacity: 0.75;
+}
+.mini-bar {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+.mini-bar::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--p, 0%);
+  background: #8ef0b4;
+  border-radius: inherit;
+}
+.try-dock-go {
+  flex: none;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background: #fff;
+  color: #17171c;
+  font-weight: 800;
+}
+
+/* full-screen task mode */
+.task-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  outline: none;
+  animation: rise 0.25s var(--ease) both;
+}
+.task-layer-head {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.8rem 1rem 0.7rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.task-layer-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  max-width: 640px;
+  width: 100%;
+  margin-inline: auto;
+}
+.task-close {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--text);
+}
+.task-layer-title {
+  flex: 1;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.task-layer-count {
+  font-weight: 800;
+  color: var(--ink, var(--accent));
+}
+.task-progress {
+  display: block;
+  height: 6px;
+  max-width: 640px;
+  width: 100%;
+  margin-inline: auto;
+  border-radius: 999px;
+  background: var(--surface-2);
+  position: relative;
+  overflow: hidden;
+}
+.task-progress::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--p, 0%);
+  background: var(--ok);
+  border-radius: inherit;
+  transition: width 0.4s var(--ease);
+}
+.task-layer .carousel-dots {
+  justify-content: center;
+}
+.task-stage {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.task-stage .carousel-viewport {
+  width: 100%;
+  max-width: 600px;
+  margin: auto;
+}
+.task-layer .task-card {
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  min-height: min(52vh, 420px);
+  padding: 1.6rem 1.2rem;
+  gap: 0.8rem;
+  opacity: 1;
+}
+.task-layer .task-card[aria-hidden="true"] {
+  opacity: 0.25;
+}
+.task-layer .task-num {
+  width: 48px;
+  height: 48px;
+  font-size: 1.2rem;
+}
+.task-layer .task-title {
+  font-size: clamp(1.25rem, 4vw, 1.6rem);
+}
+.task-layer .task-detail {
+  max-width: 44ch;
+}
+.task-layer .task-prompt {
+  justify-items: center;
+}
+.task-layer .task-prompt pre {
+  text-align: start;
+}
+.task-layer-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1.2rem;
+  padding: 0.8rem 1rem calc(0.8rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.task-layer-foot .btn {
+  min-width: 160px;
+  justify-content: center;
+}
+.task-layer-foot .task-back {
+  margin: 0;
+  color: var(--muted);
 }

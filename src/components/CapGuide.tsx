@@ -1,37 +1,74 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { CopyButton } from "./CopyButton";
 import { Icon } from "./Icon";
 import type { Capability } from "@/lib/capabilities";
 
 const key = (slug: string) => `ais:cap:${slug}`;
+const HASH = "#try";
 
 /**
- * "ננסה יחד" as a task carousel: one card per step. "בוצע" marks it done and slides to the next
- * open task; after the last one a finish card shows the done-when check. Progress stays on this device.
+ * "ננסה יחד" task mode: a full-screen layer over the site with one centered task card at a time.
+ * "בוצע" marks the task and slides to the next open one; progress is always shown (in the layer's
+ * header, and in a bar pinned to the bottom of the page when the layer is closed). External steps
+ * open in a new tab so the site stays open. Progress is kept on this device.
  */
-export function CapGuide({ slug, guide }: { slug: string; guide: Capability["guide"] }) {
+export function CapGuide({ slug, title, guide }: { slug: string; title: string; guide: Capability["guide"] }) {
   const steps = guide.steps;
   const total = steps.length;
   const [done, setDone] = useState<number[]>([]);
   const [at, setAt] = useState(0); // 0..total (total = finish card)
+  const [open, setOpen] = useState(false);
+  const layer = useRef<HTMLDivElement>(null);
 
+  const firstOpen = useCallback((d: number[]) => Array.from({ length: total }, (_, i) => i).find((i) => !d.includes(i)) ?? total, [total]);
+
+  // restore progress
   useEffect(() => {
     try {
       const v = JSON.parse(window.localStorage.getItem(key(slug)) ?? "[]");
       if (Array.isArray(v)) {
         const saved = v.filter((n) => Number.isInteger(n) && n >= 0 && n < total);
-        const next = Array.from({ length: total }, (_, i) => i).find((i) => !saved.includes(i));
         /* eslint-disable react-hooks/set-state-in-effect -- hydrate saved progress after mount */
         setDone(saved);
-        setAt(next ?? total);
+        setAt(firstOpen(saved));
         /* eslint-enable react-hooks/set-state-in-effect */
       }
     } catch {
       /* ignore */
     }
-  }, [slug, total]);
+  }, [slug, total, firstOpen]);
+
+  // "#try" (the hero button) opens task mode
+  useEffect(() => {
+    const sync = () => setOpen(window.location.hash === HASH);
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+
+  const show = () => {
+    if (window.location.hash !== HASH) window.history.pushState(null, "", HASH);
+    setOpen(true);
+  };
+  const close = useCallback(() => {
+    if (window.location.hash === HASH) window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    setOpen(false);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    layer.current?.focus();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open, close]);
 
   const save = (next: number[]) => {
     setDone(next);
@@ -53,106 +90,136 @@ export function CapGuide({ slug, guide }: { slug: string; guide: Capability["gui
     setAt(0);
   };
 
-  const finished = done.length === total;
+  const count = done.length;
+  const finished = count === total;
+  const pct = `${Math.round((count / total) * 100)}%`;
 
   return (
-    <div className="carousel">
-      <div className="carousel-top">
-        <span className="small muted" aria-live="polite">
-          {at < total ? `משימה ${at + 1} מתוך ${total}` : "סיימתם"} · {done.length} בוצעו
-        </span>
-        <div className="carousel-dots" role="tablist" aria-label="משימות">
-          {steps.map((s, i) => (
-            <button
-              key={s.title}
-              type="button"
-              role="tab"
-              aria-selected={at === i}
-              aria-label={`משימה ${i + 1}${done.includes(i) ? " (בוצעה)" : ""}`}
-              className={done.includes(i) ? "is-done" : undefined}
-              onClick={() => setAt(i)}
-            />
-          ))}
-        </div>
+    <>
+      {/* always-visible progress while reading the page */}
+      <div className="try-dock" hidden={open}>
+        <button type="button" className="try-dock-btn" onClick={show}>
+          <span className="try-dock-text">
+            <strong>ננסה יחד</strong>
+            <span className="small">{finished ? "בוצע" : `${count} מתוך ${total}`}</span>
+          </span>
+          <span className="mini-bar" style={{ "--p": pct } as React.CSSProperties} aria-hidden="true" />
+          <span className="try-dock-go">{count === 0 ? "התחל" : finished ? "שוב" : "המשך"} ←</span>
+        </button>
       </div>
 
-      <div className="carousel-viewport">
-        <ol className="carousel-track" style={{ "--at": at } as React.CSSProperties}>
-          {steps.map((s, i) => {
-            const isDone = done.includes(i);
-            const active = at === i;
-            return (
-              <li key={s.title} className={isDone ? "task-card is-done" : "task-card"} aria-hidden={!active} inert={!active}>
-                <div className="task-head">
-                  <span className="task-num">{isDone ? <Icon name="check" size={18} /> : i + 1}</span>
-                  {isDone && <span className="task-badge">בוצע</span>}
-                </div>
-                <h3 className="task-title">{s.title}</h3>
-                {s.detail && <p className="task-detail">{s.detail}</p>}
-                {s.action?.kind === "open" && (
-                  <a href={s.action.url} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-                    <Icon name="external" size={18} /> {s.action.label}
-                    <span className="sr-only"> (נפתח בלשונית חדשה)</span>
-                  </a>
-                )}
-                {s.action?.kind === "copy" && (
-                  <div className="task-prompt">
-                    <pre dir="auto">{s.action.text}</pre>
-                    <CopyButton text={s.action.text} label={s.action.label ?? "העתק פרומפט"} className="btn btn-ghost btn-sm" />
-                  </div>
-                )}
-                <div className="task-actions">
-                  {isDone ? (
-                    <>
-                      <button type="button" className="btn btn-glow" onClick={() => setAt(Math.min(i + 1, total))}>
-                        למשימה הבאה ←
-                      </button>
-                      <button type="button" className="link-btn" onClick={() => undo(i)}>
-                        בטל סימון
-                      </button>
-                    </>
-                  ) : (
-                    <>
-                      <button type="button" className="btn btn-glow" onClick={() => complete(i)}>
-                        <Icon name="check" size={18} /> בוצע
-                      </button>
-                      {i < total - 1 && (
-                        <button type="button" className="link-btn" onClick={() => setAt(i + 1)}>
-                          דלג
-                        </button>
+      {open && (
+        <div className="task-layer" role="dialog" aria-modal="true" aria-label={`ננסה יחד: ${title}`} ref={layer} tabIndex={-1}>
+          <header className="task-layer-head">
+            <div className="task-layer-row">
+              <button type="button" className="task-close" onClick={close} aria-label="סגור וחזור לדף">
+                ×
+              </button>
+              <span className="task-layer-title">{title}</span>
+              <span className="task-layer-count" aria-live="polite">
+                {at < total ? `${at + 1}/${total}` : "סיום"}
+              </span>
+            </div>
+            <span className="task-progress" style={{ "--p": pct } as React.CSSProperties} aria-hidden="true" />
+            <div className="carousel-dots" role="tablist" aria-label="משימות">
+              {steps.map((s, i) => (
+                <button
+                  key={s.title}
+                  type="button"
+                  role="tab"
+                  aria-selected={at === i}
+                  aria-label={`משימה ${i + 1}${done.includes(i) ? " (בוצעה)" : ""}`}
+                  className={done.includes(i) ? "is-done" : undefined}
+                  onClick={() => setAt(i)}
+                />
+              ))}
+            </div>
+          </header>
+
+          <div className="task-stage">
+            <div className="carousel-viewport">
+              <ol className="carousel-track" style={{ "--at": at } as React.CSSProperties}>
+                {steps.map((s, i) => {
+                  const isDone = done.includes(i);
+                  const active = at === i;
+                  return (
+                    <li key={s.title} className={isDone ? "task-card is-done" : "task-card"} aria-hidden={!active} inert={!active}>
+                      <span className="task-num">{isDone ? <Icon name="check" size={20} /> : i + 1}</span>
+                      {isDone && <span className="task-badge">בוצע</span>}
+                      <h3 className="task-title">{s.title}</h3>
+                      {s.detail && <p className="task-detail">{s.detail}</p>}
+                      {s.action?.kind === "open" && (
+                        <a href={s.action.url} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+                          <Icon name="external" size={18} /> {s.action.label}
+                          <span className="sr-only"> (נפתח בלשונית חדשה, האתר נשאר פתוח)</span>
+                        </a>
                       )}
-                    </>
-                  )}
-                  {i > 0 && (
-                    <button type="button" className="link-btn task-back" onClick={() => setAt(i - 1)}>
-                      → הקודמת
+                      {s.action?.kind === "copy" && (
+                        <div className="task-prompt">
+                          <pre dir="auto">{s.action.text}</pre>
+                          <CopyButton text={s.action.text} label={s.action.label ?? "העתק פרומפט"} className="btn btn-ghost btn-sm" />
+                        </div>
+                      )}
+                    </li>
+                  );
+                })}
+                <li className={finished ? "task-card task-finish is-finished" : "task-card task-finish"} aria-hidden={at !== total} inert={at !== total}>
+                  <span className="task-num">
+                    <Icon name="check" size={20} />
+                  </span>
+                  <h3 className="task-title">{finished ? "עשיתם את זה!" : "כמעט שם"}</h3>
+                  <p className="task-detail">{guide.done_when}</p>
+                  {!finished && <p className="small muted">נשארו {total - count} משימות פתוחות.</p>}
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <footer className="task-layer-foot">
+            {at < total ? (
+              done.includes(at) ? (
+                <>
+                  <button type="button" className="btn btn-glow" onClick={() => setAt(Math.min(at + 1, total))}>
+                    למשימה הבאה ←
+                  </button>
+                  <button type="button" className="link-btn" onClick={() => undo(at)}>
+                    בטל סימון
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button type="button" className="btn btn-glow" onClick={() => complete(at)}>
+                    <Icon name="check" size={18} /> בוצע
+                  </button>
+                  {at < total - 1 && (
+                    <button type="button" className="link-btn" onClick={() => setAt(at + 1)}>
+                      דלג
                     </button>
                   )}
-                </div>
-              </li>
-            );
-          })}
-          <li className={finished ? "task-card task-finish is-finished" : "task-card task-finish"} aria-hidden={at !== total} inert={at !== total}>
-            <span className="task-num">
-              <Icon name="check" size={18} />
-            </span>
-            <h3 className="task-title">{finished ? "עשיתם את זה!" : "כמעט שם"}</h3>
-            <p className="task-detail">{guide.done_when}</p>
-            {!finished && <p className="small muted">נשארו {total - done.length} משימות פתוחות.</p>}
-            <div className="task-actions">
-              {finished ? (
+                </>
+              )
+            ) : finished ? (
+              <>
+                <button type="button" className="btn btn-glow" onClick={close}>
+                  חזרה לדף
+                </button>
                 <button type="button" className="link-btn" onClick={restart}>
                   להתחיל מחדש
                 </button>
-              ) : (
-                <button type="button" className="btn btn-glow" onClick={() => setAt(Array.from({ length: total }, (_, k) => k).find((k) => !done.includes(k)) ?? 0)}>
-                  למשימה הפתוחה ←
-                </button>
-              )}
-            </div>
-          </li>
-        </ol>
-      </div>
-    </div>
+              </>
+            ) : (
+              <button type="button" className="btn btn-glow" onClick={() => setAt(firstOpen(done))}>
+                למשימה הפתוחה ←
+              </button>
+            )}
+            {at > 0 && (
+              <button type="button" className="link-btn task-back" onClick={() => setAt(at - 1)}>
+                → הקודמת
+              </button>
+            )}
+          </footer>
+        </div>
+      )}
+    </>
   );
 }

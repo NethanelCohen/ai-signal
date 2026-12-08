@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { CapGuide } from "@/components/CapGuide";
 import { CatBadge } from "@/components/CapTile";
 import { Icon } from "@/components/Icon";
-import { RequireDb } from "@/components/States";
 import { getCapability, liveCapabilities } from "@/lib/capabilities";
-import { getNewsFor } from "@/lib/queries";
-import { formatHeDate } from "@/lib/week";
 
 type Params = Promise<{ slug: string }>;
 
@@ -86,15 +82,7 @@ export default async function CapabilityPage({ params }: { params: Params }) {
         </section>
       </div>
 
-      <section id="try" className="try" aria-labelledby="try-h">
-        <div className="try-head">
-          <h2 id="try-h">ננסה יחד</h2>
-          <span className="small muted">
-            {c.guide.time} · {c.guide.basis === "docs" ? "לפי התיעוד הרשמי" : "לפי דיווחים, טרם אומת בתיעוד"}
-          </span>
-        </div>
-        <CapGuide slug={c.slug} guide={c.guide} />
-      </section>
+      <CapGuide slug={c.slug} title={c.title} guide={c.guide} />
 
       <section aria-labelledby="where-h">
         <h2 id="where-h">איפה זה זמין</h2>
@@ -112,48 +100,7 @@ export default async function CapabilityPage({ params }: { params: Params }) {
         <p className="small muted">{c.availability}</p>
       </section>
 
-      <RequireDb>
-        <Suspense fallback={null}>
-          <News keywords={c.keywords} />
-        </Suspense>
-      </RequireDb>
 
-      <footer className="cap-sources small muted">
-        מקורות:{" "}
-        {c.sources.map((s, i) => (
-          <span key={s.url}>
-            {i > 0 && " · "}
-            <a href={s.url} target="_blank" rel="noopener noreferrer">
-              {s.title}
-            </a>{" "}
-            (נבדק {formatHeDate(new Date(`${s.checked}T12:00:00Z`))})
-          </span>
-        ))}
-      </footer>
     </article>
-  );
-}
-
-async function News({ keywords }: { keywords: string[] }) {
-  // news is a bonus: never let a DB hiccup break the capability page
-  const news = await getNewsFor(keywords, 3).catch(() => []);
-  if (!news.length) return null;
-  return (
-    <section aria-labelledby="news-h">
-      <h2 id="news-h">מדברים על זה</h2>
-      <ul className="news">
-        {news.map((n) => (
-          <li key={n.id}>
-            <a href={n.canonical_url} target="_blank" rel="noopener noreferrer" dir="auto">
-              {n.title_he ?? n.title_original}
-            </a>
-            <span className="small muted">
-              {" "}
-              · {n.publisher} · {formatHeDate(n.published_at)}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </section>
   );
 }

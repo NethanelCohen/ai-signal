@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Icon } from "./Icon";
+import { TileGo } from "./TileGo";
 import { CAP_CATEGORIES, type CapCategory, type Capability } from "@/lib/capabilities";
 
 export const CAT_ICON: Record<CapCategory, string> = {
@@ -39,9 +40,7 @@ export function CapTile({ c, fresh, ago, index }: { c: Capability; fresh: boolea
             ))}
             {free && <span className="tag-free">יש חינם</span>}
           </span>
-          <span className="tile-go" aria-hidden="true">
-            נסו ←
-          </span>
+          <TileGo />
         </span>
       </Link>
     </li>

@@ -1,7 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
-import { FooterStatus } from "@/components/FooterStatus";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -31,17 +29,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main" className="container" tabIndex={-1}>
           {children}
         </main>
-        <footer className="site-footer">
-          <div className="container">
-            <Suspense fallback={<p className="muted">טוען סטטוס…</p>}>
-              <FooterStatus />
-            </Suspense>
-            <p className="muted small footer-links">
-              <Link href="/week">עדכוני השבוע</Link> · <Link href="/rankings">דירוג</Link> · <Link href="/archive">ארכיון</Link> ·{" "}
-              <Link href="/about">איך זה עובד</Link>
-            </p>
-          </div>
-        </footer>
       </body>
     </html>
   );
