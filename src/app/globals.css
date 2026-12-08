@@ -3111,3 +3111,137 @@ button.need-chip {
   margin: 0;
   color: var(--muted);
 }
+
+/* v7: in-site mini window for "open" steps */
+.task-outside {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem 0.9rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.task-outside > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.mini-win {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 10px 30px rgb(20 20 40 / 0.1);
+  animation: rise 0.25s var(--ease) both;
+}
+.mini-win-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.35rem 0.5rem 0.35rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 0.9rem;
+}
+.mini-win-host {
+  flex: 1;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: end;
+}
+.mini-win-bar .link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+}
+.mini-win-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--text);
+}
+.mini-win iframe {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  background: #fff;
+}
+/* with a mini window open: compact card on top (mobile) or beside it (desktop) */
+.task-layer.has-frame .task-stage {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0.7rem;
+  overflow: hidden;
+  padding: 0.7rem;
+}
+.task-layer.has-frame .task-stage .carousel-viewport {
+  margin: 0 auto;
+  flex: none;
+}
+.task-layer.has-frame .task-card {
+  min-height: 0;
+  padding: 0.7rem 1rem;
+  flex-direction: row;
+  justify-content: flex-start;
+  text-align: start;
+  gap: 0.7rem;
+}
+.task-layer.has-frame .task-num {
+  width: 34px;
+  height: 34px;
+  font-size: 1rem;
+  flex: none;
+}
+.task-layer.has-frame .task-title {
+  font-size: 1.05rem;
+}
+.task-layer.has-frame .carousel-track {
+  align-items: flex-start;
+}
+.task-layer.has-frame .task-card > :not(.task-num, .task-title) {
+  display: none;
+}
+@media (min-width: 900px) {
+  .task-layer.has-frame .task-stage {
+    flex-direction: row;
+    align-items: stretch;
+    padding: 1rem;
+    gap: 1rem;
+  }
+  .task-layer.has-frame .task-stage .carousel-viewport {
+    width: 340px;
+    max-width: 340px;
+    align-self: center;
+  }
+  .task-layer.has-frame .task-card {
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+    padding: 1.4rem 1rem;
+  }
+  .task-layer.has-frame .carousel-track {
+    align-items: stretch;
+  }
+  .task-layer.has-frame .task-card > .task-detail {
+    display: block;
+  }
+}

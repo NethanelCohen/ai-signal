@@ -8,11 +8,31 @@ import type { Capability } from "@/lib/capabilities";
 const key = (slug: string) => `ais:cap:${slug}`;
 const HASH = "#try";
 
+type Win = { i: number; url: string; label: string; mode: "frame" | "outside" };
+const domain = (u: string) => new URL(u).hostname.replace(/^www\./, "");
+
+/** Side-by-side window on desktop; null when the browser blocked it. No opener link back to the site. */
+function openSideWindow(url: string): boolean {
+  const s = window.screen as Screen & { availLeft?: number; availTop?: number };
+  const w = Math.min(620, Math.round(s.availWidth * 0.45));
+  const win = window.open("", "ais-side", `popup=yes,width=${w},height=${s.availHeight},left=${s.availLeft ?? 0},top=${s.availTop ?? 0}`);
+  if (!win) return false;
+  win.opener = null;
+  win.location.href = url;
+  win.focus();
+  return true;
+}
+
 /**
  * "ננסה יחד" task mode: a full-screen layer over the site with one centered task card at a time.
  * "בוצע" marks the task and slides to the next open one; progress is always shown (in the layer's
- * header, and in a bar pinned to the bottom of the page when the layer is closed). External steps
- * open in a new tab so the site stays open. Progress is kept on this device.
+ * header, and in a bar pinned to the bottom of the page when the layer is closed). Progress is kept
+ * on this device.
+ *
+ * "Open" steps open as a mini window inside the task layer (iframe) when the service allows being
+ * framed (checked server-side by /api/frame); the task card, progress and "בוצע/דלג" stay around it.
+ * Services that refuse framing open in a side window on desktop, or a new tab on mobile, and the card
+ * shows that the service is open elsewhere, so the user comes back and taps "בוצע".
  */
 export function CapGuide({ slug, title, guide }: { slug: string; title: string; guide: Capability["guide"] }) {
   const steps = guide.steps;
@@ -20,6 +40,8 @@ export function CapGuide({ slug, title, guide }: { slug: string; title: string; 
   const [done, setDone] = useState<number[]>([]);
   const [at, setAt] = useState(0); // 0..total (total = finish card)
   const [open, setOpen] = useState(false);
+  const [frames, setFrames] = useState<Record<string, boolean> | null>(null);
+  const [win, setWin] = useState<Win | null>(null);
   const layer = useRef<HTMLDivElement>(null);
 
   const firstOpen = useCallback((d: number[]) => Array.from({ length: total }, (_, i) => i).find((i) => !d.includes(i)) ?? total, [total]);
@@ -70,6 +92,31 @@ export function CapGuide({ slug, title, guide }: { slug: string; title: string; 
     };
   }, [open, close]);
 
+  // which "open" links may show inside the site (fetched once, when task mode first opens)
+  useEffect(() => {
+    if (!open || frames) return;
+    const ctl = new AbortController();
+    fetch(`/api/frame?slug=${encodeURIComponent(slug)}`, { signal: ctl.signal })
+      .then((r) => (r.ok ? r.json() : { embeddable: {} }))
+      .then((j: { embeddable?: Record<string, boolean> }) => setFrames(j.embeddable ?? {}))
+      .catch(() => {});
+    return () => ctl.abort();
+  }, [open, frames, slug]);
+
+  const openStep = (e: React.MouseEvent<HTMLAnchorElement>, i: number, url: string, label: string) => {
+    if (frames?.[url]) {
+      e.preventDefault();
+      setWin({ i, url, label, mode: "frame" });
+      return;
+    }
+    // blocked (or unknown): desktop gets a window beside the site; mobile follows the link to a new tab
+    if (window.matchMedia("(min-width: 900px) and (pointer: fine)").matches && openSideWindow(url)) e.preventDefault();
+    setWin({ i, url, label, mode: "outside" });
+  };
+  const reopen = (url: string) => {
+    if (!(window.matchMedia("(min-width: 900px) and (pointer: fine)").matches && openSideWindow(url))) window.open(url, "_blank", "noopener");
+  };
+
   const save = (next: number[]) => {
     setDone(next);
     try {
@@ -90,6 +137,7 @@ export function CapGuide({ slug, title, guide }: { slug: string; title: string; 
     setAt(0);
   };
 
+  const frameOpen = win?.mode === "frame" && win.i === at;
   const count = done.length;
   const finished = count === total;
   const pct = `${Math.round((count / total) * 100)}%`;
@@ -109,7 +157,7 @@ export function CapGuide({ slug, title, guide }: { slug: string; title: string; 
       </div>
 
       {open && (
-        <div className="task-layer" role="dialog" aria-modal="true" aria-label={`ננסה יחד: ${title}`} ref={layer} tabIndex={-1}>
+        <div className={frameOpen ? "task-layer has-frame" : "task-layer"} role="dialog" aria-modal="true" aria-label={`ננסה יחד: ${title}`} ref={layer} tabIndex={-1}>
           <header className="task-layer-head">
             <div className="task-layer-row">
               <button type="button" className="task-close" onClick={close} aria-label="סגור וחזור לדף">
@@ -148,12 +196,27 @@ export function CapGuide({ slug, title, guide }: { slug: string; title: string; 
                       {isDone && <span className="task-badge">בוצע</span>}
                       <h3 className="task-title">{s.title}</h3>
                       {s.detail && <p className="task-detail">{s.detail}</p>}
-                      {s.action?.kind === "open" && (
-                        <a href={s.action.url} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-                          <Icon name="external" size={18} /> {s.action.label}
-                          <span className="sr-only"> (נפתח בלשונית חדשה, האתר נשאר פתוח)</span>
-                        </a>
-                      )}
+                      {s.action?.kind === "open" &&
+                        (win?.i === i && win.mode === "outside" ? (
+                          <div className="task-outside" role="status">
+                            <span>
+                              <Icon name="external" size={16} /> {domain(win.url)} פתוח בחלון נפרד
+                            </span>
+                            <button type="button" className="link-btn" onClick={() => reopen(win.url)}>
+                              פתח שוב
+                            </button>
+                          </div>
+                        ) : (
+                          <a
+                            href={s.action.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn btn-ghost"
+                            onClick={(e) => s.action?.kind === "open" && openStep(e, i, s.action.url, s.action.label)}
+                          >
+                            <Icon name="external" size={18} /> {s.action.label}
+                          </a>
+                        ))}
                       {s.action?.kind === "copy" && (
                         <div className="task-prompt">
                           <pre dir="auto">{s.action.text}</pre>
@@ -173,6 +236,28 @@ export function CapGuide({ slug, title, guide }: { slug: string; title: string; 
                 </li>
               </ol>
             </div>
+            {frameOpen && win && (
+              <section className="mini-win" aria-label={`${win.label} בתוך האתר`}>
+                <div className="mini-win-bar">
+                  <span className="mini-win-host" dir="ltr">
+                    {domain(win.url)}
+                  </span>
+                  <a href={win.url} target="_blank" rel="noopener noreferrer" className="link-btn">
+                    <Icon name="external" size={15} /> בלשונית
+                  </a>
+                  <button type="button" className="mini-win-close" onClick={() => setWin(null)} aria-label="סגור את החלון">
+                    ×
+                  </button>
+                </div>
+                <iframe
+                  src={win.url}
+                  title={win.label}
+                  sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads"
+                  allow="clipboard-write; fullscreen"
+                  referrerPolicy="no-referrer"
+                />
+              </section>
+            )}
           </div>
 
           <footer className="task-layer-foot">
