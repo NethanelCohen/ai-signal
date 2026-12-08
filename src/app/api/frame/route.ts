@@ -15,7 +15,10 @@ async function check(url: string, origin: string): Promise<boolean> {
       signal: AbortSignal.timeout(5000),
       headers: { "user-agent": "Mozilla/5.0 (compatible; AISignal-FrameCheck/1.0)", accept: "text/html" },
     });
-    ok = res.ok && frameAllowed(res.headers, origin);
+    // A redirect to another host (sign-in or marketing page) means signed-in users get a different
+    // page with its own headers, so only trust the verdict when the page is served where it was asked.
+    const sameHost = new URL(res.url || url).hostname === new URL(url).hostname;
+    ok = res.ok && sameHost && frameAllowed(res.headers, origin);
     await res.body?.cancel();
   } catch {
     ok = false; // unknown -> open outside the site
