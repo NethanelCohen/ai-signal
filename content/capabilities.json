@@ -1,5 +1,295 @@
 [
   {
+    "slug": "photos-to-beat-video",
+    "title": "סרטון היילייטס מתמונות, מסונכרן לקצב",
+    "hook": "מתארים במילים איזה סרטון רוצים, Google Photos מוצא את הרגעים ועורך אותם לקצב של שיר.",
+    "category": "create",
+    "added": "2026-12-08",
+    "why_now": "ב־1 בדצמבר 2026 Google השיקה את Video maker החדש ב־Google Photos, זמין גלובלית: תבניות, מוזיקה וחיתוכים לפי הקצב.",
+    "where": [
+      {
+        "name": "Google Photos",
+        "url": "https://photos.google.com",
+        "access": "free",
+        "note": "מחיר וגרסת iOS טרם אומתו"
+      }
+    ],
+    "availability": "זמין גלובלית לפי Google. תמיכה בעברית בתיאור הסרטון וב־iOS טרם אומתה.",
+    "uses": [
+      {
+        "title": "סיכום חופשה",
+        "example": "\"סרטון מהטיול לאילת\": האפליקציה מציעה תמונות וקטעים, בוחרים תבנית ושיר."
+      },
+      {
+        "title": "מתנה ליום הולדת",
+        "example": "סרטון של שנה עם הילד, מסונכרן לשיר שהוא אוהב, לשליחה לסבים."
+      },
+      {
+        "title": "זיכרון מוכן",
+        "example": "פותחים Memory שהאפליקציה יצרה, לוחצים Edit ומחליפים שיר או כותרת."
+      }
+    ],
+    "benefits": [
+      "בלי ידע בעריכה",
+      "החיתוכים נצמדים לקצב, גם כשמחליפים שיר",
+      "מתאר במילים במקום לחפש תמונות"
+    ],
+    "limits": [
+      "תמיכה בעברית בתיאור טרם אומתה",
+      "בדקו אילו תמונות נבחרו לפני ששולחים"
+    ],
+    "guide": {
+      "time": "5 דקות",
+      "basis": "reported",
+      "steps": [
+        {
+          "title": "פתחו את Google Photos",
+          "detail": "עדכנו את האפליקציה לגרסה האחרונה.",
+          "action": {
+            "kind": "open",
+            "url": "https://photos.google.com",
+            "label": "פתח את Google Photos"
+          }
+        },
+        {
+          "title": "פתחו את Video maker",
+          "detail": "מתוך יצירה חדשה באפליקציה."
+        },
+        {
+          "title": "תארו את הסרטון",
+          "detail": "משפט אחד, למשל: הטיול לצפון בקיץ.",
+          "action": {
+            "kind": "copy",
+            "text": "סרטון היילייטס מהטיול האחרון שלנו, רק רגעים שמחים",
+            "label": "העתק תיאור"
+          }
+        },
+        {
+          "title": "בחרו תבנית ושיר",
+          "detail": "החיתוכים יסתנכרנו לקצב לבד."
+        },
+        {
+          "title": "שמרו ושתפו",
+          "detail": "שלחו לאדם אחד שהיה איתכם."
+        }
+      ],
+      "done_when": "יש לכם סרטון שמור ששיתפתם עם מישהו."
+    },
+    "sources": [
+      {
+        "title": "December Android Drop: tap to share, video maker and more — Google",
+        "url": "https://blog.google/products-and-platforms/platforms/android/android-drop-december-2026/",
+        "checked": "2026-12-08"
+      },
+      {
+        "title": "Google Photos video maker upgrades — 9to5Google",
+        "url": "https://9to5google.com/2026/12/01/google-photos-video-maker-upgrades/",
+        "checked": "2026-12-08"
+      }
+    ],
+    "keywords": [
+      "video maker",
+      "google photos",
+      "highlight reel",
+      "beat"
+    ]
+  },
+  {
+    "slug": "email-by-voice-while-driving",
+    "title": "לטפל במיילים בקול בזמן נהיגה",
+    "hook": "Gemini ב־Android Auto מקריא מיילים, מסכם ארוכים, מסמן חשובים ומזיז פגישות ביומן, בלי לגעת במסך.",
+    "category": "voice",
+    "added": "2026-12-08",
+    "why_now": "ב־1 בדצמבר 2026 Google הוסיפה ל־Gemini ב־Android Auto בדיקת תיבת דואר, סיכום מיילים, סימון בכוכב ושינוי אירועים ביומן.",
+    "where": [
+      {
+        "name": "Android Auto",
+        "url": "https://www.android.com/auto/",
+        "access": "free",
+        "note": "דורש Android 11 ומעלה"
+      },
+      {
+        "name": "Gemini",
+        "url": "https://gemini.google.com",
+        "access": "free"
+      }
+    ],
+    "availability": "במדינות שבהן Android Auto ו־Gemini נתמכים, בפריסה הדרגתית. זמינות בישראל ובעברית טרם אומתה.",
+    "uses": [
+      {
+        "title": "בדרך לעבודה",
+        "example": "\"יש לי מיילים חדשים?\", Gemini מקריא ואתם מבקשים לסמן בכוכב את החשוב."
+      },
+      {
+        "title": "מייל ארוך",
+        "example": "\"תסכם לי את המייל מהבנק\", ומקבלים את העיקר בשני משפטים."
+      },
+      {
+        "title": "פגישה שזזה",
+        "example": "מייל על דחיית פגישה: \"תעביר את הפגישה ביומן לשעה החדשה\"."
+      }
+    ],
+    "benefits": [
+      "העיניים נשארות על הכביש",
+      "מגיעים לעבודה עם תיבה מסודרת",
+      "יומן מעודכן בלי לפתוח את הטלפון"
+    ],
+    "limits": [
+      "Android בלבד, לא CarPlay",
+      "עברית וישראל טרם אומתו",
+      "הפריסה הדרגתית, ייתכן שעוד לא אצלכם"
+    ],
+    "guide": {
+      "time": "5 דקות",
+      "basis": "reported",
+      "steps": [
+        {
+          "title": "ודאו ש־Gemini פעיל בטלפון",
+          "detail": "Android 11 ומעלה, אפליקציית Gemini מעודכנת.",
+          "action": {
+            "kind": "open",
+            "url": "https://gemini.google.com",
+            "label": "פתח את Gemini"
+          }
+        },
+        {
+          "title": "חברו את הטלפון לרכב",
+          "detail": "Android Auto עם כבל או אלחוטי."
+        },
+        {
+          "title": "בקשו לבדוק את התיבה",
+          "detail": "אמרו: Hey Google ובקשו את המיילים החדשים.",
+          "action": {
+            "kind": "copy",
+            "text": "Check my inbox and read my unread emails",
+            "label": "העתק פקודה"
+          }
+        },
+        {
+          "title": "סכמו מייל ארוך",
+          "action": {
+            "kind": "copy",
+            "text": "Summarize the latest long email",
+            "label": "העתק פקודה"
+          }
+        },
+        {
+          "title": "סמנו את החשוב בכוכב",
+          "detail": "בדקו בחניה שהמייל אכן מסומן."
+        }
+      ],
+      "done_when": "הגעתם ליעד עם מייל אחד מסוכם ומסומן בכוכב, בלי לגעת בטלפון."
+    },
+    "sources": [
+      {
+        "title": "December Android Drop — Google",
+        "url": "https://blog.google/products-and-platforms/platforms/android/android-drop-december-2026/",
+        "checked": "2026-12-08"
+      },
+      {
+        "title": "Gemini on Android Auto can handle your Gmail while you're driving — Android Headlines",
+        "url": "https://www.androidheadlines.com/2026/12/gemini-on-android-auto-can-handle-your-gmail-while-youre-driving.html",
+        "checked": "2026-12-08"
+      }
+    ],
+    "keywords": [
+      "android auto",
+      "gemini",
+      "gmail",
+      "driving"
+    ]
+  },
+  {
+    "slug": "ai-voice-on-your-wrist",
+    "title": "שיחה קולית עם AI מהשעון",
+    "hook": "לוחצים על השעון ומדברים עם Claude: שאלה מהירה, תזכורת או תכנון, בלי להוציא את הטלפון.",
+    "category": "voice",
+    "added": "2026-12-08",
+    "why_now": "ב־1 בדצמבר 2026 Anthropic השיקה אפליקציית Claude ל־Apple Watch, לכל התוכניות כולל החינמית.",
+    "where": [
+      {
+        "name": "Claude ל־Apple Watch",
+        "url": "https://claude.com/download",
+        "access": "free",
+        "note": "כל התוכניות, כולל Free"
+      }
+    ],
+    "availability": "ב־App Store, דורש watchOS 26 ואייפון מצומד. תמיכה בעברית בשיחה קולית טרם אומתה.",
+    "uses": [
+      {
+        "title": "באמצע הליכה",
+        "example": "\"תזכיר לי מה צריך לקנות לארוחת שישי\", עם גישה לתזכורות באישורכם."
+      },
+      {
+        "title": "לפני פגישה",
+        "example": "\"מה יש לי ביומן אחר הצהריים ומה כדאי להכין?\""
+      },
+      {
+        "title": "רעיון שעלה",
+        "example": "מספרים רעיון במשפט, ומבקשים מ־Claude לנסח ממנו שלוש נקודות."
+      }
+    ],
+    "benefits": [
+      "בלי להוציא טלפון",
+      "עובד גם בלי האייפון בקרבת מקום, ב־Wi‑Fi או סלולר",
+      "זמין גם בתוכנית החינמית"
+    ],
+    "limits": [
+      "Apple Watch בלבד",
+      "צריך להתחבר מחדש דרך האייפון כל 14 יום",
+      "עברית טרם אומתה"
+    ],
+    "guide": {
+      "time": "3 דקות",
+      "basis": "reported",
+      "steps": [
+        {
+          "title": "התקינו את Claude",
+          "detail": "מאפליקציית Watch באייפון או מ־App Store בשעון.",
+          "action": {
+            "kind": "open",
+            "url": "https://claude.com/download",
+            "label": "פתח את Claude"
+          }
+        },
+        {
+          "title": "פתחו את Claude בשעון ולחצו New Session"
+        },
+        {
+          "title": "שאלו שאלה קצרה",
+          "action": {
+            "kind": "copy",
+            "text": "What's on my calendar this afternoon, and what should I prepare?",
+            "label": "העתק שאלה"
+          }
+        },
+        {
+          "title": "כוונו מהירות דיבור ושפה",
+          "detail": "בהגדרות האפליקציה בשעון."
+        }
+      ],
+      "done_when": "קיבלתם תשובה קולית מהשעון לשאלה אמיתית מהיום שלכם."
+    },
+    "sources": [
+      {
+        "title": "Claude changelog: Claude on Apple Watch (Dec 1)",
+        "url": "https://claude.com/changelog",
+        "checked": "2026-12-08"
+      },
+      {
+        "title": "Anthropic launches official Claude app for Apple Watch — Wareable",
+        "url": "https://www.wareable.com/apple/anthropic-claude-official-apple-watch-app-announcement-requirements",
+        "checked": "2026-12-08"
+      }
+    ],
+    "keywords": [
+      "apple watch",
+      "claude",
+      "watchos",
+      "voice"
+    ]
+  },
+  {
     "slug": "install-ai-app",
     "title": "להפוך כלי שבניתם עם Claude לאפליקציה במחשב",
     "hook": "מתארים כלי קטן, Claude בונה אותו, ובלחיצה הוא מותקן כאפליקציה עם אייקון וחלון משלו.",
