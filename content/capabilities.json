@@ -1,5 +1,216 @@
 [
   {
+    "slug": "split-image-into-layers",
+    "title": "לפרק תמונה לשכבות ולערוך רק חלק אחד",
+    "hook": "מסמנים אובייקט בהקשה או במילים ומשנים רק אותו, או מקבלים אותו על רקע שקוף, בלי לגעת בשאר התמונה.",
+    "category": "create",
+    "added": "2026-12-09",
+    "why_now": "ב־8 בדצמבר 2026 Google השיקה את Nano Banana 3: בידוד אובייקט בהקשה או בפרומפט, פירוק תמונה לשכבות, רקע שקוף וצביעה לפי קוד hex.",
+    "where": [
+      {
+        "name": "Gemini app",
+        "url": "https://gemini.google.com",
+        "access": "free",
+        "note": "מגיל 18. מגבלות שימוש ומחיר טרם אומתו"
+      },
+      {
+        "name": "Google Search (AI Mode)",
+        "url": "https://www.google.com",
+        "access": "free",
+        "note": "משתמשים מחוברים מגיל 18"
+      },
+      {
+        "name": "Google Docs / Slides / Drive",
+        "url": "https://docs.google.com",
+        "access": "paid",
+        "note": "Google AI Pro / Ultra, בהתחלה באנגלית"
+      }
+    ],
+    "availability": "מתגלגל גלובלית לפי Google. זמינות בישראל ותמיכה בפרומפטים בעברית טרם אומתו.",
+    "uses": [
+      {
+        "title": "מדבקה או אייקון",
+        "example": "מעלים תמונה של הכלב ומבקשים: \"רק הכלב, על רקע שקוף\". מקבלים PNG למדבקה בוואטסאפ."
+      },
+      {
+        "title": "שינוי פרט אחד",
+        "example": "בתמונת הסלון: \"צבע את הספה ב־#2E5E4E\". שאר החדר נשאר כמו שהוא."
+      },
+      {
+        "title": "מצגת או פוסט",
+        "example": "מפרקים צילום מוצר לשכבות: רקע, מוצר וטקסט, ומחליפים רק את הרקע."
+      }
+    ],
+    "benefits": [
+      "בלי Photoshop ובלי סימון ידני",
+      "שאר התמונה לא משתנה",
+      "רקע שקוף מוכן לשימוש"
+    ],
+    "limits": [
+      "כל תמונה מסומנת ב־SynthID כתמונת AI",
+      "פירוק לשכבות מתואר בבלוג של Google; איך זה נראה באפליקציה טרם אומת",
+      "אל תעלו תמונות של אנשים בלי הסכמתם"
+    ],
+    "guide": {
+      "time": "5 דקות",
+      "basis": "reported",
+      "steps": [
+        {
+          "title": "פתחו את Gemini",
+          "detail": "באפליקציה או בדפדפן, מחוברים לחשבון Google.",
+          "action": {
+            "kind": "open",
+            "url": "https://gemini.google.com",
+            "label": "פתח את Gemini"
+          }
+        },
+        {
+          "title": "העלו תמונה",
+          "detail": "תמונה עם אובייקט ברור אחד, למשל חיית מחמד או ספל."
+        },
+        {
+          "title": "בקשו רקע שקוף",
+          "action": {
+            "kind": "copy",
+            "text": "Isolate the main object in this image and return it on a transparent background as a PNG.",
+            "label": "העתק פרומפט"
+          }
+        },
+        {
+          "title": "שנו רק חלק אחד",
+          "detail": "באותה שיחה, בקשו לשנות צבע של אובייקט אחד.",
+          "action": {
+            "kind": "copy",
+            "text": "Keep everything else exactly the same. Recolor only the main object to #6D4AFF.",
+            "label": "העתק פרומפט"
+          }
+        },
+        {
+          "title": "הורידו ובדקו",
+          "detail": "פתחו את הקובץ וודאו שהרקע שקוף."
+        }
+      ],
+      "done_when": "יש לכם קובץ של אובייקט על רקע שקוף, או תמונה שרק פרט אחד בה השתנה."
+    },
+    "sources": [
+      {
+        "title": "Nano Banana 3 — Google",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+        "checked": "2026-12-09"
+      },
+      {
+        "title": "Nano Banana 3 in Search — Google",
+        "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
+        "checked": "2026-12-09"
+      }
+    ],
+    "keywords": [
+      "nano banana 3",
+      "nano banana",
+      "layers",
+      "transparent background",
+      "image editing",
+      "gemini image"
+    ]
+  },
+  {
+    "slug": "video-edit-by-description",
+    "title": "לערוך סרטון מתיאור במילים, על ציר זמן",
+    "hook": "כותבים איזה סרטון רוצים, וסוכן מרכיב קליפים, קול ומוזיקה על ציר זמן שאפשר לתקן.",
+    "category": "create",
+    "added": "2026-12-09",
+    "why_now": "ב־7 בדצמבר 2026 ElevenLabs הכניסה עריכת ציר זמן ל־Flows: ה־Flows Agent בונה ועורך את הסרטון מתיאור, ו־Voice Design שומר קול אחיד לדמות.",
+    "where": [
+      {
+        "name": "ElevenLabs Flows",
+        "url": "https://elevenlabs.io/app/flows",
+        "access": "paid",
+        "note": "עובד בקרדיטים. אם כלול בתוכנית החינמית טרם אומת"
+      }
+    ],
+    "availability": "Flows Agent זמין בכל התוכניות לפי התיעוד. עלות לסרטון ותמיכה בעברית טרם אומתו.",
+    "uses": [
+      {
+        "title": "סרטון הסבר קצר",
+        "example": "\"סרטון של 30 שניות שמסביר את השירות שלי, קריינות רגועה ומוזיקה שקטה\". הסוכן בונה ציר זמן ואתם מתקנים."
+      },
+      {
+        "title": "דמות עם קול קבוע",
+        "example": "מעלים תמונה של דמות, Voice Design יוצר לה קול, והיא נשמעת אותו דבר בכל סצנה."
+      },
+      {
+        "title": "גרסאות לרשתות",
+        "example": "מבקשים מהסוכן לקצר את אותו סרטון ל־15 שניות לסטורי."
+      }
+    ],
+    "benefits": [
+      "יצירה ועריכה באותו מקום",
+      "תיקונים בשיחה במקום בעריכה ידנית",
+      "קול אחיד לאורך כל הסרטון"
+    ],
+    "limits": [
+      "כל הרצה עולה קרדיטים; בדקו את העלות לפני Run",
+      "אפשר להגדיר שהסוכן יבקש אישור לפני כל פעולה",
+      "מה שנשלח: הטקסט והקבצים שאתם מעלים עוברים ל־ElevenLabs"
+    ],
+    "guide": {
+      "time": "15 דקות",
+      "basis": "reported",
+      "steps": [
+        {
+          "title": "פתחו את Flows",
+          "detail": "מתחברים ל־ElevenLabs ובוחרים New Flow.",
+          "action": {
+            "kind": "open",
+            "url": "https://elevenlabs.io/app/flows",
+            "label": "פתח את Flows"
+          }
+        },
+        {
+          "title": "הגדירו אישור לפני כל פעולה",
+          "detail": "בהגדרות ה־Agent, כדי לראות עלות לפני שמשהו רץ."
+        },
+        {
+          "title": "תארו את הסרטון לסוכן",
+          "action": {
+            "kind": "copy",
+            "text": "Make a 30-second video that explains what my small business does: 4 short scenes, a calm narrator voice, soft background music, and a title card at the end. Build it on the timeline.",
+            "label": "העתק פרומפט"
+          }
+        },
+        {
+          "title": "תקנו בשיחה",
+          "detail": "למשל: קצר את הסצנה השנייה, החלף מוזיקה."
+        },
+        {
+          "title": "ייצאו את הסרטון",
+          "detail": "ייצוא מה־Flow, או שליחה ל־Studio לעריכה מדויקת."
+        }
+      ],
+      "done_when": "יש לכם סרטון מיוצא שנבנה מתיאור ותוקן לפחות פעם אחת בשיחה."
+    },
+    "sources": [
+      {
+        "title": "What's new in Flows — ElevenLabs",
+        "url": "https://elevenlabs.io/blog/whats-new-in-flows",
+        "checked": "2026-12-09"
+      },
+      {
+        "title": "ElevenCreative Flows docs — ElevenLabs",
+        "url": "https://elevenlabs.io/docs/eleven-creative/products/flows",
+        "checked": "2026-12-09"
+      }
+    ],
+    "keywords": [
+      "elevenlabs",
+      "flows",
+      "flows agent",
+      "video editing",
+      "voice design",
+      "timeline"
+    ]
+  },
+  {
     "slug": "photos-to-beat-video",
     "title": "סרטון היילייטס מתמונות, מסונכרן לקצב",
     "hook": "מתארים במילים איזה סרטון רוצים, Google Photos מוצא את הרגעים ועורך אותם לקצב של שיר.",
