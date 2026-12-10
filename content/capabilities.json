@@ -1,5 +1,189 @@
 [
   {
+    "slug": "notes-to-comic",
+    "title": "להפוך סיכומים ורעיונות לקומיקס",
+    "hook": "מעלים הערות או מסמך, בוחרים \"Comic\", ומקבלים קומיקס שמספר את הסיפור או מסביר את הרעיון המרכזי.",
+    "category": "create",
+    "added": "2026-12-10",
+    "why_now": "ב־8 בדצמבר 2026 Google הוסיפה Comic ל־Studio של Gemini Notebook, על מודל התמונות Nano Banana 3.",
+    "where": [
+      {
+        "name": "Gemini Notebook",
+        "url": "https://notebook.google.com",
+        "access": "paid",
+        "note": "קודם למנויי Google AI Pro / Ultra (לפי דיווח); למשתמשים חינמיים בהמשך, בלי תאריך"
+      }
+    ],
+    "availability": "באתר ובאפליקציות Android ו־iOS. זמינות בישראל, עברית ומגבלות שימוש טרם אומתו.",
+    "uses": [
+      {
+        "title": "להסביר מושג",
+        "example": "מעלים סיכום הרצאה על ריבית דריבית ומבקשים קומיקס קצר שמסביר אותו לילד בן 12."
+      },
+      {
+        "title": "סיפור לילדים",
+        "example": "מדביקים רעיון לסיפור לפני השינה ובוחרים סגנון, שפה ואורך."
+      },
+      {
+        "title": "עדכון לצוות",
+        "example": "הופכים סיכום פגישה ארוך לקומיקס של כמה עמודים שכולם יקראו."
+      }
+    ],
+    "benefits": [
+      "חומר יבש הופך לקריא ומשתף",
+      "בוחרים סגנון, שפה, פורמט ואורך",
+      "\"Revise\" משנה בלי להתחיל מחדש"
+    ],
+    "limits": [
+      "בהתחלה רק למנויים בתשלום",
+      "סגנונות ושפות נתמכות לא פורסמו",
+      "אל תעלו מסמכים רגישים או אישיים"
+    ],
+    "guide": {
+      "time": "5 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "פתחו את Gemini Notebook",
+          "action": {
+            "kind": "open",
+            "url": "https://notebook.google.com",
+            "label": "פתח את הכלי"
+          }
+        },
+        {
+          "title": "צרו מחברת והוסיפו מקור",
+          "detail": "מסמך, הערות או טקסט מודבק."
+        },
+        {
+          "title": "ב־Studio בחרו Comic",
+          "detail": "בחרו סגנון, שפה, פורמט ואורך."
+        },
+        {
+          "title": "תקנו עם Revise",
+          "action": {
+            "kind": "copy",
+            "text": "קצר לשישה ריבועים, הוסף דמות מספרת אחת, ושמור על הטקסט בכל בועה עד 10 מילים."
+          }
+        }
+      ],
+      "done_when": "יש לכם קומיקס שמסביר את התוכן שהעליתם."
+    },
+    "sources": [
+      {
+        "title": "Turn your notes into comics — Google Keyword",
+        "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/comic/",
+        "checked": "2026-12-10"
+      },
+      {
+        "title": "Gemini Notebook redesign and Comics — 9to5Google",
+        "url": "https://9to5google.com/2026/12/08/gemini-notebook-redesign/",
+        "checked": "2026-12-10"
+      },
+      {
+        "title": "Gemini Notebook draws comics, paying subscribers first — PPC Land",
+        "url": "https://ppc.land/gemini-notebook-draws-comics-from-notes-paying-subscribers-first/",
+        "checked": "2026-12-10"
+      }
+    ],
+    "keywords": [
+      "gemini notebook",
+      "comic",
+      "comics",
+      "nano banana 3",
+      "notebooklm"
+    ]
+  },
+  {
+    "slug": "design-project-from-brief",
+    "title": "פרויקט עיצוב שלם מבריף אחד",
+    "hook": "כותבים בריף, וסוכן בונה מצגת, פוסטים או אתר שאפשר לערוך כל רכיב בהם.",
+    "category": "agents",
+    "added": "2026-12-10",
+    "why_now": "ב־8 בדצמבר 2026 Canva השיקה את Cora: עוזר אחד שבונה פרויקט שלם בעורך, עובד ברקע ומחליף את Canva AI הקודם.",
+    "where": [
+      {
+        "name": "Canva",
+        "url": "https://www.canva.com",
+        "access": "free",
+        "note": "מתגלגל לחינמיים ולמנויים; מגבלות שימוש טרם אומתו"
+      }
+    ],
+    "availability": "ההשקה התחילה באוסטרליה, ניו זילנד, קנדה, ארה\"ב ובריטניה ותתרחב. ישראל ועברית: טרם אומת.",
+    "uses": [
+      {
+        "title": "קמפיין מתמונה אחת",
+        "example": "מעלים צילום מוצר ומבקשים: פוסט לאינסטגרם, סטורי ובאנר, באותו סגנון."
+      },
+      {
+        "title": "מצגת מטבלה",
+        "example": "מעלים גיליון עם נתוני הרבעון ומבקשים מצגת של 8 שקפים לבעלי המניות."
+      },
+      {
+        "title": "תיקון נקודתי",
+        "example": "\"שנה רק את הכותרת בשקף 3\". שאר העיצוב נשאר."
+      }
+    ],
+    "benefits": [
+      "התוצר נערך כרגיל ב־Canva",
+      "עובד ברקע בזמן שאתם בפרויקט אחר",
+      "שומר על הנחיות המיתוג שלכם"
+    ],
+    "limits": [
+      "עדיין בהשקה מדורגת לפי מדינה",
+      "בחירת מודל (Standard / Premium / Ultra) ועלותה טרם אומתו",
+      "בדקו טקסט ומספרים לפני פרסום"
+    ],
+    "guide": {
+      "time": "10 דקות",
+      "basis": "reported",
+      "steps": [
+        {
+          "title": "פתחו את Canva",
+          "action": {
+            "kind": "open",
+            "url": "https://www.canva.com",
+            "label": "פתח את הכלי"
+          }
+        },
+        {
+          "title": "פתחו את Cora בעורך",
+          "detail": "אם עוד לא מופיע אצלכם, ההשקה טרם הגיעה לחשבון."
+        },
+        {
+          "title": "הדביקו בריף",
+          "action": {
+            "kind": "copy",
+            "text": "צור קמפיין השקה למוצר שלי: פוסט אינסטגרם מרובע, סטורי ומצגת קצרה של 5 שקפים. סגנון נקי וחם, צבע ראשי סגול. השאר מקום לתמונת המוצר."
+          }
+        },
+        {
+          "title": "שנו רכיב אחד",
+          "detail": "בקשו לשנות רק כותרת או צבע ובדקו ששאר העיצוב נשאר."
+        }
+      ],
+      "done_when": "יש לכם פרויקט עם כמה עיצובים שאפשר לערוך ולייצא."
+    },
+    "sources": [
+      {
+        "title": "Canva launches Cora, a new AI assistant — TechCrunch",
+        "url": "https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/",
+        "checked": "2026-12-10"
+      },
+      {
+        "title": "Canva unveils Cora — SiliconANGLE",
+        "url": "https://siliconangle.com/2026/12/08/canva-unveils-cora-rebuilding-its-agentic-ai-platform-from-the-ground-up/",
+        "checked": "2026-12-10"
+      }
+    ],
+    "keywords": [
+      "canva",
+      "cora",
+      "canva ai",
+      "design agent"
+    ]
+  },
+  {
     "slug": "split-image-into-layers",
     "title": "לפרק תמונה לשכבות ולערוך רק חלק אחד",
     "hook": "מסמנים אובייקט בהקשה או במילים ומשנים רק אותו, או מקבלים אותו על רקע שקוף, בלי לגעת בשאר התמונה.",
