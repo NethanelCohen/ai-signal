@@ -1,5 +1,113 @@
 [
   {
+    "slug": "browser-skills-from-chat",
+    "title": "מיומנויות קבועות ל־AI בדפדפן, שנבנות בשיחה",
+    "hook": "מתארים פעם אחת משימה שחוזרת, מצרפים קובץ דוגמה, ו־Gemini ב־Chrome מפעיל אותה לבד כשהיא מתאימה לדף.",
+    "category": "automation",
+    "added": "2026-12-11",
+    "why_now": "ב־10 בדצמבר 2026 Google הוסיפה ל־skills של Gemini in Chrome: בנייה בשיחה, קבצי עזר, הפעלה אוטומטית וייבוא בפורמט SKILL.md.",
+    "where": [
+      {
+        "name": "Gemini in Chrome",
+        "url": "https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/",
+        "access": "beta",
+        "note": "Chrome במחשב, בהפצה הדרגתית; אם נדרש מנוי טרם אומת"
+      }
+    ],
+    "availability": "Chrome במחשב בלבד, בכל האזורים והשפות שבהם Gemini in Chrome זמין. זמינות בישראל ועברית טרם אומתו. בחשבון עבודה/לימודים מנהל צריך להפעיל.",
+    "uses": [
+      {
+        "title": "מיילים בקול שלכם",
+        "example": "מצרפים 3 מיילים שכתבתם, ובכל פעם שמבקשים טיוטת מייל היא נכתבת בסגנון שלכם."
+      },
+      {
+        "title": "בדיקה מול צ'קליסט",
+        "example": "מצרפים מדריך סגנון של הצוות ובודקים כל טיוטה או אפיון מולו בלחיצה."
+      },
+      {
+        "title": "השוואת מוצרים",
+        "example": "פותחים כמה טאבים של מוצרים ומקבלים טבלה מול התקציב וההעדפות ששמרתם."
+      },
+      {
+        "title": "תכנון ארוחות",
+        "example": "שומרים את מגבלות האוכל של המשפחה, ומתכונים שלא מתאימים מסומנים אוטומטית."
+      }
+    ],
+    "benefits": [
+      "כותבים הוראות פעם אחת, לא פרומפט ארוך כל פעם",
+      "Gemini שואל שאלות הבהרה ובונה את המיומנות בשבילכם",
+      "אישור לפני פעולה רגישה, כמו שליחת מייל",
+      "ייבוא וייצוא ב־SKILL.md"
+    ],
+    "limits": [
+      "Chrome במחשב בלבד",
+      "הפעלה אוטומטית אפשר לכבות לכל מיומנות",
+      "קבצי עזר נשלחים ל־Google: אל תצרפו מידע רגיש",
+      "זמינות בישראל טרם אומתה"
+    ],
+    "guide": {
+      "time": "10 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "עדכנו את Chrome במחשב ופתחו את Gemini",
+          "detail": "אם אין עדיין, ההפצה הדרגתית.",
+          "action": {
+            "kind": "open",
+            "url": "https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/",
+            "label": "פתח את ההסבר של Google"
+          }
+        },
+        {
+          "title": "בקשו מ־Gemini לבנות מיומנות",
+          "detail": "או: תפריט שלוש הנקודות ← Extensions and skills ← Manage skills.",
+          "action": {
+            "kind": "copy",
+            "text": "עזור לי ליצור skill שכותב טיוטות מייל בסגנון שלי: קצר, ישיר, בלי פתיחות מנומסות ארוכות, עם שורת סיכום בסוף. שאל אותי שאלות הבהרה לפני שאתה שומר.",
+            "label": "העתק פרומפט"
+          }
+        },
+        {
+          "title": "צרפו קובץ עזר",
+          "detail": "למשל כמה מיילים שכתבתם או צ'קליסט."
+        },
+        {
+          "title": "הריצו עם / או +",
+          "detail": "בחלון Gemini ב־Chrome, על דף או טאבים פתוחים."
+        },
+        {
+          "title": "החליטו על הפעלה אוטומטית",
+          "detail": "הפעילו או כבו אותה לכל מיומנות."
+        }
+      ],
+      "done_when": "יש לכם מיומנות שמורה שרצה על דף אמיתי ונותנת תוצאה בסגנון שלכם."
+    },
+    "sources": [
+      {
+        "title": "How to create Skills in Gemini in Chrome — Google Keyword",
+        "url": "https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/",
+        "checked": "2026-12-11"
+      },
+      {
+        "title": "Google Adds Chat-Based Skill Building to Gemini in Chrome — MacRumors",
+        "url": "https://www.macrumors.com/2026/12/10/chrome-gemini-improvements/",
+        "checked": "2026-12-11"
+      },
+      {
+        "title": "Gemini in Chrome can now run your saved skills automatically — Android Headlines",
+        "url": "https://www.androidheadlines.com/2026/12/gemini-in-chrome-automatic-skills-reference-files.html",
+        "checked": "2026-12-11"
+      }
+    ],
+    "keywords": [
+      "gemini in chrome",
+      "chrome skills",
+      "skills",
+      "skill.md",
+      "gemini chrome"
+    ]
+  },
+  {
     "slug": "notes-to-comic",
     "title": "להפוך סיכומים ורעיונות לקומיקס",
     "hook": "מעלים הערות או מסמך, בוחרים \"Comic\", ומקבלים קומיקס שמספר את הסיפור או מסביר את הרעיון המרכזי.",
