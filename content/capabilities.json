@@ -1,5 +1,217 @@
 [
   {
+    "slug": "ask-questions-about-video",
+    "title": "לשאול שאלות על סרטון או הקלטה שהעליתם",
+    "hook": "מצרפים סרטון או קובץ שמע ל־ChatGPT ושואלים מה נאמר ומה נראה, עם חותמות זמן.",
+    "category": "agents",
+    "added": "2026-12-12",
+    "why_now": "ב־11 בדצמבר 2026 OpenAI הוסיפה ל־GPT-6.3 Astra ב־ChatGPT Work ו־Codex ניתוח של סרטונים וקבצי שמע שמעלים.",
+    "where": [
+      {
+        "name": "ChatGPT Work / Codex",
+        "url": "https://chatgpt.com",
+        "access": "paid",
+        "note": "Plus, Pro, Business, Enterprise; בהפצה הדרגתית. מחיר טרם אומת"
+      }
+    ],
+    "availability": "Plus, Pro, Business ו־Enterprise, ב־Work וב־Codex בלבד. וידאו MP4/WebM עד 512MB. זמינות בישראל ועברית טרם אומתו.",
+    "uses": [
+      {
+        "title": "סיכום הרצאה עם חותמות זמן",
+        "example": "מעלים הקלטת הרצאה ומבקשים סיכום לפי נושאים, עם הזמן שבו כל נושא מתחיל."
+      },
+      {
+        "title": "מה קרה על המסך לפני הבאג",
+        "example": "מצרפים הקלטת מסך ושואלים מה השתנה במסך רגע לפני שהופיעה הודעת השגיאה."
+      },
+      {
+        "title": "מה נאמר בטווח מסוים",
+        "example": "שואלים מה נאמר ומה הוצג בין דקה 12 לדקה 15 בסרטון הדרכה."
+      },
+      {
+        "title": "הקלטת שיחה רועשת",
+        "example": "מעלים קובץ שמע ושואלים איפה רעש רקע מקשה להבין, ומבקשים להאזין שוב לקטע שבו מדברים בו זמנית."
+      }
+    ],
+    "benefits": [
+      "לא צריך לצפות בכל הסרטון כדי למצוא רגע אחד",
+      "תמונה וקול יחד, לא רק תמלול",
+      "סרטון בלי פס קול עדיין מנותח חזותית"
+    ],
+    "limits": [
+      "עלול לפספס רגעים קצרים, תנועה מהירה או טקסט קטן",
+      "חותמות זמן, תמלול וזיהוי דוברים עלולים לטעות: בדקו מול המקור",
+      "לא זמין ב־Temporary Chat",
+      "הקובץ נשלח ל־OpenAI: אל תעלו הקלטות רגישות"
+    ],
+    "guide": {
+      "time": "5 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "פתחו ChatGPT ועברו ל־Work או Codex",
+          "detail": "בחרו את המודל GPT-6.3 Astra.",
+          "action": {
+            "kind": "open",
+            "url": "https://chatgpt.com",
+            "label": "פתח את הכלי"
+          }
+        },
+        {
+          "title": "צרפו סרטון קצר או קובץ שמע",
+          "detail": "וידאו MP4 או WebM, עד 512MB. מה שתצרפו נשלח ל־OpenAI."
+        },
+        {
+          "title": "בקשו סיכום עם חותמות זמן",
+          "action": {
+            "kind": "copy",
+            "text": "סכם את הסרטון לפי נושאים. לכל נושא כתוב את חותמת הזמן שבה הוא מתחיל, ומה נאמר ומה נראה על המסך. בסוף ציין רגעים שלא היית בטוח לגביהם.",
+            "label": "העתק פרומפט"
+          }
+        },
+        {
+          "title": "שאלו על טווח זמן מסוים",
+          "action": {
+            "kind": "copy",
+            "text": "מה נאמר ומה הוצג על המסך בין 02:00 ל־03:30? מה השתנה בין תחילת הקטע לסופו?",
+            "label": "העתק פרומפט"
+          }
+        },
+        {
+          "title": "בדקו רגע אחד מול הסרטון המקורי",
+          "detail": "קפצו לחותמת זמן שקיבלתם וודאו שהיא נכונה."
+        }
+      ],
+      "done_when": "קיבלתם סיכום עם חותמות זמן ובדקתם לפחות אחת מהן מול הסרטון."
+    },
+    "sources": [
+      {
+        "title": "ChatGPT release notes — OpenAI Help Center",
+        "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+        "checked": "2026-12-12"
+      },
+      {
+        "title": "OpenAI Help Center: video analysis formats and troubleshooting",
+        "url": "https://help.openai.com/articles/20001708",
+        "checked": "2026-12-12"
+      }
+    ],
+    "keywords": [
+      "video understanding",
+      "GPT-6.3 Astra",
+      "analyze video",
+      "analyze audio",
+      "ChatGPT Work",
+      "video analysis"
+    ]
+  },
+  {
+    "slug": "gemini-topic-plugins",
+    "title": "חבילת עוזר לנושא אחד: נסיעות, בוקר או עסק",
+    "hook": "מוסיפים ל־Gemini פלאגין לנושא, וקוראים לו עם @ כדי לתכנן טיול, לקבל סיכום בוקר או לנתח מתחרים.",
+    "category": "automation",
+    "added": "2026-12-12",
+    "why_now": "ב־10 בדצמבר 2026 Google השיקה פלאגינים באפליקציית Gemini: חבילות של אפליקציות מחוברות ו־skills לפי נושא.",
+    "where": [
+      {
+        "name": "Gemini app",
+        "url": "https://gemini.google.com",
+        "access": "free",
+        "note": "חשבון Google אישי 18+ או Workspace; אם נדרש מנוי טרם אומת"
+      }
+    ],
+    "availability": "חשבון Google אישי מגיל 18, Workspace ו־Workspace Individual, בשפות ובאזורים נתמכים. בחשבון עבודה מנהל צריך להפעיל את Gemini. ישראל ועברית טרם אומתו.",
+    "uses": [
+      {
+        "title": "תכנון טיול מקצה לקצה",
+        "example": "@travel planning: יעד, טיסות ומלונות, מסלול יום אחרי יום, רשימת ציוד ובדיקת ויזה ודרכון."
+      },
+      {
+        "title": "סיכום בוקר",
+        "example": "Productivity suite: פגישות היום, משימות ומיילים שפספסתם, בתשובה אחת."
+      },
+      {
+        "title": "מיון תיבת הדואר",
+        "example": "מבקשים מה דורש תשובה היום ואילו משימות עולות משרשורי מייל."
+      },
+      {
+        "title": "השוואה למתחרים",
+        "example": "פלאגין Business: משווים מחירים וביקורות לעסקים דומים ומכינים פוסט שיווקי."
+      }
+    ],
+    "benefits": [
+      "פלאגין אחד מביא את כל הכלים של הנושא",
+      "לא כותבים פרומפט ארוך: @ ומשפט אחד",
+      "Gemini שואל לפני שהוא מחבר אפליקציה חדשה"
+    ],
+    "limits": [
+      "כרגע צריך לקרוא לפלאגין ב־@ בכל פעם",
+      "אי אפשר לערוך את ה־skills שבפלאגין",
+      "פלאגין עם אפליקציות מחוברות יכול לקרוא יומן ומיילים",
+      "ישראל ועברית טרם אומתו"
+    ],
+    "guide": {
+      "time": "5 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "פתחו את Gemini",
+          "action": {
+            "kind": "open",
+            "url": "https://gemini.google.com",
+            "label": "פתח את הכלי"
+          }
+        },
+        {
+          "title": "הוסיפו פלאגין",
+          "detail": "פאנל צד ← Customize ← לשונית Discover ← בחרו פלאגין (למשל Travel) ← Add."
+        },
+        {
+          "title": "קראו לו עם @ ובקשו תוכנית",
+          "action": {
+            "kind": "copy",
+            "text": "@travel planning תכנן לי סוף שבוע ארוך ברומא לשני מבוגרים בתחילת מרץ: טיסות מתל אביב, מלון במרכז, מסלול יום אחרי יום ורשימת ציוד. שאל אותי על תקציב לפני שאתה מתחיל.",
+            "label": "העתק פרומפט"
+          }
+        },
+        {
+          "title": "נסו סיכום בוקר",
+          "detail": "הוסיפו את Productivity suite. הוא יבקש לחבר יומן ו־Gmail.",
+          "action": {
+            "kind": "copy",
+            "text": "@productivity suite תן לי סיכום בוקר: הפגישות של היום, משימות פתוחות ומיילים שדורשים תשובה.",
+            "label": "העתק פרומפט"
+          }
+        }
+      ],
+      "done_when": "הוספתם פלאגין וקיבלתם תוכנית או סיכום מתשובה אחת עם @."
+    },
+    "sources": [
+      {
+        "title": "Get more out of the Gemini app with new plugins — Google Workspace Updates",
+        "url": "https://workspaceupdates.googleblog.com/2026/12/get-more-out-of-gemini-app-with-new-plugins.html",
+        "checked": "2026-12-12"
+      },
+      {
+        "title": "Gemini Apps Help: plugins",
+        "url": "https://support.google.com/gemini/answer/18736938",
+        "checked": "2026-12-12"
+      },
+      {
+        "title": "Gemini app plugins launch — Android Authority",
+        "url": "https://www.androidauthority.com/gemini-app-plugins-launch-3745300/",
+        "checked": "2026-12-12"
+      }
+    ],
+    "keywords": [
+      "Gemini plugins",
+      "Gemini app plugins",
+      "travel planning",
+      "Productivity suite",
+      "Gemini Customize"
+    ]
+  },
+  {
     "slug": "browser-skills-from-chat",
     "title": "מיומנויות קבועות ל־AI בדפדפן, שנבנות בשיחה",
     "hook": "מתארים פעם אחת משימה שחוזרת, מצרפים קובץ דוגמה, ו־Gemini ב־Chrome מפעיל אותה לבד כשהיא מתאימה לדף.",
