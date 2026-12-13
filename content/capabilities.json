@@ -1,5 +1,220 @@
 [
   {
+    "slug": "morning-brief-from-inbox",
+    "title": "תדריך בוקר מהמייל והיומן, עם טיוטות מוכנות",
+    "hook": "Claude Duet עובר כל בוקר על המייל, היומן וה־Slack, ושולח סדר עדיפויות, הכנה לפגישות וטיוטות תשובה לאישור.",
+    "category": "agents",
+    "added": "2026-12-13",
+    "why_now": "ב־10 בדצמבר 2026 Anthropic הוציאה את Claude Duet מ־research preview: בלי רשימת המתנה, לכל מנויי Pro, Max, Ultra ו־Team.",
+    "where": [
+      {
+        "name": "Claude Duet",
+        "url": "https://claude.ai/duet",
+        "access": "paid",
+        "note": "כלול ב־Pro, Max, Ultra, Team; לא בתוכנית החינמית"
+      }
+    ],
+    "availability": "153 מדינות לפי מדינת החיוב; לא באיחוד האירופי, בריטניה ושווייץ. iOS, Android, Mac ו־web. ישראל ועברית: טרם אומת.",
+    "uses": [
+      {
+        "title": "מה דחוף היום",
+        "example": "בבוקר מקבלים רשימה קצרה: אילו מיילים מחכים לתשובה, אילו החלטות צריך לקבל ומה דחוף."
+      },
+      {
+        "title": "הכנה לפגישה",
+        "example": "לפני כל פגישה ביומן: מי משתתף, חומר קריאה ומה נאמר עליה לאחרונה ב־Slack."
+      },
+      {
+        "title": "מעקב שהבטחתם ושכחתם",
+        "example": "Duet מזהה שהבטחתם לשלוח סיכום ללקוח ומכין טיוטה לאישורכם."
+      },
+      {
+        "title": "תזכורת קבועה",
+        "example": "מבקשים פעם בשבוע בדיקה של חשבוניות שלא שולמו ותזכורת עם רשימה."
+      }
+    ],
+    "benefits": [
+      "פותחים את היום עם רשימה אחת במקום לסרוק מייל, יומן וצ'אט",
+      "טיוטות מוכנות: רק לבדוק ולאשר",
+      "שואל לפני שליחת מייל או תשלום"
+    ],
+    "limits": [
+      "העבודה ברקע נספרת במכסה השבועית; כשהיא נגמרת התדריך נעצר",
+      "בודק כל כמה שעות, כך שדבר דחוף עלול לחכות",
+      "קורא מיילים ודפים של אחרים: בדקו טיוטות ובקשות אישור לפני שמאשרים",
+      "המייל, היומן והאפליקציות שמחברים נקראים על ידי Anthropic"
+    ],
+    "guide": {
+      "time": "10 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "פתחו את Claude Duet",
+          "detail": "באתר, או באפליקציה ל־iPhone, Android או Mac.",
+          "action": {
+            "kind": "open",
+            "url": "https://claude.ai/duet",
+            "label": "פתח את הכלי"
+          }
+        },
+        {
+          "title": "חברו מייל ויומן",
+          "detail": "למשל Gmail ו־Google Calendar. החיבורים שכבר יש לכם ב־Claude עוברים אוטומטית. Duet יקרא את התוכן שלהם."
+        },
+        {
+          "title": "בקשו תדריך ראשון",
+          "action": {
+            "kind": "copy",
+            "text": "תכין לי תדריך להיום: 3 הדברים הכי דחופים, מיילים שמחכים לתשובה שלי, והכנה קצרה לכל פגישה ביומן. אל תשלח שום דבר בלי אישור שלי.",
+            "label": "העתק פרומפט"
+          }
+        },
+        {
+          "title": "קבעו שגרה קבועה",
+          "action": {
+            "kind": "copy",
+            "text": "בכל יום ראשון בבוקר תבדוק אילו מיילים מהשבוע שעבר נשארו בלי תשובה ותכין לי טיוטות תשובה לאישור.",
+            "label": "העתק פרומפט"
+          }
+        },
+        {
+          "title": "עברו על כרטיס אישור אחד",
+          "detail": "בדקו את הטיוטה ובחרו \"Allow once\" או ערכו אותה. כללים קבועים: Settings > Rules."
+        }
+      ],
+      "done_when": "קיבלתם תדריך יומי ואישרתם או דחיתם לפחות טיוטה אחת."
+    },
+    "sources": [
+      {
+        "title": "Claude Duet is out of research preview — Claude changelog",
+        "url": "https://claude.com/changelog/claude-duet-out-of-research-preview",
+        "checked": "2026-12-13"
+      },
+      {
+        "title": "Get started with Claude Duet — Claude Help Center",
+        "url": "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet",
+        "checked": "2026-12-13"
+      },
+      {
+        "title": "Claude Duet — product page",
+        "url": "https://claude.com/product/claude-duet",
+        "checked": "2026-12-13"
+      }
+    ],
+    "keywords": [
+      "claude duet",
+      "morning brief",
+      "proactive agent",
+      "daily briefing",
+      "duet"
+    ]
+  },
+  {
+    "slug": "saved-image-style",
+    "title": "סגנון עיצוב שמור שמפעילים בתיוג אחד",
+    "hook": "שומרים ב־Gemini צבעים, פונטים, לוגו ותמונות השראה כסגנון, וכותבים @שם_הסגנון כדי שכל תמונה תצא באותו מראה.",
+    "category": "create",
+    "added": "2026-12-13",
+    "why_now": "ב־8 בדצמבר 2026 Google השיקה את Nano Banana 3 וחוויית תמונות חדשה ב־Gemini, כולל סגנונות שמורים שאפשר לתייג ולשתף.",
+    "where": [
+      {
+        "name": "Gemini",
+        "url": "https://gemini.google.com",
+        "access": "free",
+        "note": "לכל משתמשי Gemini מגיל 18; המכסות תלויות במנוי"
+      }
+    ],
+    "availability": "מגיל 18, מחוברים ועם History פעיל; בהפצה הדרגתית. שיתוף סגנון רק מחשבון אישי. ישראל ועברית בתמונה: טרם אומת.",
+    "uses": [
+      {
+        "title": "ערכת מותג מאתר",
+        "example": "מבקשים \"Create a brand kit based on\" עם כתובת האתר שלכם, ומקבלים סגנון עם הצבעים והפונטים שלו."
+      },
+      {
+        "title": "פוסטים באותו מראה",
+        "example": "כותבים \"פוסט לאינסטגרם על מבצע סוף שנה @המותג שלי\" וכל פוסט יוצא באותה פלטה ובאותם פונטים."
+      },
+      {
+        "title": "הזמנה לאירוע",
+        "example": "שומרים 3 תמונות השראה כסגנון ומכינים הזמנה, תפריט ושלט באותו עיצוב."
+      },
+      {
+        "title": "סגנון משותף לצוות",
+        "example": "משתפים קישור לסגנון, והשאר מוסיפים אותו לספרייה ויוצרים באותו מראה."
+      }
+    ],
+    "benefits": [
+      "לא כותבים שוב את אותו תיאור סגנון בכל פרומפט",
+      "תמונות עקביות למותג, לאירוע או לסדרה",
+      "יש גם סגנונות מוכנים של אמנים"
+    ],
+    "limits": [
+      "בהפצה הדרגתית: ייתכן שעוד לא מופיע אצלכם",
+      "מכסת התמונות תלויה במנוי, ו־Google לא פרסמה מספרים",
+      "תמונות ולוגו שמעלים נשמרים בחשבון Google שלכם"
+    ],
+    "guide": {
+      "time": "7 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "פתחו Gemini ועברו ל־Library",
+          "detail": "בתפריט הצד: Library, ואז תחת Styles לחצו על הריבוע הריק.",
+          "action": {
+            "kind": "open",
+            "url": "https://gemini.google.com",
+            "label": "פתח את הכלי"
+          }
+        },
+        {
+          "title": "הוסיפו תמונות השראה, צבעים ופונטים",
+          "detail": "אפשר גם לוגו ותמונות מוצר. התמונות שמעלים נשמרות אצל Google. תנו לסגנון שם קצר."
+        },
+        {
+          "title": "או בנו סגנון מהאתר שלכם",
+          "action": {
+            "kind": "copy",
+            "text": "Create a brand kit based on https://example.com",
+            "label": "העתק פרומפט"
+          }
+        },
+        {
+          "title": "צרו תמונה עם הסגנון",
+          "detail": "החליפו את השם בשם הסגנון שלכם.",
+          "action": {
+            "kind": "copy",
+            "text": "פוסט ריבועי לאינסטגרם שמכריז על סדנה ביום חמישי בערב, עם כותרת גדולה וקריאה להרשמה @הסגנון שלי",
+            "label": "העתק פרומפט"
+          }
+        },
+        {
+          "title": "נסו את אותו סגנון על פריט אחר",
+          "detail": "למשל שקף פתיחה או הזמנה, ובדקו שהמראה נשאר עקבי."
+        }
+      ],
+      "done_when": "יש לכם סגנון שמור ושתי תמונות שונות שיצאו באותו מראה."
+    },
+    "sources": [
+      {
+        "title": "Introducing Nano Banana 3 and a fresh new image experience in Gemini — Google",
+        "url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
+        "checked": "2026-12-13"
+      },
+      {
+        "title": "Create & manage styles with Gemini Apps — Google Help",
+        "url": "https://support.google.com/gemini/answer/19038835",
+        "checked": "2026-12-13"
+      }
+    ],
+    "keywords": [
+      "gemini styles",
+      "nano banana 3",
+      "custom style",
+      "brand kit",
+      "image style"
+    ]
+  },
+  {
     "slug": "ask-questions-about-video",
     "title": "לשאול שאלות על סרטון או הקלטה שהעליתם",
     "hook": "מצרפים סרטון או קובץ שמע ל־ChatGPT ושואלים מה נאמר ומה נראה, עם חותמות זמן.",
