@@ -1,5 +1,214 @@
 [
   {
+    "slug": "build-error-without-pasting",
+    "title": "לשאול למה הבנייה נכשלה, בלי להדביק את השגיאה",
+    "hook": "ב־VS Code שואלים את Claude \"למה ה־build נכשל?\" והוא קורא בעצמו את הפקודות האחרונות בטרמינל ואת הקבצים הפתוחים.",
+    "category": "dev",
+    "added": "2026-12-14",
+    "why_now": "ב־13 בדצמבר 2026 Anthropic הודיעה שתוסף Claude Code ל־VS Code יכול לקרוא פקודות אחרונות מהטרמינל המובנה, עם הפלט, ואילו קבצים פתוחים בטאבים.",
+    "where": [
+      {
+        "name": "Claude Code ל־VS Code",
+        "url": "https://code.claude.com/docs/en/vs-code",
+        "access": "paid",
+        "note": "Pro, Max, Ultra, Team או Enterprise, או חשבון Console בתשלום לפי שימוש"
+      }
+    ],
+    "availability": "תוסף בגרסה 2.1.339 ומעלה, VS Code 1.94 ומעלה. לא זמין דרך ספקי צד שלישי או כשטלמטריה כבויה. עברית טרם אומתה.",
+    "uses": [
+      {
+        "title": "build שנכשל",
+        "example": "מריצים npm run build, הוא נופל, וכותבים בצ'אט רק: למה ה־build נכשל? תקן."
+      },
+      {
+        "title": "טסט אדום",
+        "example": "אחרי הרצת טסטים שואלים איזה טסט נכשל ולמה, בלי להעתיק את הפלט הארוך."
+      },
+      {
+        "title": "שרת שלא עולה",
+        "example": "השרת המקומי קורס בהפעלה. שואלים מה השגיאה בטרמינל ומה הקובץ הפתוח קשור אליה."
+      }
+    ],
+    "benefits": [
+      "אין העתק־הדבק של פלט ארוך",
+      "Claude רואה גם קוד יציאה וסוף הפלט",
+      "רואה אילו קבצים פתוחים ומה לא נשמר"
+    ],
+    "limits": [
+      "במצב Auto, Plan או Bypass הוא עלול לקרוא בלי לשאול: עברו ל־Manual כדי לאשר כל קריאה",
+      "פלט טרמינל עלול לכלול סודות; התוסף מסתיר סודות נפוצים אבל עלול לפספס",
+      "רק טרמינלים שעדיין פתוחים ובתוך תיקיית הפרויקט"
+    ],
+    "guide": {
+      "time": "5 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "התקינו או עדכנו את התוסף",
+          "detail": "גרסה 2.1.339 ומעלה, והתחברו עם מנוי Claude בתשלום.",
+          "action": {
+            "kind": "open",
+            "url": "https://code.claude.com/docs/en/vs-code",
+            "label": "פתח את מדריך ההתקנה"
+          }
+        },
+        {
+          "title": "עברו למצב Manual",
+          "detail": "בתחתית תיבת הפרומפט לוחצים על שם המצב ובוחרים Manual, כדי לראות מה נשלח לפני כל קריאה."
+        },
+        {
+          "title": "הריצו בטרמינל המובנה פקודה שנכשלת",
+          "detail": "למשל build או טסטים בפרויקט שלכם."
+        },
+        {
+          "title": "שאלו בצ'אט בלי להדביק כלום",
+          "action": {
+            "kind": "copy",
+            "text": "למה הפקודה האחרונה בטרמינל נכשלה? הסבר את הסיבה בשתי שורות, ואז הצע תיקון.",
+            "label": "העתק פרומפט"
+          }
+        },
+        {
+          "title": "אשרו את הקריאה אחרי שבדקתם את הטקסט",
+          "detail": "החלון Allow reading this terminal text? מראה בדיוק מה Claude יקבל."
+        }
+      ],
+      "done_when": "Claude הסביר שגיאה מהטרמינל שלא הדבקתם."
+    },
+    "sources": [
+      {
+        "title": "Ask about your VS Code terminal — Claude changelog",
+        "url": "https://claude.com/changelog/vs-code-reads-terminal-and-tabs",
+        "checked": "2026-12-14"
+      },
+      {
+        "title": "Use the VS Code extension: read terminal commands and open tabs",
+        "url": "https://code.claude.com/docs/en/vs-code-guide",
+        "checked": "2026-12-14"
+      },
+      {
+        "title": "Use Claude Code in VS Code: prerequisites",
+        "url": "https://code.claude.com/docs/en/vs-code",
+        "checked": "2026-12-14"
+      }
+    ],
+    "keywords": [
+      "vs code",
+      "claude code",
+      "terminal",
+      "build failed",
+      "vscode extension",
+      "open tabs"
+    ]
+  },
+  {
+    "slug": "image-preview-while-typing",
+    "title": "תמונה שמתעדכנת תוך כדי שאתם כותבים את הפרומפט",
+    "hook": "ב־Midjourney V9 מופיעה תצוגה מקדימה של התמונה כבר בזמן ההקלדה, כך שרואים לאן המילים מובילות לפני שמסיימים.",
+    "category": "create",
+    "added": "2026-12-14",
+    "why_now": "ב־9 בדצמבר 2026 Midjourney הפכה את V9 לברירת המחדל, עם תצוגה מקדימה חיה בשורת הפרומפט, מצב Thinking והגדלה ל־4K.",
+    "where": [
+      {
+        "name": "Midjourney",
+        "url": "https://www.midjourney.com",
+        "access": "paid",
+        "note": "מ־10$ לחודש (Basic), נבדק 2026-12-14; בלי מסלול חינמי"
+      }
+    ],
+    "availability": "V9 זמין למנויים באתר וב־Discord. התצוגה החיה באתר המחודש ובהפצה הדרגתית (לפי דיווחים). מנויים לשעבר קיבלו 25 יצירות לניסיון (דיווח). ישראל ועברית טרם אומתו.",
+    "uses": [
+      {
+        "title": "לכוון קומפוזיציה",
+        "example": "כותבים \"חדר עבודה קטן ליד חלון\" ורואים מיד אם האור והזווית מתאימים, לפני שמוסיפים פרטים."
+      },
+      {
+        "title": "לבחור מילה לפי התמונה",
+        "example": "מחליפים \"שקיעה\" ב\"שעת זהב\" ורואים מיד איך הצבעים משתנים."
+      },
+      {
+        "title": "באנר עם טקסט",
+        "example": "מבקשים פוסטר עם כותרת קצרה באנגלית; V9 מציג טקסט ארוך יותר בצורה אמינה יותר."
+      }
+    ],
+    "benefits": [
+      "פחות סבבי ניסוי וטעייה",
+      "פרומפטים ארוכים פי 4 מ־V8.2",
+      "הגדלה ל־4096 פיקסלים בסיום"
+    ],
+    "limits": [
+      "התצוגה המקדימה עשויה להיות שונה מהתמונה הסופית",
+      "התצוגה החיה מגיעה לחשבונות בהדרגה ואינה מופיעה בתיעוד הרשמי",
+      "אין מסלול חינמי; מחיר יצירה ב־V9 ובמצב Thinking טרם אומת"
+    ],
+    "guide": {
+      "time": "10 דקות",
+      "basis": "reported",
+      "steps": [
+        {
+          "title": "פתחו את Midjourney באתר והתחברו",
+          "detail": "נדרש מנוי פעיל.",
+          "action": {
+            "kind": "open",
+            "url": "https://www.midjourney.com",
+            "label": "פתח את הכלי"
+          }
+        },
+        {
+          "title": "התחילו להקליד פרומפט קצר והסתכלו על התצוגה",
+          "action": {
+            "kind": "copy",
+            "text": "a small home office by a window, morning light, plants, calm, photo",
+            "label": "העתק פרומפט"
+          }
+        },
+        {
+          "title": "החליפו מילה אחת וראו מה משתנה",
+          "detail": "למשל morning ב־golden hour, או photo ב־watercolor."
+        },
+        {
+          "title": "לפרומפט מורכב, הפעילו Thinking",
+          "detail": "בתפריט Image או בהוספת --thinking בסוף הפרומפט."
+        },
+        {
+          "title": "צרו את התמונה והגדילו ל־4K",
+          "detail": "הכפתור החדש מחליף את Subtle ו־Creative."
+        }
+      ],
+      "done_when": "שיניתם מילה בפרומפט לפי התצוגה החיה, ויצרתם תמונה סופית."
+    },
+    "sources": [
+      {
+        "title": "Midjourney V9 Shows You an Image Before You Finish Typing — The Neuron",
+        "url": "https://www.theneuron.ai/news/midjourney-v9-live-image-previews/",
+        "checked": "2026-12-14"
+      },
+      {
+        "title": "Version — Midjourney docs (V9)",
+        "url": "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version",
+        "checked": "2026-12-14"
+      },
+      {
+        "title": "Comparing Midjourney Plans",
+        "url": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
+        "checked": "2026-12-14"
+      },
+      {
+        "title": "Midjourney V9 Ships 4K Upscaling, Live Previews, and Thinking Mode — AlphaSignal",
+        "url": "https://alphasignal.ai/news/midjourney-v9-ships-4k-upscaling-live-previews-and-thinking-mode",
+        "checked": "2026-12-14"
+      }
+    ],
+    "keywords": [
+      "midjourney",
+      "v9",
+      "midjourney v9",
+      "live preview",
+      "thinking mode",
+      "4k upscaler"
+    ]
+  },
+  {
     "slug": "morning-brief-from-inbox",
     "title": "תדריך בוקר מהמייל והיומן, עם טיוטות מוכנות",
     "hook": "Claude Duet עובר כל בוקר על המייל, היומן וה־Slack, ושולח סדר עדיפויות, הכנה לפגישות וטיוטות תשובה לאישור.",
