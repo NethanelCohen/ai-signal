@@ -1,5 +1,209 @@
 [
   {
+    "slug": "phone-widget-from-chat",
+    "title": "ווידג'ט אישי למסך הבית, שנבנה מתיאור בצ'אט",
+    "hook": "מתארים ל־Claude ווידג'ט (הפגישה הבאה, ספירה לאחור, לוח תוצאות) והוא בונה אותו ומוסיף למסך הבית בטלפון, עם נתונים מאפליקציה מחוברת.",
+    "category": "build",
+    "added": "2026-12-15",
+    "why_now": "ב־14 בדצמבר 2026 Anthropic השיקה בבטא ווידג'טים שבונים בצ'אט לאייפון, אייפד ואנדרואיד, שמתעדכנים גם כשהאפליקציה סגורה.",
+    "where": [
+      {
+        "name": "אפליקציית Claude (iOS / Android)",
+        "url": "https://claude.com/resources/articles/make-widgets",
+        "access": "beta",
+        "note": "בטא ב־Pro, Max ו־Ultra; נספר במכסת השימוש של התוכנית"
+      }
+    ],
+    "availability": "iOS/iPadOS 26.4 ומעלה או Android 12 ומעלה. זמינות בישראל ועברית טרם אומתו.",
+    "uses": [
+      {
+        "title": "הכנה לפגישה",
+        "example": "ווידג'ט עם הפגישה הבאה מהיומן, מה צריך לדעת עליה וכפתור הצטרפות."
+      },
+      {
+        "title": "ספירה לאחור עם משימות",
+        "example": "ספירה לאחור עד השקה ב־14 בינואר, עם המשימות שעוד פתוחות."
+      },
+      {
+        "title": "מעקב אישי",
+        "example": "לוח תוצאות רטרו לניצחונות והפסדים בפיקלבול, או מעקב שתיית מים."
+      }
+    ],
+    "benefits": [
+      "בלי קוד ובלי אפליקציה נוספת",
+      "מתעדכן לבד גם כשהאפליקציה סגורה",
+      "משנים אותו בהודעת המשך בצ'אט"
+    ],
+    "limits": [
+      "מתעדכן בדרך כלל כל 15 עד 60 דקות; אחרי 7 ימים בלי לפתוח את Claude העדכונים נעצרים",
+      "כל ווידג'ט משתמש באפליקציה מחוברת אחת או באתרים מאושרים; רוב מחברי הבריאות והכספים לא נתמכים",
+      "אי אפשר לשתף ווידג'טים עדיין, ולא תמיד יוצא נכון בניסיון הראשון",
+      "יצירה ועדכונים נספרים במכסת השימוש"
+    ],
+    "guide": {
+      "time": "5 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "עדכנו את אפליקציית Claude",
+          "detail": "צריך מנוי Pro, Max או Ultra ו־iOS 26.4+ או Android 12+.",
+          "action": {
+            "kind": "open",
+            "url": "https://claude.com/resources/articles/make-widgets",
+            "label": "פתח את ההכרזה"
+          }
+        },
+        {
+          "title": "בקשו ווידג'ט בצ'אט",
+          "action": {
+            "kind": "copy",
+            "text": "Make me a Home Screen widget with my next meeting, what I need to know for it, and a button to join.",
+            "label": "העתק פרומפט"
+          }
+        },
+        {
+          "title": "אשרו גישה אם Claude מבקש",
+          "detail": "למשל ליומן או למייל, רק לאפליקציה שהווידג'ט צריך. כך Claude יקרא ממנה נתונים לווידג'ט."
+        },
+        {
+          "title": "הוסיפו למסך הבית",
+          "detail": "באייפון: לחיצה ארוכה על מסך הבית, Edit > Add Widget > Claude, Add Widget, ואז Choose ובוחרים את שלכם."
+        },
+        {
+          "title": "שפרו בהודעת המשך",
+          "detail": "למשל: תגדיל את הכפתור, או תוסיף את המיקום של הפגישה."
+        }
+      ],
+      "done_when": "ווידג'ט שבניתם בצ'אט מופיע במסך הבית ומציג נתונים מעודכנים."
+    },
+    "sources": [
+      {
+        "title": "Make your own phone widgets with Claude",
+        "url": "https://claude.com/resources/articles/make-widgets",
+        "checked": "2026-12-15"
+      },
+      {
+        "title": "Use Claude app intents, shortcuts, and widgets on iOS",
+        "url": "https://support.claude.com/en/articles/10263469-use-claude-app-intents-shortcuts-and-widgets-on-ios",
+        "checked": "2026-12-15"
+      },
+      {
+        "title": "Claude now creates home screen widgets for you — Digital Trends",
+        "url": "https://www.digitaltrends.com/cool-tech/claude-now-creates-home-screen-widgets-for-you-i-just-tried-it-and-love-the-convenience/",
+        "checked": "2026-12-15"
+      }
+    ],
+    "keywords": [
+      "claude widget",
+      "home screen widget",
+      "widgets",
+      "claude app",
+      "ios widget",
+      "android widget"
+    ]
+  },
+  {
+    "slug": "voice-search-with-visual-steps",
+    "title": "לדבר עם החיפוש דרך המצלמה, ולקבל צעדים על המסך",
+    "hook": "מכוונים את המצלמה, שואלים בקול, ו־Google עונה בדיבור ומציג על המסך שלבים, השוואות ורשימות עם קישורים.",
+    "category": "voice",
+    "added": "2026-12-15",
+    "why_now": "ב־10 בדצמבר 2026 Google הוסיפה ל־Search Live תשובות חזותיות על המסך לצד הקול, מבוססות Gemini 4 Live, באנדרואיד וב־iOS.",
+    "where": [
+      {
+        "name": "Search Live באפליקציית Google",
+        "url": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/",
+        "access": "free",
+        "note": "אפליקציית Google; מודל הבסיס של AI Mode פתוח לכל המשתמשים"
+      }
+    ],
+    "availability": "לפי Google, בכל המקומות והשפות של AI Mode; ישראל ועברית ברשימת AI Mode. הפריסה הדרגתית, ותמיכה בעברית בפועל טרם אומתה.",
+    "uses": [
+      {
+        "title": "השוואה בחנות",
+        "example": "מכוונים לשתי טלוויזיות על המדף ושואלים: מה ההבדל ביניהן? ההבדלים מופיעים על המסך."
+      },
+      {
+        "title": "בישול בפעם הראשונה",
+        "example": "מכוונים לסיר ושואלים מה השלב הבא; הצעדים נשארים על המסך ולא צריך לזכור."
+      },
+      {
+        "title": "למצוא מי מתקן",
+        "example": "מצלמים מעיל זמש עם כתם ושואלים איפה מנקים אותו בסביבה; מתקבלת רשימת חנויות."
+      }
+    ],
+    "benefits": [
+      "ידיים חופשיות, והשלבים נשארים מול העיניים",
+      "קישורים להעמקה בתוך התשובה",
+      "בלי להקליד תיאור של מה שרואים"
+    ],
+    "limits": [
+      "המצלמה שולחת ל־Google את מה שמצולם; לא לכוון למסמכים או למידע אישי",
+      "הפריסה הדרגתית ועלולה עוד לא להופיע אצלכם",
+      "האם זה חינמי לחלוטין לא נכתב במפורש במקור"
+    ],
+    "guide": {
+      "time": "3 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "פתחו או עדכנו את אפליקציית Google",
+          "detail": "באנדרואיד או באייפון.",
+          "action": {
+            "kind": "open",
+            "url": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/",
+            "label": "פתח את ההכרזה"
+          }
+        },
+        {
+          "title": "הקישו על סמל Live מתחת לשורת החיפוש"
+        },
+        {
+          "title": "הפעילו וידאו וכוונו לחפץ",
+          "detail": "מה שהמצלמה רואה נשלח ל־Google כדי לענות."
+        },
+        {
+          "title": "שאלו בקול",
+          "action": {
+            "kind": "copy",
+            "text": "מה ההבדל בין שני הדברים שאני מראה לך, ומה מתאים יותר לשימוש יומיומי?",
+            "label": "העתק דוגמת שאלה"
+          }
+        },
+        {
+          "title": "עקבו אחרי השלבים על המסך",
+          "detail": "לחצו על קישור אם רוצים להעמיק."
+        }
+      ],
+      "done_when": "קיבלתם תשובה קולית עם כרטיס שלבים או השוואה על המסך."
+    },
+    "sources": [
+      {
+        "title": "Search Live gets visual responses with Gemini 4 Live — Google",
+        "url": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/",
+        "checked": "2026-12-15"
+      },
+      {
+        "title": "Get AI-powered responses with AI Mode in Google Search — Google Help",
+        "url": "https://support.google.com/websearch/answer/16011537?hl=en",
+        "checked": "2026-12-15"
+      },
+      {
+        "title": "Search Live visual responses — Android Authority",
+        "url": "https://androidauthority.com/google-app-search-live-visual-responses-3745314",
+        "checked": "2026-12-15"
+      }
+    ],
+    "keywords": [
+      "search live",
+      "visual responses",
+      "gemini 4 live",
+      "google app",
+      "ai mode",
+      "google lens"
+    ]
+  },
+  {
     "slug": "build-error-without-pasting",
     "title": "לשאול למה הבנייה נכשלה, בלי להדביק את השגיאה",
     "hook": "ב־VS Code שואלים את Claude \"למה ה־build נכשל?\" והוא קורא בעצמו את הפקודות האחרונות בטרמינל ואת הקבצים הפתוחים.",
