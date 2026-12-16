@@ -1,5 +1,211 @@
 [
   {
+    "slug": "dub-video-keep-your-voice",
+    "title": "לדבב סרטון או שיר לשפה אחרת, בקול המקורי",
+    "hook": "מעלים סרטון או שיר, בוחרים שפה, ומקבלים גרסה מדובבת שנשמעת כמו הדובר או הזמר המקורי, עם המוזיקה במקומה.",
+    "category": "voice",
+    "added": "2026-12-16",
+    "why_now": "ב־15 בדצמבר 2026 ElevenLabs השיקה את Eleven Dubbing v2.5: דיבוב ליותר מ־90 שפות, שמטפל גם בשירה ובקטעים עם מוזיקה בלי להפריד ערוצים.",
+    "where": [
+      {
+        "name": "ElevenLabs Dubbing Studio",
+        "url": "https://elevenlabs.io/dubbing-studio",
+        "access": "paid",
+        "note": "במסלול Starter: 6$ לחודש (חודש ראשון 1$), נבדק 2026-12-16"
+      }
+    ],
+    "availability": "זמין מהיום ב־ElevenCreative, ב־ElevenMusic וב־API. לפי עמוד המחירים, Dubbing Studio מתחיל ב־Starter. דיבוב בחינם, תמיכה בעברית וזמינות בישראל: טרם אומת.",
+    "uses": [
+      {
+        "title": "סרטון הסבר לקהל בחו\"ל",
+        "example": "מעלים סרטון של 2 דקות שבו אתם מסבירים מוצר בעברית, ומקבלים גרסה באנגלית ובספרדית בקול שלכם."
+      },
+      {
+        "title": "שיר משפחתי בשפה של הסבתא",
+        "example": "מעלים שיר יום הולדת שהקלטתם, ומקבלים אותו ברוסית או בצרפתית עם אותו ליווי מוזיקלי."
+      },
+      {
+        "title": "הרצאה מוקלטת",
+        "example": "מדביקים קישור להרצאה ביוטיוב ומקבלים גרסה מדובבת לצפייה או לשיתוף."
+      }
+    ],
+    "benefits": [
+      "שומר על קול הדובר המקורי",
+      "עובד גם על שירה ועל קטעים עם מוזיקה",
+      "יותר מ־90 שפות בהעלאה אחת"
+    ],
+    "limits": [
+      "הקובץ או הקישור נשלחים ל־ElevenLabs",
+      "השיפורים נמדדו בבדיקות פנימיות של החברה",
+      "עריכת תמליל ושליטה בשכפול הקול הן ל־Enterprise ב־API",
+      "אורך מקסימלי ועלות בקרדיטים לכל דקה: טרם אומת"
+    ],
+    "guide": {
+      "time": "10 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "פתחו את Dubbing Studio והתחברו",
+          "detail": "נדרש מסלול Starter ומעלה.",
+          "action": {
+            "kind": "open",
+            "url": "https://elevenlabs.io/dubbing-studio",
+            "label": "פתח את הכלי"
+          }
+        },
+        {
+          "title": "העלו סרטון קצר או הדביקו קישור",
+          "detail": "התחילו מקטע של פחות מדקה עם קול אחד ברור. הקובץ נשלח ל־ElevenLabs."
+        },
+        {
+          "title": "בחרו שפת יעד אחת",
+          "detail": "ב־Target languages."
+        },
+        {
+          "title": "הפיקו את הדיבוב והאזינו",
+          "detail": "בדקו שהקול נשמע כמו המקור ושהמוזיקה נשארה."
+        },
+        {
+          "title": "הורידו את הגרסה המדובבת",
+          "detail": "לשימוש מסחרי ודאו שיש לכם זכויות על הקול והתוכן."
+        }
+      ],
+      "done_when": "יש לכם קטע מדובב לשפה אחרת שנשמע בקול המקורי."
+    },
+    "sources": [
+      {
+        "title": "Eleven Dubbing v2.5 — ElevenLabs blog",
+        "url": "https://elevenlabs.io/blog/eleven-dubbing-v2-5",
+        "checked": "2026-12-16"
+      },
+      {
+        "title": "Dubbing Studio — ElevenLabs",
+        "url": "https://elevenlabs.io/dubbing-studio",
+        "checked": "2026-12-16"
+      },
+      {
+        "title": "ElevenLabs Pricing",
+        "url": "https://elevenlabs.io/pricing",
+        "checked": "2026-12-16"
+      }
+    ],
+    "keywords": [
+      "elevenlabs",
+      "eleven dubbing",
+      "dubbing v2.5",
+      "ai dubbing",
+      "dubbing studio",
+      "voice dubbing"
+    ]
+  },
+  {
+    "slug": "edit-one-part-of-ai-song",
+    "title": "לשנות רק קטע אחד בשיר, או לתרגם אותו ולשמור על המנגינה",
+    "hook": "יוצרים שיר מתיאור או מזמזום, ואז מחליפים רק את הפזמון, כלי אחד או את השפה, בלי להתחיל מחדש.",
+    "category": "create",
+    "added": "2026-12-16",
+    "why_now": "ב־15 בדצמבר 2026 Google השיקה את Lyria 4 ב־Flow Music: הפניה לקטע קול או זמזום, החלפת ערוצים, עריכת קטע אחד ותרגום מילים עם אותה מנגינה.",
+    "where": [
+      {
+        "name": "Google Flow Music",
+        "url": "https://flowmusic.app",
+        "access": "free",
+        "note": "קרדיטים יומיים בחינם, בלי כרטיס אשראי (נבדק 2026-12-16)"
+      }
+    ],
+    "availability": "Flow Music פתוח בחינם עם קרדיטים יומיים. העלאת קול משתנה לפי אזור. ישראל ותרגום לעברית: טרם אומת.",
+    "uses": [
+      {
+        "title": "פזמון אחר לשיר קיים",
+        "example": "השיר טוב אבל הפזמון חלש: מסמנים רק אותו ומבקשים \"פזמון קליט יותר, עם מקהלה\"."
+      },
+      {
+        "title": "אותו שיר בשפה אחרת",
+        "example": "מבקשים לתרגם את המילים לאנגלית ולשמור על המנגינה והקצב, כדי לשתף עם חברים מחו\"ל."
+      },
+      {
+        "title": "מזמזום לשיר",
+        "example": "מקליטים 10 שניות של זמזום בטלפון ומבקשים ממנו שיר פופ אקוסטי."
+      }
+    ],
+    "benefits": [
+      "תיקון קטע בלי לאבד את מה שעבד",
+      "מנגינה שלכם כנקודת פתיחה",
+      "התחלה חינמית עם קרדיטים יומיים"
+    ],
+    "limits": [
+      "הקלטות קול שאתם מעלים נשלחות ל־Google",
+      "העלאת קול לא זמינה בכל האזורים",
+      "כמה קרדיטים יש ביום ומה עולה מסלול בתשלום: טרם אומת"
+    ],
+    "guide": {
+      "time": "10 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "פתחו את Flow Music והתחברו עם חשבון Google",
+          "action": {
+            "kind": "open",
+            "url": "https://flowmusic.app",
+            "label": "פתח את הכלי"
+          }
+        },
+        {
+          "title": "לחצו New session והדביקו תיאור לשיר",
+          "detail": "אפשר גם להוסיף הקלטה מהמיקרופון בכפתור Add.",
+          "action": {
+            "kind": "copy",
+            "text": "A warm acoustic pop song about a slow Friday morning with coffee and sunlight. Male vocals, guitar and light percussion, verse and catchy chorus.",
+            "label": "העתק פרומפט"
+          }
+        },
+        {
+          "title": "האזינו ובחרו את הגרסה הטובה",
+          "detail": "מעבירים את העכבר על תוצאה ולוחצים Play."
+        },
+        {
+          "title": "החליפו קטע אחד",
+          "detail": "More ← Remix ← Replace, מסמנים את הפזמון ומתארים את השינוי."
+        },
+        {
+          "title": "בקשו גרסה בשפה אחרת",
+          "detail": "פותחים את השיר וכותבים בתיבה מה לשנות.",
+          "action": {
+            "kind": "copy",
+            "text": "Translate the lyrics to Spanish and keep the same melody, rhythm and arrangement.",
+            "label": "העתק פרומפט"
+          }
+        }
+      ],
+      "done_when": "יש לכם שיר שבו קטע אחד הוחלף או שהמילים תורגמו, והמנגינה נשארה."
+    },
+    "sources": [
+      {
+        "title": "Introducing Lyria 4 — Google blog",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/",
+        "checked": "2026-12-16"
+      },
+      {
+        "title": "Create & manage songs in Google Flow Music — Google Help",
+        "url": "https://support.google.com/flow/answer/17084348?hl=en",
+        "checked": "2026-12-16"
+      },
+      {
+        "title": "Google Flow Music",
+        "url": "https://flowmusic.app",
+        "checked": "2026-12-16"
+      }
+    ],
+    "keywords": [
+      "lyria 4",
+      "lyria",
+      "flow music",
+      "google flow music",
+      "ai music",
+      "stem editing"
+    ]
+  },
+  {
     "slug": "phone-widget-from-chat",
     "title": "ווידג'ט אישי למסך הבית, שנבנה מתיאור בצ'אט",
     "hook": "מתארים ל־Claude ווידג'ט (הפגישה הבאה, ספירה לאחור, לוח תוצאות) והוא בונה אותו ומוסיף למסך הבית בטלפון, עם נתונים מאפליקציה מחוברת.",
