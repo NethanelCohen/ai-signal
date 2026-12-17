@@ -1,5 +1,104 @@
 [
   {
+    "slug": "talk-to-coding-agent",
+    "title": "לדבר עם סוכן הקוד בקול, בזמן שהוא עובד",
+    "hook": "לוחצים על כפתור שיחה, מסבירים בקול מה לבנות או לתקן, והסוכן עובד בפרויקט ומדווח לכם בקול.",
+    "category": "dev",
+    "added": "2026-12-17",
+    "why_now": "ב־15 בדצמבר 2026 Anthropic פתחה בבטא שיחות קוליות ב־Claude Code, בווב ובאפליקציית הדסקטופ.",
+    "where": [
+      {
+        "name": "Claude Code (web)",
+        "url": "https://claude.ai/code",
+        "access": "beta",
+        "note": "בטא למנויי Pro, Max, Ultra ו־Team, נבדק 2026-12-17"
+      }
+    ],
+    "availability": "בטא ציבורית במסלולים Pro, Max, Ultra ו־Team, בסשנים מקומיים ובענן. מסלול חינמי, תמיכה בעברית וזמינות בישראל: טרם אומת.",
+    "uses": [
+      {
+        "title": "תיקון באג בלי להקליד",
+        "example": "\"כפתור השמירה לא עובד במובייל, תמצא למה ותציע תיקון\", ואז מאשרים את השינוי על המסך."
+      },
+      {
+        "title": "סקירה בזמן הליכה",
+        "example": "מבקשים בקול להריץ את הבדיקות ולספר מה נכשל, ושומעים סיכום קצר."
+      },
+      {
+        "title": "רעיון לפיצ'ר בדיבור חופשי",
+        "example": "מתארים בקול מסך חדש כמו שהייתם מסבירים לחבר, והסוכן מכין תוכנית לאישור."
+      }
+    ],
+    "benefits": [
+      "מסבירים משימה מהר יותר מבהקלדה",
+      "הסוכן ממשיך לעבוד ומדווח בקול",
+      "אישורי הרשאות ותוכניות נשארים על המסך"
+    ],
+    "limits": [
+      "בטא, רק במסלולים בתשלום",
+      "בווב ובדסקטופ בלבד; טרמינל ומובייל לא הוכרזו",
+      "שפות נתמכות ומגבלות שימוש: טרם אומת"
+    ],
+    "guide": {
+      "time": "10 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "פתחו את Claude Code בווב או באפליקציית הדסקטופ",
+          "action": {
+            "kind": "open",
+            "url": "https://claude.ai/code",
+            "label": "פתח את הכלי"
+          }
+        },
+        {
+          "title": "פתחו סשן על פרויקט קיים",
+          "detail": "עדיף פרויקט קטן לניסיון הראשון."
+        },
+        {
+          "title": "לחצו על Talk to Claude בתיבת ההודעה",
+          "detail": "הכפתור עם חמשת הפסים האנכיים. אם הוא לא מופיע, הבטא עוד לא אצלכם."
+        },
+        {
+          "title": "אמרו משימה אחת קצרה",
+          "action": {
+            "kind": "copy",
+            "text": "תעבור על הפרויקט, תספר לי בשני משפטים מה הוא עושה, ותציע שיפור קטן אחד.",
+            "label": "העתק פרומפט"
+          }
+        },
+        {
+          "title": "אשרו הרשאות ותוכניות על המסך",
+          "detail": "Claude ישאל לפני פעולות; האישור נעשה בלחיצה."
+        },
+        {
+          "title": "סיימו עם End call",
+          "detail": "השינויים נשארים בסשן."
+        }
+      ],
+      "done_when": "ביקשתם משימה בקול, Claude ביצע אותה ודיווח לכם בקול."
+    },
+    "sources": [
+      {
+        "title": "Voice conversations in Claude Code — Claude changelog",
+        "url": "https://claude.com/changelog/voice-conversations-in-claude-code",
+        "checked": "2026-12-17"
+      },
+      {
+        "title": "Talk to Claude in a voice call — Claude Code docs",
+        "url": "https://code.claude.com/docs/en/desktop#talk-to-claude-in-a-voice-call",
+        "checked": "2026-12-17"
+      }
+    ],
+    "keywords": [
+      "claude code voice",
+      "talk to claude",
+      "voice conversations",
+      "voice coding",
+      "claude code"
+    ]
+  },
+  {
     "slug": "dub-video-keep-your-voice",
     "title": "לדבב סרטון או שיר לשפה אחרת, בקול המקורי",
     "hook": "מעלים סרטון או שיר, בוחרים שפה, ומקבלים גרסה מדובבת שנשמעת כמו הדובר או הזמר המקורי, עם המוזיקה במקומה.",
@@ -2363,7 +2462,7 @@
         "name": "Google Vids",
         "url": "https://workspace.google.com/products/vids/",
         "access": "free",
-        "note": "עד 3 סרטונים בחודש"
+        "note": "מבצע: עד 25 סרטונים בחינם עד 31.1.2027, נבדק 2026-12-17"
       },
       {
         "name": "Google AI Studio",
@@ -2372,7 +2471,7 @@
         "note": "Gemini API"
       }
     ],
-    "availability": "ב־Google Vids: עד שלושה סרטונים של 15 שניות בחודש לכל חשבון Google.",
+    "availability": "ב־Google Vids: עד 25 סרטוני AI בחינם לכל חשבון Google אישי או Workspace, עד 31 בינואר 2027 (במקום 4 בחודש). זמינות בישראל: טרם אומת.",
     "uses": [
       {
         "title": "פתיח לסרטון מוצר",
@@ -2393,7 +2492,7 @@
       "זול ב־30% ב־API"
     ],
     "limits": [
-      "3 סרטונים בחודש בחינם ב־Vids",
+      "מבצע 25 הסרטונים בחינם מסתיים ב־31 בינואר 2027",
       "בדקו זכויות ושימוש מסחרי לפני פרסום",
       "טקסט בתוך הווידאו עלול לצאת משובש"
     ],
@@ -2432,6 +2531,11 @@
         "title": "The latest AI news we announced in November 2026 — Google",
         "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/",
         "checked": "2026-12-07"
+      },
+      {
+        "title": "Google Vids: 25 free AI videos through January 31 — Google",
+        "url": "https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/",
+        "checked": "2026-12-17"
       }
     ],
     "keywords": [
