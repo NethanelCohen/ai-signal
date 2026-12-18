@@ -1,5 +1,187 @@
 [
   {
+    "slug": "dictate-into-any-app",
+    "title": "להכתיב בקול לכל אפליקציה במחשב, ולקבל טקסט נקי",
+    "hook": "מחזיקים קיצור מקשים ומדברים, והטקסט מופיע מסודר בתוך המייל, המסמך או הצ'אט שבו אתם עומדים.",
+    "category": "voice",
+    "added": "2026-12-18",
+    "why_now": "ב־17 בדצמבר 2026 Anthropic הוסיפה לאפליקציית הדסקטופ של Claude את quick write בבטא: הכתבה וכתיבה בכל אפליקציה, גם במסלול החינמי.",
+    "where": [
+      {
+        "name": "Claude Desktop",
+        "url": "https://claude.ai/download",
+        "access": "beta",
+        "note": "בטא ב־Free, Pro, Max ו־Ultra; לא ב־Team/Enterprise. נבדק 2026-12-18"
+      }
+    ],
+    "availability": "Mac, Windows ו־Linux, במסלולים Free, Pro, Max ו־Ultra. הכתבה ב־60 שפות, שפות שאינן אנגלית בבטא. עברית וזמינות בישראל: טרם אומת.",
+    "uses": [
+      {
+        "title": "מייל בלי להקליד",
+        "example": "עומדים בשדה המייל ואומרים \"נקבע לשלוש, בעצם תעשה ארבע\", ומקבלים \"נקבע לארבע.\""
+      },
+      {
+        "title": "טיוטת תשובה",
+        "example": "בקיצור השני מבקשים \"תנסח תשובה מנומסת שאני לא פנוי השבוע\", והטיוטה נכתבת במקום."
+      },
+      {
+        "title": "עריכת טקסט מסומן",
+        "example": "מסמנים פסקה ואומרים \"תקצר לשני משפטים\"."
+      }
+    ],
+    "benefits": [
+      "עובד בתוך האפליקציה שבה אתם כותבים, בלי להעתיק מהצ'אט",
+      "מנקה היסוסים ותיקונים מהדיבור",
+      "מקשיב רק כשמחזיקים את הקיצור"
+    ],
+    "limits": [
+      "בטא; לא עובד בטרמינל ובשדות סיסמה",
+      "האודיו לא נשמר, אבל הבקשות וההכתבות המנוקות נשמרות כטקסט",
+      "במחשב עבודה ייתכן שצריך אישור IT"
+    ],
+    "guide": {
+      "time": "5 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "הורידו או עדכנו את אפליקציית Claude למחשב",
+          "action": {
+            "kind": "open",
+            "url": "https://claude.ai/download",
+            "label": "פתח את הכלי"
+          }
+        },
+        {
+          "title": "הפעילו quick write בהגדרות האפליקציה",
+          "detail": "שם מופיעים גם קיצורי המקשים."
+        },
+        {
+          "title": "לחצו בשדה טקסט באפליקציה אחרת, החזיקו את הקיצור ודברו",
+          "detail": "שחררו כשסיימתם, והטקסט יופיע במקום."
+        },
+        {
+          "title": "נסו את הקיצור השני לניסוח תשובה",
+          "action": {
+            "kind": "copy",
+            "text": "תנסח תשובה קצרה ונעימה שאני מאשר ונדבר מחר בבוקר.",
+            "label": "העתק פרומפט"
+          }
+        }
+      ],
+      "done_when": "הכתבתם משפט אחד בתוך אפליקציה אחרת וקיבלתם טקסט נקי."
+    },
+    "sources": [
+      {
+        "title": "Talk instead of type — Claude",
+        "url": "https://claude.com/resources/articles/talk-instead-of-type",
+        "checked": "2026-12-18"
+      },
+      {
+        "title": "Use quick entry with Claude Desktop on Mac — Claude Help Center",
+        "url": "https://support.claude.com/en/articles/12626668-use-quick-entry-with-claude-desktop-on-mac",
+        "checked": "2026-12-18"
+      }
+    ],
+    "keywords": [
+      "quick write",
+      "claude dictation",
+      "claude desktop",
+      "dictate any app",
+      "voice typing"
+    ]
+  },
+  {
+    "slug": "phone-app-from-description",
+    "title": "אפליקציה אמיתית לאייפון ולאנדרואיד מתיאור במילים",
+    "hook": "מתארים את האפליקציה, בודקים אותה בטלפון שלכם, ומקבלים עזרה בהגשה ל־App Store ול־Google Play.",
+    "category": "build",
+    "added": "2026-12-18",
+    "why_now": "ב־17 בדצמבר 2026 Lovable התחילה לבנות אפליקציות native ל־iOS ול־Android מפרומפט, כולל ליווי בהגשה לחנויות. אפליקציה ראשונה חינם עד סוף השנה.",
+    "where": [
+      {
+        "name": "Lovable",
+        "url": "https://lovable.dev",
+        "access": "paid",
+        "note": "בכל המסלולים, בקרדיטים; אפליקציה ראשונה חינם (עד 20 קרדיטים) עד סוף 2026"
+      }
+    ],
+    "availability": "זמין בכל מסלולי המנוי של Lovable לפי TechCrunch. מחירי מסלולים, מסלול חינמי וזמינות בישראל: טרם אומת. הגשה לחנויות דורשת חשבונות מפתח של Apple ו־Google.",
+    "uses": [
+      {
+        "title": "אפליקציה אישית קטנה",
+        "example": "\"אפליקציה למעקב שתייה עם תזכורת כל שעתיים וגרף שבועי\"."
+      },
+      {
+        "title": "להפוך אתר קיים לאפליקציה",
+        "example": "פרויקט web קיים ב־Lovable הופך לאפליקציה native עם אותם מסכים."
+      },
+      {
+        "title": "לתקן אחרי דחייה מהחנות",
+        "example": "מדביקים את הערת הבודק של App Store, ו־Lovable מתקן את מה שסומן."
+      }
+    ],
+    "benefits": [
+      "אפליקציה native (Expo ו־React Native), לא רק אתר",
+      "עוזר בחתימות, דף בחנות, צילומי מסך ופרטיות",
+      "בדיקה בטלפון שלכם תוך כדי בנייה"
+    ],
+    "limits": [
+      "בנייה צורכת קרדיטים כמו אתר רגיל",
+      "פרסום בחנות דורש חשבונות מפתח, ועלותם לא מופיעה במקור",
+      "המקור הוא דיווח עיתונאי; צעדים מדויקים במוצר: טרם אומת"
+    ],
+    "guide": {
+      "time": "20 דקות",
+      "basis": "reported",
+      "steps": [
+        {
+          "title": "פתחו את Lovable והתחברו",
+          "action": {
+            "kind": "open",
+            "url": "https://lovable.dev",
+            "label": "פתח את הכלי"
+          }
+        },
+        {
+          "title": "בחרו לבנות אפליקציה למובייל",
+          "detail": "או המירו פרויקט web קיים."
+        },
+        {
+          "title": "תארו את האפליקציה",
+          "action": {
+            "kind": "copy",
+            "text": "Build a simple mobile app for tracking water intake: a big + button, a daily goal, a reminder every two hours and a weekly chart. Clean, friendly design.",
+            "label": "העתק פרומפט"
+          }
+        },
+        {
+          "title": "פתחו את התצוגה המקדימה בטלפון שלכם",
+          "detail": "בקשו שינוי אחד ובדקו שוב בטלפון."
+        },
+        {
+          "title": "רק אם רוצים לפרסם: עברו לשלב ההגשה לחנות",
+          "detail": "Lovable מכין דף בחנות, צילומי מסך ופרטי פרטיות."
+        }
+      ],
+      "done_when": "האפליקציה שלכם פתוחה בטלפון ועובדת."
+    },
+    "sources": [
+      {
+        "title": "Lovable now lets you vibe-code native iOS and Android apps — TechCrunch",
+        "url": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/",
+        "checked": "2026-12-18"
+      }
+    ],
+    "keywords": [
+      "lovable",
+      "lovable mobile",
+      "native ios app",
+      "android app builder",
+      "vibe code mobile app",
+      "app store submission"
+    ]
+  },
+  {
     "slug": "talk-to-coding-agent",
     "title": "לדבר עם סוכן הקוד בקול, בזמן שהוא עובד",
     "hook": "לוחצים על כפתור שיחה, מסבירים בקול מה לבנות או לתקן, והסוכן עובד בפרויקט ומדווח לכם בקול.",
