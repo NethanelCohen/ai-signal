@@ -1,5 +1,202 @@
 [
   {
+    "slug": "share-screen-get-walked-through",
+    "title": "לשתף את מסך הטלפון בשיחה קולית, ולקבל הדרכה צעד־צעד",
+    "hook": "משתפים מסך או מצלמה באמצע שיחה קולית, וה־AI רואה מה אתם עושים ומנחה אתכם עד הסוף.",
+    "category": "voice",
+    "added": "2026-12-19",
+    "why_now": "ב־18 בדצמבר 2026 OpenAI השיקה את GPT-Live-1.2: הקול של ChatGPT רואה וידאו חי ומסך משותף, מקשיב ומדבר באותו זמן, ויכול לקטוע ולהנחות.",
+    "where": [
+      {
+        "name": "ChatGPT (iOS / Android)",
+        "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+        "access": "paid",
+        "note": "וידאו חי ושיתוף מסך ב־Plus, Pro, Business ו־Enterprise. נבדק 2026-12-19"
+      },
+      {
+        "name": "Gemini Live (חלופה חינמית)",
+        "url": "https://gemini.google.com",
+        "access": "free",
+        "note": "שיתוף מסך ומצלמה חינם ב־Android וב־iOS מאז מאי 2025 (TechRadar)"
+      }
+    ],
+    "availability": "ChatGPT: וידאו חי ושיתוף מסך באפליקציות iOS ו־Android במסלולי Plus ומעלה; ב־Free וב־Go יש את מודל הקול Quip, וידאו חי לא נכתב. מדינות, ישראל ועברית: טרם אומת.",
+    "uses": [
+      {
+        "title": "הגדרה בטלפון",
+        "example": "משתפים מסך ואומרים \"תעזור לי להפעיל גיבוי תמונות\", וה־AI אומר איפה ללחוץ בכל מסך."
+      },
+      {
+        "title": "תיקון בבית",
+        "example": "מכוונים מצלמה למדיח ושואלים למה הוא לא מתנקז; מקבלים שלב אחרי שלב."
+      },
+      {
+        "title": "תרגום שלט או תפריט",
+        "example": "מכוונים לתפריט במסעדה בחו\"ל ושואלים מה מתאים לצמחוני."
+      }
+    ],
+    "benefits": [
+      "לא צריך לתאר במילים מה רואים על המסך",
+      "השיחה זורמת: אפשר לקטוע, והוא ממשיך מאיפה שעצרתם",
+      "המצלמה פעילה רק כשמפעילים וידאו חי"
+    ],
+    "limits": [
+      "עלול לפספס תנועות מהירות, לטעות בטקסט קטן או לחשוב שביצעתם שלב שדילגתם; בדקו כל שלב",
+      "מה שמשותף נשלח ל־OpenAI או ל־Google; סגרו התראות ומידע אישי לפני שיתוף מסך",
+      "ב־ChatGPT וידאו ושיתוף מסך רק במסלול בתשלום"
+    ],
+    "guide": {
+      "time": "5 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "פתחו את אפליקציית ChatGPT בטלפון",
+          "detail": "במסלול חינמי: פתחו את Gemini ולחצו על סמל Live.",
+          "action": {
+            "kind": "open",
+            "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+            "label": "פתח את ההכרזה"
+          }
+        },
+        {
+          "title": "התחילו שיחה קולית"
+        },
+        {
+          "title": "לחצו + ובחרו Share screen",
+          "detail": "או סמל הווידאו בפינה העליונה למצלמה. מה שמשותף נשלח לשירות."
+        },
+        {
+          "title": "בקשו הדרכה",
+          "action": {
+            "kind": "copy",
+            "text": "אני משתף איתך את המסך. תנחה אותי צעד אחרי צעד איך להפעיל גיבוי אוטומטי של התמונות, וחכה שאסיים כל שלב לפני הבא.",
+            "label": "העתק פרומפט"
+          }
+        },
+        {
+          "title": "בצעו כל שלב ובדקו אותו לפני שממשיכים"
+        }
+      ],
+      "done_when": "סיימתם הגדרה או תיקון אחד בעזרת ההנחיה הקולית."
+    },
+    "sources": [
+      {
+        "title": "Introducing GPT-Live-1.2 with full-duplex video — OpenAI",
+        "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+        "checked": "2026-12-19"
+      },
+      {
+        "title": "GPT-Live-1.2 lets ChatGPT see, hear, and speak at the same time — The Decoder",
+        "url": "https://the-decoder.com/gpt-live-1-2-lets-chatgpt-see-hear-and-speak-at-the-same-time/",
+        "checked": "2026-12-19"
+      },
+      {
+        "title": "Gemini Live is now free for everyone on Android and iOS — TechRadar",
+        "url": "https://www.techradar.com/computing/artificial-intelligence/gemini-live-is-now-free-for-everyone-on-android-and-ios-and-you-can-finally-share-your-screen-and-camera-on-iphone",
+        "checked": "2026-12-19"
+      }
+    ],
+    "keywords": [
+      "gpt-live-1.2",
+      "chatgpt voice video",
+      "chatgpt screen share",
+      "full-duplex",
+      "gemini live screen sharing",
+      "live video ai"
+    ]
+  },
+  {
+    "slug": "steer-endless-ai-music",
+    "title": "זרם שירים אינסופי שמכוונים בתנועת אצבע, בלי פרומפט",
+    "hook": "בוחרים מצב רוח, מזיזים סליידרים של קצב, כלים וסגנון, והשיר הבא כבר נשמע כמו שרציתם.",
+    "category": "create",
+    "added": "2026-12-19",
+    "why_now": "ב־17 בדצמבר 2026 Suno השיקה את Spin באפליקציה: זרם שירי AI שמשנים תוך כדי האזנה, עם מכסה חודשית גם במסלול החינמי.",
+    "where": [
+      {
+        "name": "Suno (אפליקציה)",
+        "url": "https://suno.com/blog/start-a-spin-a-new-way-to-create-on-suno",
+        "access": "free",
+        "note": "Free: כ־30 דקות בחודש; Pro: כ־2–4 שעות; Premier: כ־5–9 שעות. נבדק 2026-12-19"
+      }
+    ],
+    "availability": "רק באפליקציית Suno ל־iOS ול־Android, גרסה 1.101 ומעלה. מכסה נפרדת מקרדיטים של שירים, וייתכן שתשתנה. ישראל ועברית בשירים: טרם אומת.",
+    "uses": [
+      {
+        "title": "מוזיקת רקע לעבודה",
+        "example": "מתחילים מ־preset רגוע, מורידים קצב ומוסיפים פסנתר, ומקבלים שעה של שירים שקטים."
+      },
+      {
+        "title": "לחדש שיר שיצרתם",
+        "example": "Start Spin על שיר ישן שלכם, ומחליפים ז'אנר לג'אז."
+      },
+      {
+        "title": "פלייליסט לאירוע",
+        "example": "מכוונים לאנרגיה גבוהה ומוסיפים לפלייליסט רק את השירים שאהבתם."
+      }
+    ],
+    "benefits": [
+      "בלי לכתוב פרומפט: סליידרים ו־presets",
+      "השינוי חל על השיר הבא, בלי לעצור את הנוכחי",
+      "אפשר לשמור שירים ואת השילוב שאהבתם"
+    ],
+    "limits": [
+      "דילוגים ושינויים צורכים את המכסה מהר יותר",
+      "במובייל בלבד, לא באתר",
+      "עדיין אין תצוגת מכסה באפליקציה"
+    ],
+    "guide": {
+      "time": "5 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "עדכנו את אפליקציית Suno לגרסה 1.101 ומעלה",
+          "action": {
+            "kind": "open",
+            "url": "https://suno.com/blog/start-a-spin-a-new-way-to-create-on-suno",
+            "label": "פתח את ההכרזה"
+          }
+        },
+        {
+          "title": "בדף הבית הקישו Start a Spin ובחרו preset"
+        },
+        {
+          "title": "שנו מרכיב אחד",
+          "detail": "קצב, כלי, ז'אנר או נושא המילים, ואז Done."
+        },
+        {
+          "title": "הקשיבו לשיר הבא ושמרו את מה שאהבתם",
+          "detail": "לייק, פלייליסט או סימנייה לשילוב."
+        }
+      ],
+      "done_when": "שמרתם שיר אחד שנוצר מהכיוון שבחרתם."
+    },
+    "sources": [
+      {
+        "title": "Start a Spin: a new way to create on Suno — Suno",
+        "url": "https://suno.com/blog/start-a-spin-a-new-way-to-create-on-suno",
+        "checked": "2026-12-19"
+      },
+      {
+        "title": "Spin — Suno Help Center",
+        "url": "https://help.suno.com/en/articles/15345601",
+        "checked": "2026-12-19"
+      },
+      {
+        "title": "Suno's new Spin feature lets users remix AI music without writing prompts — TechCrunch",
+        "url": "https://techcrunch.com/2026/12/17/sunos-new-spin-feature-lets-users-remix-ai-music-without-writing-prompts/",
+        "checked": "2026-12-19"
+      }
+    ],
+    "keywords": [
+      "suno spin",
+      "suno",
+      "ai music stream",
+      "remix ai music",
+      "music sliders"
+    ]
+  },
+  {
     "slug": "dictate-into-any-app",
     "title": "להכתיב בקול לכל אפליקציה במחשב, ולקבל טקסט נקי",
     "hook": "מחזיקים קיצור מקשים ומדברים, והטקסט מופיע מסודר בתוך המייל, המסמך או הצ'אט שבו אתם עומדים.",
