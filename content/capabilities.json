@@ -1,5 +1,215 @@
 [
   {
+    "slug": "ai-clicks-through-your-computer",
+    "title": "ה־AI לוחץ ומקליד במחשב בשבילכם, או מראה איפה ללחוץ",
+    "hook": "אומרים במילים או בקול מה לעשות, וה־AI רואה את המסך, מזיז סמן משלו ומבצע, או מסמן לכם איפה ללחוץ.",
+    "category": "agents",
+    "added": "2026-12-20",
+    "why_now": "ב־18 בדצמבר 2026 Skydive של ChatGPT הגיע ל־Windows, ועד 2 בינואר 2027 מנויי Plus יכולים לנסות אותו חינם עד 60 דקות בשבוע (מחוץ ל־EEA, בריטניה ושווייץ).",
+    "where": [
+      {
+        "name": "ChatGPT Skydive (Mac / Windows)",
+        "url": "https://openai.com/index/meet-skydive/",
+        "access": "paid",
+        "note": "Pro ו־Business Premium; ניסיון ב־Plus עד 2027-01-02. נבדק 2026-12-20"
+      },
+      {
+        "name": "Gemini למק (computer use)",
+        "url": "https://gemini.google/desktop",
+        "access": "free",
+        "note": "חינם רק בארה\"ב, הודו, יפן וקוריאה, באנגלית"
+      }
+    ],
+    "availability": "Skydive: אפליקציית ChatGPT למק (macOS 26 ומעלה) ול־Windows. ניסיון Plus לא כולל EEA, בריטניה ושווייץ; ישראל לא מוחרגת, אבל בפועל טרם אומת. עברית: טרם אומת.",
+    "uses": [
+      {
+        "title": "הגדרה שלא מוצאים",
+        "example": "\"תפעיל מצב כהה ותכבה התראות בזמן פגישות\" – הוא פותח את ההגדרות ומבצע, ואתם צופים."
+      },
+      {
+        "title": "ללמוד תוכנה חדשה",
+        "example": "\"תראה לי איך מוסיפים טבלת ציר באקסל\" – הוא מסמן על המסך כל לחיצה בתורה."
+      },
+      {
+        "title": "מילוי טופס מתוך מסמך",
+        "example": "\"קח את הפרטים מה־PDF ששמור בהורדות ותמלא את הטופס באתר\"; אתם מאשרים לפני שליחה."
+      }
+    ],
+    "benefits": [
+      "לא צריך לחפש תפריטים או לתאר מה רואים",
+      "אפשר לבחור: שיבצע, או רק יראה לכם איפה",
+      "עוצרים בכל רגע בלחצן Stop או Esc פעמיים"
+    ],
+    "limits": [
+      "הוא רואה את כל המסך ויכול ללחוץ; סגרו מידע רגיש ועקבו לפני שליחה או מחיקה",
+      "הניסיון ב־Plus מוגבל ל־60 דקות בשבוע ונגמר ב־2 בינואר 2027, גם אם נשארו דקות",
+      "מתגלגל בהדרגה: ייתכן שהלחצן עוד לא מופיע אצלכם"
+    ],
+    "guide": {
+      "time": "10 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "עדכנו את אפליקציית ChatGPT למחשב",
+          "detail": "באפליקציה החדשה, לא ChatGPT Classic.",
+          "action": {
+            "kind": "open",
+            "url": "https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows",
+            "label": "פתח את המדריך הרשמי"
+          }
+        },
+        {
+          "title": "לחצו Skydive בתחתית הסרגל הצדדי",
+          "detail": "לא מופיע? בחרו את החשבון עם המנוי, עדכנו והפעילו מחדש."
+        },
+        {
+          "title": "אשרו הרשאות מסך ושליטה",
+          "detail": "במק: Screen Recording ו־Accessibility. מיקרופון רק אם רוצים לדבר."
+        },
+        {
+          "title": "בקשו קודם הדרכה, בלי ביצוע",
+          "action": {
+            "kind": "copy",
+            "text": "Don't click anything yet. Show me on screen, step by step, where to turn on dark mode on this computer.",
+            "label": "העתק בקשה"
+          }
+        },
+        {
+          "title": "עכשיו בקשו שיבצע משימה קטנה",
+          "action": {
+            "kind": "copy",
+            "text": "Open the system settings and turn on dark mode for me. Stop and ask me before changing anything else.",
+            "label": "העתק בקשה"
+          }
+        }
+      ],
+      "done_when": "ה־AI סימן לכם איפה ללחוץ, ואחר כך ביצע בעצמו שינוי אחד שאישרתם."
+    },
+    "sources": [
+      {
+        "title": "Meet Skydive — OpenAI",
+        "url": "https://openai.com/index/meet-skydive/",
+        "checked": "2026-12-20"
+      },
+      {
+        "title": "Using Skydive on Mac and Windows — OpenAI Help Center",
+        "url": "https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows",
+        "checked": "2026-12-20"
+      },
+      {
+        "title": "OpenAI brings Skydive to Windows with temporary free access — Unite.AI",
+        "url": "https://www.unite.ai/openai-brings-skydive-to-windows-with-temporary-free-access/",
+        "checked": "2026-12-20"
+      },
+      {
+        "title": "Gemini release notes (2026.12.15: computer use on Mac for free)",
+        "url": "https://gemini.google/release-notes/",
+        "checked": "2026-12-20"
+      }
+    ],
+    "keywords": [
+      "skydive",
+      "chatgpt skydive",
+      "computer use",
+      "gemini computer use",
+      "ai controls computer",
+      "desktop agent"
+    ]
+  },
+  {
+    "slug": "ask-ai-about-any-window",
+    "title": "קיצור מקשים ששואל את ה־AI על החלון שפתוח מולכם",
+    "hook": "לוחצים Alt+G מעל כל תוכנה, משתפים את החלון, ומקבלים הסבר, משוב או צעדים בלי להעתיק כלום.",
+    "category": "automation",
+    "added": "2026-12-20",
+    "why_now": "ב־15 בדצמבר 2026 Google הוסיפה לאפליקציית Gemini ל־Windows חלון צ'אט צף (Alt+G) ושיתוף חלון להדרכה צעד־צעד, בהשקה עולמית לכל המשתמשים.",
+    "where": [
+      {
+        "name": "Gemini למחשב (Windows / Mac)",
+        "url": "https://gemini.google/desktop",
+        "access": "free",
+        "note": "Windows 10 ומעלה; במק Option+Space. נבדק 2026-12-20"
+      }
+    ],
+    "availability": "צ'אט צף ושיתוף חלון: מתגלגל בכל העולם לכל המשתמשים, כולל Workspace. עברית: טרם אומת.",
+    "uses": [
+      {
+        "title": "תשובה למייל ארוך",
+        "example": "מעל המייל: Alt+G, \"תסכם בשלוש שורות ותציע תשובה מנומסת שמסרבת\"."
+      },
+      {
+        "title": "תקוע בתוכנה",
+        "example": "משתפים את חלון האקסל: \"למה הנוסחה בתא C4 מחזירה שגיאה, ומה לשנות?\"."
+      },
+      {
+        "title": "משוב על עיצוב",
+        "example": "משתפים את המצגת: \"מה הייתם משנים בשקף הזה כדי שיהיה ברור יותר?\"."
+      }
+    ],
+    "benefits": [
+      "לא עוזבים את התוכנה ולא מעתיקים טקסט",
+      "משתפים חלון אחד בלבד, לא את כל המסך",
+      "חינם, בלי מנוי"
+    ],
+    "limits": [
+      "מה שבחלון המשותף נשלח ל־Google; אל תשתפו חלון עם סיסמאות או מידע רגיש",
+      "Gemini לא לוחץ בשבילכם כאן, רק מסביר; את הלחיצות עושים אתם",
+      "מתגלגל בהדרגה: ייתכן שיופיע אצלכם רק בעוד כמה ימים"
+    ],
+    "guide": {
+      "time": "5 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "התקינו את Gemini למחשב והתחברו",
+          "action": {
+            "kind": "open",
+            "url": "https://gemini.google/desktop",
+            "label": "פתח את הכלי"
+          }
+        },
+        {
+          "title": "פתחו תוכנה שאתם עובדים בה עכשיו",
+          "detail": "מייל, אקסל, מצגת או אתר."
+        },
+        {
+          "title": "לחצו Alt+G (במק Option+Space)",
+          "detail": "נפתח חלון צ'אט קטן מעל התוכנה."
+        },
+        {
+          "title": "שתפו את החלון ושאלו",
+          "detail": "בחרו את החלון בלבד. מה שמשותף נשלח ל־Google.",
+          "action": {
+            "kind": "copy",
+            "text": "Look at the window I shared. Explain what I'm looking at and give me the next 3 steps to finish this, one at a time.",
+            "label": "העתק פרומפט"
+          }
+        }
+      ],
+      "done_when": "קיבלתם תשובה על החלון הפתוח בלי להעתיק ממנו טקסט."
+    },
+    "sources": [
+      {
+        "title": "Gemini release notes (2026.12.15: mini chat and screen sharing for Windows)",
+        "url": "https://gemini.google/release-notes/",
+        "checked": "2026-12-20"
+      },
+      {
+        "title": "Gemini desktop app — Google",
+        "url": "https://gemini.google/desktop",
+        "checked": "2026-12-20"
+      }
+    ],
+    "keywords": [
+      "gemini windows",
+      "gemini desktop",
+      "mini chat",
+      "alt+g",
+      "window sharing",
+      "gemini mac app"
+    ]
+  },
+  {
     "slug": "share-screen-get-walked-through",
     "title": "לשתף את מסך הטלפון בשיחה קולית, ולקבל הדרכה צעד־צעד",
     "hook": "משתפים מסך או מצלמה באמצע שיחה קולית, וה־AI רואה מה אתם עושים ומנחה אתכם עד הסוף.",
