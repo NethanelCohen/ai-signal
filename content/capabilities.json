@@ -1,5 +1,107 @@
 [
   {
+    "slug": "podcast-with-music-from-your-docs",
+    "title": "פודקאסט עם מוזיקה, אפקטים ועד 10 קולות מהמסמכים שלכם",
+    "hook": "מעלים מסמכים או סיכומים, בוחרים סגנון כמו שיעור שפה או דוקו, ומקבלים פרק אודיו עם כמה דוברים, מבטאים ומוזיקה.",
+    "category": "create",
+    "added": "2026-12-21",
+    "why_now": "ב־16 בדצמבר 2026 Google הוסיפה ל־Gemini Notebook (לשעבר NotebookLM) את הפורמט Immersive לסקירות אודיו: מוזיקה, אפקטים, עד 10 דוברים ו־80+ שפות, בבטא.",
+    "where": [
+      {
+        "name": "Gemini Notebook – Audio Overview",
+        "url": "https://notebook.google.com/",
+        "access": "beta",
+        "note": "בטא, 18+, מתגלגל בהדרגה; מכסה בחשבון חינמי טרם אומתה. נבדק 2026-12-21"
+      }
+    ],
+    "availability": "חשבונות Google אישיים, Workspace וחינוך (18+), באתר ובאפליקציה; מתגלגל בהדרגה. ישראל: טרם אומת. עברית: טרם אומת.",
+    "uses": [
+      {
+        "title": "שיעור שפה מאוצר מילים",
+        "example": "מעלים רשימת מילים בספרדית ומבקשים \"שיעור קצר עם שני מורים, אחד מדבר לאט\" – מקבלים פרק לתרגול בהליכה."
+      },
+      {
+        "title": "דוח ארוך כהסבר חד",
+        "example": "מעלים דוח רבעוני של 40 עמודים ובוחרים \"crisp explainer\" – שומעים את העיקר בנסיעה."
+      },
+      {
+        "title": "סיכומי שיעור כסרט תיעודי",
+        "example": "סיכומי היסטוריה הופכים ל\"rich documentary\" עם קריין, עדויות בקולות שונים ומוזיקת רקע."
+      }
+    ],
+    "benefits": [
+      "מקשיבים לחומר במקום לקרוא אותו",
+      "Google מציעה שני פורמטים לפי המקורות, או כותבים סגנון משלכם",
+      "Deep Dive ו־Brief הרגילים נשארים זמינים"
+    ],
+    "limits": [
+      "בטא: אולי עוד לא מופיע אצלכם",
+      "באפליקציה בנייד ייתכנו מגבלות; תצוגות מקדימות רק באתר וסופרות במכסה היומית",
+      "AI יכול לטעות או להמציא; בדקו פרטים חשובים מול המקור"
+    ],
+    "guide": {
+      "time": "10 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "פתחו מחברת חדשה והוסיפו מקורות",
+          "detail": "PDF, קישור, מסמך Google או טקסט מודבק.",
+          "action": {
+            "kind": "open",
+            "url": "https://notebook.google.com/",
+            "label": "פתח את Gemini Notebook"
+          }
+        },
+        {
+          "title": "בחלונית Studio לחצו Audio Overview",
+          "detail": "בחרו בפורמט Immersive."
+        },
+        {
+          "title": "בחרו אחד מהסגנונות המוצעים, או כתבו סגנון משלכם",
+          "action": {
+            "kind": "copy",
+            "text": "Make an immersive audio: a 10-minute language lesson with two teachers and light background music. One teacher speaks slowly and repeats each new word twice.",
+            "label": "העתק פרומפט"
+          }
+        },
+        {
+          "title": "לחצו Generate now",
+          "detail": "היצירה לוקחת כמה דקות; אפשר להמשיך לעבוד בינתיים."
+        },
+        {
+          "title": "האזינו והורידו",
+          "detail": "לא מתאים? שנו את הסגנון וצרו שוב."
+        }
+      ],
+      "done_when": "יש לכם פרק אודיו עם מוזיקה ויותר מקול אחד, שנוצר מהמקורות שלכם."
+    },
+    "sources": [
+      {
+        "title": "Immersive Audio Overviews in Gemini Notebook — Google blog",
+        "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/immersive-audio-overviews-gemini-notebook/",
+        "checked": "2026-12-21"
+      },
+      {
+        "title": "Generate Audio Overview in Gemini Notebook — Google Help",
+        "url": "https://support.google.com/gemininotebook/answer/16212820?hl=en",
+        "checked": "2026-12-21"
+      },
+      {
+        "title": "Gemini Notebook immersive audio overviews — 9to5Google",
+        "url": "https://9to5google.com/2026/12/16/gemini-notebook-immersive-audio-overviews/",
+        "checked": "2026-12-21"
+      }
+    ],
+    "keywords": [
+      "immersive audio overview",
+      "audio overview",
+      "gemini notebook",
+      "notebooklm",
+      "ai podcast",
+      "podcast from documents"
+    ]
+  },
+  {
     "slug": "ai-clicks-through-your-computer",
     "title": "ה־AI לוחץ ומקליד במחשב בשבילכם, או מראה איפה ללחוץ",
     "hook": "אומרים במילים או בקול מה לעשות, וה־AI רואה את המסך, מזיז סמן משלו ומבצע, או מסמן לכם איפה ללחוץ.",
