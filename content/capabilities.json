@@ -1,5 +1,230 @@
 [
   {
+    "slug": "printable-object-from-description",
+    "title": "חפץ אמיתי מתיאור במילים: מודל תלת־ממד מוכן להדפסה",
+    "hook": "מתארים או מצלמים מה צריך, ה־AI מתכנן מודל שאפשר לשנות ולבדוק, ומורידים קובץ למדפסת תלת־ממד או תבנית לחיתוך.",
+    "category": "create",
+    "added": "2026-12-22",
+    "why_now": "ב־21 בדצמבר 2026 Anthropic השיקה בבטא את Claude 3D Builds: תכנון חפצים בשיחה, סימולציה, הוראות הרכבה וייצוא ל־STL, 3MF ו־STEP.",
+    "where": [
+      {
+        "name": "Claude 3D Builds",
+        "url": "https://claude.ai/new/3d-builds",
+        "access": "paid",
+        "note": "בטא למנויי Pro, Max ו־Ultra. נבדק 2026-12-22"
+      },
+      {
+        "name": "Layerling",
+        "url": "https://layerling.com/",
+        "access": "free",
+        "note": "חינם ובלי חשבון, אבל עיצוב ידני; חיבור AI רק בהתקנה עצמית"
+      }
+    ],
+    "availability": "אתר, אפליקציית מחשב, iPhone ו־Android; הכי נוח במחשב. הכפתורים באנגלית, אפשר לכתוב ל־Claude בשפות אחרות. ישראל: טרם אומת.",
+    "uses": [
+      {
+        "title": "חלק שחסר בבית",
+        "example": "\"מתלה לאוזניות לשולחן בעובי 25 מ\"מ, בלי ברגים\" – מקבלים מודל לפי המידה ומורידים קובץ להדפסה."
+      },
+      {
+        "title": "רהיט קטן בלי מדפסת",
+        "example": "\"מדף ספרים נמוך שנכנס מתחת לחלון ברוחב 90 ס\"מ, מעץ\" – מקבלים רשימת חלקים וצעדי הרכבה."
+      },
+      {
+        "title": "צעצוע שזז",
+        "example": "מצלמים ציור של הילד ומבקשים צעצוע על גלגלים; בודקים בסימולציה שהוא נוסע לפני שמדפיסים."
+      }
+    ],
+    "benefits": [
+      "לא צריך לדעת תוכנת תכנון",
+      "לוחצים על חלק ומבקשים שינוי, או מקלידים מידה מדויקת",
+      "אפשר לחזור לכל גרסה קודמת"
+    ],
+    "limits": [
+      "מבחני העומס הם הערכה בלבד; חלק שנושא משקל או קשור לבטיחות חייב בדיקה במציאות",
+      "צורך יותר ממכסת המנוי משיחה רגילה, והתכנון הראשון לוקח כמה דקות",
+      "לא מתכנן כלי נשק או דמויות מוגנות בזכויות יוצרים",
+      "ב־iPhone וב־Safari צריך גרסה 26.2 ומעלה"
+    ],
+    "guide": {
+      "time": "20 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "מדדו את המקום שבו החפץ ישב",
+          "detail": "רוחב, גובה ועובי במ\"מ. אפשר גם לצלם או לשרטט."
+        },
+        {
+          "title": "הפעילו יצירת קבצים בהגדרות",
+          "detail": "Settings ואז Capabilities: ‏Cloud code execution and file creation (או Create and edit files)."
+        },
+        {
+          "title": "פתחו 3D Builds",
+          "action": {
+            "kind": "open",
+            "url": "https://claude.ai/new/3d-builds",
+            "label": "פתח את 3D Builds"
+          }
+        },
+        {
+          "title": "תארו את החפץ עם המידות שלכם",
+          "action": {
+            "kind": "copy",
+            "text": "Design a headphone hook that clips onto a desk edge without screws. The desk is 25 mm thick. It should hold one pair of headphones. I will 3D print it in PLA, so keep it in one piece and avoid supports if possible.",
+            "label": "העתק בקשה"
+          }
+        },
+        {
+          "title": "תקנו ובדקו",
+          "detail": "לחצו על חלק וכתבו מה לשנות, ואז פתחו Try it כדי לבדוק אותו בסימולציה."
+        },
+        {
+          "title": "הורידו קובץ להדפסה",
+          "detail": "Build it, בוחרים מדפסת ואז Download 3MF. לתוכנה אחרת: Share ואז Export."
+        }
+      ],
+      "done_when": "יש לכם קובץ 3MF או STL במידות שלכם, שנפתח בתוכנת ההדפסה."
+    },
+    "sources": [
+      {
+        "title": "Design 3D parts in Claude — Claude changelog",
+        "url": "https://claude.com/changelog/design-3d-parts-in-claude",
+        "checked": "2026-12-22"
+      },
+      {
+        "title": "3D Builds — Claude Help Center",
+        "url": "https://support.claude.com/en/articles/19151300",
+        "checked": "2026-12-22"
+      },
+      {
+        "title": "Turn ideas into physical objects with Claude 3D Builds",
+        "url": "https://claude.com/resources/articles/claude-3d-builds",
+        "checked": "2026-12-22"
+      },
+      {
+        "title": "Anthropic launches Opus 5.6, Sonnet 5.6 and Claude 3D Builds — VentureBeat",
+        "url": "https://venturebeat.com/technology/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-at-flat-api-prices-debuts-claude-3d-builds-and-new-multi-agent-constitution",
+        "checked": "2026-12-22"
+      },
+      {
+        "title": "Layerling",
+        "url": "https://layerling.com/",
+        "checked": "2026-12-22"
+      }
+    ],
+    "keywords": [
+      "3d builds",
+      "claude 3d",
+      "text to cad",
+      "3d print",
+      "stl",
+      "layerling"
+    ]
+  },
+  {
+    "slug": "spreadsheet-from-chat",
+    "title": "גיליון חי עם נוסחאות, שנבנה ומתעדכן בשיחה",
+    "hook": "מבקשים תקציב, מעקב או מודל, ומקבלים גיליון עם לשוניות ונוסחאות שעורכים ביד או בצ'אט ומורידים לאקסל.",
+    "category": "build",
+    "added": "2026-12-22",
+    "why_now": "ב־17 בדצמבר 2026 Claude Sheets יצא מבטא ונפתח בהדרגה לכל התוכניות, כולל החינמית, עם טבלאות ציר, גרפים ותרחישי \"מה אם\".",
+    "where": [
+      {
+        "name": "Claude Sheets",
+        "url": "https://claude.ai/",
+        "access": "free",
+        "note": "כל התוכניות כולל Free, נספר במכסה; מתגלגל. נבדק 2026-12-22"
+      }
+    ],
+    "availability": "כל התוכניות של Claude, מתגלגל בהדרגה. ישראל: טרם אומת. עברית וגיליון מימין לשמאל: טרם אומת.",
+    "uses": [
+      {
+        "title": "תקציב חודשי",
+        "example": "\"תקציב בית עם הכנסות, הוצאות קבועות ומשתנות, וכמה נשאר\" – מקבלים לשוניות מקושרות וממלאים מספרים."
+      },
+      {
+        "title": "\"מה אם\" לפני החלטה",
+        "example": "\"מה קורה אם אעלה מחיר ב־10% ואאבד 5% מהלקוחות?\" – מזיזים מחוון ורואים את התוצאה."
+      },
+      {
+        "title": "להבין קובץ מסובך",
+        "example": "מייבאים אקסל שקיבלתם ומבקשים סיור צעד־צעד: מה יש בכל לשונית ומאיפה מגיע הסכום."
+      }
+    ],
+    "benefits": [
+      "לא צריך לזכור נוסחאות",
+      "עובדים על אותו גיליון עם אחרים ועם Claude",
+      "מורידים כ־xlsx או CSV, או שולחים ל־Google Sheets"
+    ],
+    "limits": [
+      "אין מאקרו, VBA או Power Query, ואין ייצוא ל־PDF",
+      "AI יכול לטעות בנוסחה; בדקו סכומים מול חישוב ידני",
+      "קובץ שמייבאים עולה ל־Anthropic; הסירו פרטים רגישים קודם"
+    ],
+    "guide": {
+      "time": "10 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "פתחו שיחה חדשה ב־Claude",
+          "detail": "אפשר גם דרך Artifacts ואז Sheets, כדי להתחיל ריק או לייבא קובץ.",
+          "action": {
+            "kind": "open",
+            "url": "https://claude.ai/",
+            "label": "פתח את Claude"
+          }
+        },
+        {
+          "title": "בקשו גיליון",
+          "action": {
+            "kind": "copy",
+            "text": "תבנה לי ב־Claude Sheets תקציב חודשי: לשונית הנחות (הכנסה, הוצאות קבועות, הוצאות משתנות) ולשונית תוצאות עם כמה נשאר בכל חודש לשנה קדימה. השתמש בנוסחאות ולא במספרים קבועים, ומספרי דוגמה שאחליף.",
+            "label": "העתק בקשה"
+          }
+        },
+        {
+          "title": "החליפו את מספרי הדוגמה במספרים שלכם",
+          "detail": "עורכים ישירות בתאים; התוצאות מתעדכנות לפי הנוסחאות."
+        },
+        {
+          "title": "הוסיפו תרחיש וגרף",
+          "action": {
+            "kind": "copy",
+            "text": "תוסיף מחוון שמשנה את ההוצאות המשתנות בין 20%- ל־20%+, וגרף שמראה כמה נשאר בכל חודש.",
+            "label": "העתק בקשה"
+          }
+        },
+        {
+          "title": "הורידו או שתפו",
+          "detail": "הורדה כ־xlsx או CSV, או Share עם הרשאת עריכה."
+        }
+      ],
+      "done_when": "שיניתם מספר אחד בהנחות, והתוצאה והגרף התעדכנו."
+    },
+    "sources": [
+      {
+        "title": "Claude Sheets is now generally available — Claude changelog",
+        "url": "https://claude.com/changelog/claude-sheets-is-generally-available",
+        "checked": "2026-12-22"
+      },
+      {
+        "title": "Get started with Claude Sheets — Claude Help Center",
+        "url": "https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets",
+        "checked": "2026-12-22"
+      },
+      {
+        "title": "Claude Sheets on the Free plan — Data Studios",
+        "url": "https://www.datastudios.org/post/claude-sheets-generally-available-free-plan-1-million-cells-finance",
+        "checked": "2026-12-22"
+      }
+    ],
+    "keywords": [
+      "claude sheets",
+      "ai spreadsheet",
+      "spreadsheet"
+    ]
+  },
+  {
     "slug": "podcast-with-music-from-your-docs",
     "title": "פודקאסט עם מוזיקה, אפקטים ועד 10 קולות מהמסמכים שלכם",
     "hook": "מעלים מסמכים או סיכומים, בוחרים סגנון כמו שיעור שפה או דוקו, ומקבלים פרק אודיו עם כמה דוברים, מבטאים ומוזיקה.",
