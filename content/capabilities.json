@@ -1,5 +1,220 @@
 [
   {
+    "slug": "app-that-sees-and-hears-you",
+    "title": "אפליקציה שמגיבה לתנועה ולקול שלכם, מתיאור בצ'אט",
+    "hook": "מתארים ל־Claude משחק או כלי, והוא בונה אפליקציה קטנה שמשתמשת במצלמה ובמיקרופון שלכם, אחרי שאישרתם.",
+    "category": "build",
+    "added": "2026-12-23",
+    "why_now": "ב־22 בדצמבר 2026 Anthropic פתחה ל־Artifacts של Claude גישה למצלמה ולמיקרופון, באתר ובאפליקציית המחשב, בכל התוכניות.",
+    "where": [
+      {
+        "name": "Claude (Artifacts)",
+        "url": "https://claude.ai/new",
+        "access": "free",
+        "note": "בכל התוכניות; ב־Enterprise מנהל צריך להפעיל. נבדק 2026-12-23"
+      }
+    ],
+    "availability": "אתר ואפליקציית מחשב. בטלפון: טרם אומת. ישראל ועברית: טרם אומת.",
+    "uses": [
+      {
+        "title": "משחק שמשחקים עם הגוף",
+        "example": "\"משחק סקי שבו אני נוטה ימינה ושמאלה מול המצלמה כדי להתחמק מעצים\"."
+      },
+      {
+        "title": "מונה חזרות באימון",
+        "example": "\"תספור סקוואטים דרך המצלמה ותראה מספר גדול על המסך\"."
+      },
+      {
+        "title": "תמונה שזזה עם המוזיקה",
+        "example": "\"צורות צבעוניות שגדלות ומשנות צבע לפי עוצמת הקול במיקרופון\"."
+      }
+    ],
+    "benefits": [
+      "בלי קוד ובלי התקנה",
+      "עובד עם כל מודל של Claude, לא רק החדש ביותר",
+      "כל אפליקציה מבקשת אישור משלה לפני שהיא רואה או שומעת"
+    ],
+    "limits": [
+      "אפליקציה שאישרתם יכולה לשמור או לשלוח את מה שצולם או הוקלט; אשרו רק כזו שבניתם או שאתם סומכים עליה",
+      "הזיהוי עלול לטעות; לא מתאים לאבחון רפואי או לאבטחה",
+      "הצעדים מבוססים על דיווחים ובדיקת משתמש, עוד לא נמצא מדריך רשמי"
+    ],
+    "guide": {
+      "time": "10 דקות",
+      "basis": "reported",
+      "steps": [
+        {
+          "title": "פתחו את Claude בדפדפן במחשב",
+          "detail": "צריך מצלמה מחוברת.",
+          "action": {
+            "kind": "open",
+            "url": "https://claude.ai/new",
+            "label": "פתח את Claude"
+          }
+        },
+        {
+          "title": "בקשו משחק תנועה קטן",
+          "action": {
+            "kind": "copy",
+            "text": "בנה לי Artifact: משחק פשוט שמשתמש במצלמה. אני מזיז את הראש ימינה ושמאלה כדי לתפוס כוכבים שנופלים. הוסף כפתור התחלה, ניקוד ותצוגה קטנה של המצלמה. עבד את הווידאו רק בתוך הדף, אל תשמור ואל תשלח אותו. עיצוב נקי בעברית.",
+            "label": "העתק בקשה"
+          }
+        },
+        {
+          "title": "אשרו גישה למצלמה",
+          "detail": "התמונה מהמצלמה עוברת לאפליקציה שנבנתה. האישור מופיע בצ'אט או מעל האפליקציה, ולפעמים גם בדפדפן."
+        },
+        {
+          "title": "לחצו שוב על התחלה ושחקו",
+          "detail": "אחרי האישור האפליקציה עשויה להיטען מחדש."
+        },
+        {
+          "title": "שפרו בשיחה",
+          "action": {
+            "kind": "copy",
+            "text": "התנועה מרגישה איטית. הפוך את התגובה למהירה יותר, והוסף צליל קצר בכל פעם שאני תופס כוכב.",
+            "label": "העתק בקשה"
+          }
+        }
+      ],
+      "done_when": "הזזתם את הראש, והמשחק הגיב על המסך."
+    },
+    "sources": [
+      {
+        "title": "Claude artifacts add camera and microphone access across all plans — Emergent.FM",
+        "url": "https://emergent.fm/news/628",
+        "checked": "2026-12-23"
+      },
+      {
+        "title": "Claude Artifacts Now Access Your Camera and Microphone — AlphaSignal",
+        "url": "https://alphasignal.ai/news/anthropic-s-claude-artifacts-now-access-your-camera-and-microphone",
+        "checked": "2026-12-23"
+      },
+      {
+        "title": "בדיקת הרשאות המצלמה ב־Claude — Qiita (יפנית)",
+        "url": "https://qiita.com/suwa_nobu/items/356c5560772f3ec2e644",
+        "checked": "2026-12-23"
+      }
+    ],
+    "keywords": [
+      "claude artifacts",
+      "artifact camera",
+      "artifact microphone",
+      "motion game",
+      "camera access"
+    ]
+  },
+  {
+    "slug": "tidy-messy-folder",
+    "title": "לסדר תיקייה מבולגנת במחשב, עם שמות קבצים ברורים",
+    "hook": "מחברים ל־Gemini תיקייה אחת, כמו ההורדות, והוא ממיין אותה לתיקיות ונותן שמות לקבצים. קודם תוכנית, ואז ביצוע.",
+    "category": "automation",
+    "added": "2026-12-23",
+    "why_now": "ב־15 בדצמבר 2026 Google הוסיפה לאפליקציית Gemini ל־Windows חיבור תיקיות מהמחשב, עם סביבה מבודדת וגיבוי אוטומטי. במק זה כבר קיים.",
+    "where": [
+      {
+        "name": "Gemini למחשב (Windows / Mac)",
+        "url": "https://gemini.google/desktop/",
+        "access": "free",
+        "note": "מצב Task חינם לפי 9to5Google; תקרה: טרם אומת. נבדק 2026-12-23"
+      }
+    ],
+    "availability": "חשבון Google אישי, גיל 18 ומעלה. לא ב־EEA, בריטניה, שווייץ וניגריה. ישראל לא מוחרגת, אבל חינם בפועל בישראל: טרם אומת.",
+    "uses": [
+      {
+        "title": "תיקיית ההורדות",
+        "example": "\"מיין לחשבוניות, תמונות, התקנות ומסמכים, ומה שלא ברור שים בתיקייה 'לבדיקה'\"."
+      },
+      {
+        "title": "שמות במקום Document (3)",
+        "example": "\"תן לכל PDF שם לפי התוכן: תאריך, ספק וסכום\"."
+      },
+      {
+        "title": "מפתקים למסמך",
+        "example": "\"קח את קובצי ההערות בתיקייה והפוך אותם לסיכום פגישה אחד מסודר\"."
+      }
+    ],
+    "benefits": [
+      "עובד על הקבצים במקום, בלי להעלות אחד־אחד",
+      "עובד בתיקיות שאתם בוחרים",
+      "נוצר גיבוי כשמשימה עובדת על התיקייה"
+    ],
+    "limits": [
+      "התחילו מעותק של תיקייה קטנה; איך משחזרים מהגיבוי: טרם אומת",
+      "אל תחברו תיקייה עם סיסמאות, מסמכים רפואיים או מידע של אחרים",
+      "Windows 10 ומעלה, או מק עם Apple Silicon ו־macOS 15 ומעלה",
+      "לא בחשבונות עבודה או לימודים; ייתכן שהאפשרות עוד לא הגיעה אליכם"
+    ],
+    "guide": {
+      "time": "10 דקות",
+      "basis": "reported",
+      "steps": [
+        {
+          "title": "התקינו את Gemini למחשב והתחברו",
+          "action": {
+            "kind": "open",
+            "url": "https://gemini.google/desktop/",
+            "label": "הורדת Gemini"
+          }
+        },
+        {
+          "title": "העתיקו כ־20 קבצים לתיקיית ניסיון",
+          "detail": "כך שום דבר חשוב לא זז בפעם הראשונה."
+        },
+        {
+          "title": "עברו מ־Chat ל־Task",
+          "detail": "ליד תיבת הכתיבה. לא מופיע? עדכנו את האפליקציה ובדקו שההיסטוריה של Gemini פעילה."
+        },
+        {
+          "title": "חברו את תיקיית הניסיון",
+          "detail": "בתפריט התיקיות בוחרים Add New Folder ומאשרים. Gemini של Google יוכל לקרוא ולשנות את הקבצים שבה."
+        },
+        {
+          "title": "בקשו תוכנית לפני ביצוע",
+          "action": {
+            "kind": "copy",
+            "text": "סדר את התיקייה המחוברת לתתי־תיקיות לפי סוג ונושא. תן לקבצים עם שם לא ברור שם חדש: תאריך ותיאור קצר. אל תמחק כלום. מה שלא ברור, העבר לתיקייה בשם 'לבדיקה'. קודם הצג לי טבלה של כל השינויים וחכה לאישור שלי.",
+            "label": "העתק בקשה"
+          }
+        },
+        {
+          "title": "בדקו את הטבלה ואשרו",
+          "detail": "תקנו מה שלא מתאים, ואז כתבו \"מאשר, בצע\"."
+        }
+      ],
+      "done_when": "תיקיית הניסיון מסודרת, ושום קובץ לא חסר."
+    },
+    "sources": [
+      {
+        "title": "Gemini release notes (2026.12.15: connected local folders)",
+        "url": "https://gemini.google/release-notes/",
+        "checked": "2026-12-23"
+      },
+      {
+        "title": "Gemini למחשב — Google ישראל",
+        "url": "https://gemini.google/il/desktop/",
+        "checked": "2026-12-23"
+      },
+      {
+        "title": "How to use the Gemini app: tasks and local files — Geeky Gadgets",
+        "url": "https://www.geeky-gadgets.com/how-to-use-gemini-app/",
+        "checked": "2026-12-23"
+      },
+      {
+        "title": "Gemini Tasks is now free in 190 countries — 9to5Google",
+        "url": "https://9to5google.com/2026/12/02/gemini-tasks-free-world/",
+        "checked": "2026-12-23"
+      }
+    ],
+    "keywords": [
+      "connected folders",
+      "local folders",
+      "gemini task mode",
+      "organize files",
+      "gemini desktop"
+    ]
+  },
+  {
     "slug": "printable-object-from-description",
     "title": "חפץ אמיתי מתיאור במילים: מודל תלת־ממד מוכן להדפסה",
     "hook": "מתארים או מצלמים מה צריך, ה־AI מתכנן מודל שאפשר לשנות ולבדוק, ומורידים קובץ למדפסת תלת־ממד או תבנית לחיתוך.",
