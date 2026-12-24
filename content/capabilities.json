@@ -1,5 +1,329 @@
 [
   {
+    "slug": "agent-inside-whatsapp",
+    "title": "סוכן אישי בעברית, בתוך WhatsApp",
+    "hook": "שולחים ל־Muse הודעה כמו לחבר, והוא מחפש, משווה, מתכנן ומזכיר. לפני שליחת מייל או קנייה הוא מבקש אישור.",
+    "category": "agents",
+    "added": "2026-12-24",
+    "status": "live",
+    "why_now": "ב־17 בדצמבר 2026 Meta השיקה בישראל את Muse, סוכן AI אישי שעובד בעברית, באפליקציה, באתר ובתוך WhatsApp.",
+    "where": [
+      {
+        "name": "Muse (WhatsApp / אתר / אפליקציה)",
+        "url": "https://muse.ai",
+        "access": "free",
+        "note": "מכסה שבועית; Power ב־52 ₪ לחודש באתר לפי דיווחים. נבדק 2026-12-24"
+      }
+    ],
+    "availability": "זמין בישראל ובעברית, מגיל 18. שיחה קולית חיה בעברית עוד לא זמינה, וגם לא אפליקציית Windows.",
+    "uses": [
+      {
+        "title": "תזכורת שבודקת בשבילכם",
+        "example": "\"כל יום חמישי ב־17:00 שלח לי שלושה רעיונות לסוף שבוע עם ילדים באזור חיפה, לפי מזג האוויר\"."
+      },
+      {
+        "title": "יד שנייה בלי לגלול",
+        "example": "\"מצא ביד2 שולחן עבודה עד 400 ש״ח באזור השרון, והצג את חמשת המתאימים עם קישור\"."
+      },
+      {
+        "title": "תכנון ערב",
+        "example": "\"מצא שלוש מסעדות איטלקיות בתל אביב לשישי ב־20:00, ארבעה סועדים. אל תזמין בלי אישור שלי\"."
+      }
+    ],
+    "benefits": [
+      "בלי ללמוד אפליקציה חדשה: כותבים בצ'אט",
+      "השיחה מסונכרנת בין WhatsApp לאפליקציה",
+      "בהשקה הוכרזו שירותים ישראליים, כמו יד2, Ontopo, Gett ו־Moovit"
+    ],
+    "limits": [
+      "רק WhatsApp רגיל, לא WhatsApp Business",
+      "לא שולח הודעות WhatsApp לאנשים אחרים בשמכם",
+      "יכול לטעות במחירים ובתאריכים; בדקו לפני שמאשרים",
+      "בחלק מהשירותים הישראליים הוא רק גולש באתר, בלי חיבור לחשבון"
+    ],
+    "guide": {
+      "time": "10 דקות",
+      "basis": "reported",
+      "steps": [
+        {
+          "title": "היכנסו ל־Muse והתחברו",
+          "detail": "עדיף במחשב, כדי לסרוק אחר כך קוד עם הטלפון.",
+          "action": {
+            "kind": "open",
+            "url": "https://muse.ai",
+            "label": "פתח את Muse"
+          }
+        },
+        {
+          "title": "קבעו שישאל לפני כל פעולה",
+          "detail": "הגדרות, הרשאות, \"לשאול תמיד\". באפשרויות נתונים אפשר לכבות שימוש בשיחות לשיפור המודלים."
+        },
+        {
+          "title": "חברו את WhatsApp",
+          "detail": "הגדרות, ערוצי התכתבות, WhatsApp, וסורקים את הקוד. ההודעות שתכתבו לסוכן מגיעות ל־Meta. אל תשתפו את הקוד: הוא נותן שליטה בסוכן."
+        },
+        {
+          "title": "שלחו כללי בית",
+          "action": {
+            "kind": "copy",
+            "text": "ענה תמיד בעברית ובקצרה. אל תשלח, תזמין או תקנה כלום בלי אישור מפורש שלי. כשאתה מציג מחיר או תאריך, צרף קישור למקור.",
+            "label": "העתק הודעה"
+          }
+        },
+        {
+          "title": "תנו משימה ראשונה",
+          "action": {
+            "kind": "copy",
+            "text": "מצא שלושה אירועים בחינם לסוף השבוע הקרוב באזור תל אביב. לכל אחד: שעה, כתובת וקישור. אחר כך תזכיר לי בחמישי בערב לבחור אחד.",
+            "label": "העתק הודעה"
+          }
+        }
+      ],
+      "done_when": "קיבלתם ב־WhatsApp תשובה בעברית עם קישורים, ונקבעה תזכורת."
+    },
+    "sources": [
+      {
+        "title": "Meta משיקה את Muse בישראל — ynet",
+        "url": "https://www.ynet.co.il/digital/technews/article/s1pnmwwbxg",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Meta launches its AI agent in Israel, including on WhatsApp — Israel Hayom",
+        "url": "https://www.israelhayom.com/2026/12/17/meta-launches-its-ai-agent-in-israel-including-on-whatsapp/",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Meta Muse בעברית: התחלה וחיבור ל־WhatsApp — מאשה בר",
+        "url": "https://masha-bar.co.il/blog/meta-muse",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Muse בישראל: הפעלה, מחירים ומגבלות — LetsAI",
+        "url": "https://letsai.co.il/muse-in-israel/",
+        "checked": "2026-12-24"
+      }
+    ],
+    "keywords": [
+      "meta muse",
+      "muse israel",
+      "muse whatsapp",
+      "whatsapp agent",
+      "personal agent"
+    ]
+  },
+  {
+    "slug": "agents-coordinate-for-you",
+    "title": "הסוכן שלכם מתאם עם הסוכן של חבר, במקום פינג־פונג",
+    "hook": "מחברים את ה־Muse שלכם לזה של בן זוג או חבר, והסוכנים מוצאים מועד, מחלקים מטלות ועוקבים. אתם רואים את השיחה ביניהם.",
+    "category": "automation",
+    "added": "2026-12-24",
+    "status": "live",
+    "why_now": "ב־21 בדצמבר 2026 Meta השיקה את Muse Network, שמחברת בין סוכנים אישיים של אנשים שסומכים זה על זה. זמין גם בישראל.",
+    "where": [
+      {
+        "name": "Muse (רשת Muse)",
+        "url": "https://muse.ai",
+        "access": "free",
+        "note": "Muse חינם עם מכסה שבועית; מחיר נפרד לרשת לא פורסם. נבדק 2026-12-24"
+      }
+    ],
+    "availability": "זמין בישראל ובעברית באפליקציית Muse, מגיל 18. ב־WhatsApp: בהמשך, בלי תאריך.",
+    "uses": [
+      {
+        "title": "למצוא ערב פנוי",
+        "example": "\"תאם עם הסוכן של דנה ארוחת ערב בשבוע הבא, אחרי 19:00. הצע שני מועדים\"."
+      },
+      {
+        "title": "חלוקת מטלות בבית",
+        "example": "\"סכם עם הסוכן של בן הזוג מי אוסף מהגן בכל יום השבוע, ותזכיר לכל אחד\"."
+      },
+      {
+        "title": "מתנה משותפת",
+        "example": "\"תאם עם הסוכן של אחותי תקציב ורעיון למתנה לאמא, ותביא לנו שלוש אפשרויות\"."
+      }
+    ],
+    "benefits": [
+      "פחות הודעות הלוך ושוב",
+      "קובעים לכל אדם בנפרד מה מותר לשתף",
+      "אפשר לצפות בשיחה בין הסוכנים בזמן אמת ולהתערב"
+    ],
+    "limits": [
+      "שני הצדדים צריכים Muse, וחברות בפייסבוק או מעקב הדדי באינסטגרם",
+      "הסוכן עלול לשתף יותר ממה שהתכוונתם; התחילו עם הרשאות מצומצמות",
+      "ההזמנה חד־פעמית ותקפה שבעה ימים כברירת מחדל"
+    ],
+    "guide": {
+      "time": "10 דקות",
+      "basis": "reported",
+      "steps": [
+        {
+          "title": "פתחו את Muse",
+          "detail": "אין לכם עדיין? נרשמים עם חשבון Meta.",
+          "action": {
+            "kind": "open",
+            "url": "https://muse.ai",
+            "label": "פתח את Muse"
+          }
+        },
+        {
+          "title": "היכנסו ל\"רשת Muse\"",
+          "detail": "בתפריט הצד של האפליקציה."
+        },
+        {
+          "title": "הזמינו אדם אחד שאתם סומכים עליו",
+          "detail": "שולחים הזמנה, ושניכם מאשרים את זהות הצד השני."
+        },
+        {
+          "title": "הגבילו מה מותר לשתף",
+          "detail": "מה שתאשרו יגיע לסוכן של האדם השני דרך Meta.",
+          "action": {
+            "kind": "copy",
+            "text": "עם החיבור החדש מותר לך לשתף רק שעות פנויות ביומן. אל תשתף פרטי פגישות, מיילים, כתובות או מידע על אנשים אחרים. בכל דבר נוסף, שאל אותי קודם.",
+            "label": "העתק הודעה"
+          }
+        },
+        {
+          "title": "בקשו תיאום ראשון",
+          "action": {
+            "kind": "copy",
+            "text": "תאם עם הסוכן של החיבור החדש קפה של שעה בשבוע הבא. הצע שני מועדים שמתאימים לשנינו, ואל תקבע כלום לפני ששנינו מאשרים.",
+            "label": "העתק הודעה"
+          }
+        }
+      ],
+      "done_when": "קיבלתם שני מועדים שמתאימים לשניכם, ואישרתם אחד."
+    },
+    "sources": [
+      {
+        "title": "Muse Network: Connect Your Muses and Get More Done Together — Meta",
+        "url": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "מטא משיקה את Muse Network בישראל — HWzone",
+        "url": "https://hwzone.co.il/main-tech/ai/meta-ai-agents-plan-week/",
+        "checked": "2026-12-24"
+      }
+    ],
+    "keywords": [
+      "muse network",
+      "agent to agent",
+      "connect your muses",
+      "shared spaces"
+    ]
+  },
+  {
+    "slug": "save-chat-file-to-cloud",
+    "title": "קובץ מהשיחה ישר לתיקייה בענן, בלי הורדה והעלאה",
+    "hook": "מבקשים מ־Claude לשמור מסמך שיצר באפליקציה מחוברת כמו Dropbox, או להביא משם קובץ, לעבוד עליו ולהחזיר.",
+    "category": "automation",
+    "added": "2026-12-24",
+    "status": "live",
+    "why_now": "ב־18 בדצמבר 2026 העברת קבצים דרך המחברים של Claude יצאה מבטא: שליחה לאפליקציה מחוברת ושמירה ממנה.",
+    "where": [
+      {
+        "name": "Claude",
+        "url": "https://claude.ai/customize/connectors",
+        "access": "free",
+        "note": "Pro ומעלה: פעיל. חינם: בצ'אט בלבד, נפתח בהדרגה. נבדק 2026-12-24"
+      }
+    ],
+    "availability": "אתר, מחשב, iPhone, Android ו־Claude Code. ב־Team ו־Enterprise מנהל צריך להפעיל. ישראל ועברית: טרם אומת.",
+    "uses": [
+      {
+        "title": "מצגת שנשמרת במקום הנכון",
+        "example": "\"הפוך את הסיכום למצגת של 5 שקפים ושמור אותה ב־Dropbox בתיקייה 'לקוחות'\"."
+      },
+      {
+        "title": "להביא חוזה ולקבל סיכום",
+        "example": "\"הבא מ־Dropbox את חוזה השכירות, וסכם תאריכים, תשלומים ותנאי יציאה\"."
+      },
+      {
+        "title": "לתקן ולהחזיר",
+        "example": "\"קח את קורות החיים מ־Dropbox, קצר לעמוד אחד ושמור כקובץ חדש לידו\"."
+      }
+    ],
+    "benefits": [
+      "פחות הורדות, העלאות וגרסאות כפולות",
+      "עובד גם מהטלפון",
+      "Claude מבקש אישור לפני הקובץ הראשון לכל אפליקציה"
+    ],
+    "limits": [
+      "רק מחברים מהקטלוג שהמפתח שלהם הוסיף תמיכה בקבצים",
+      "בתוכנית החינמית עד 30MB לקובץ",
+      "שולח קבצים, לא תיקיות שלמות",
+      "לא עובד בצ'אט Incognito, ולרוב גם לא בשיחות ישנות"
+    ],
+    "guide": {
+      "time": "5 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "חברו את Dropbox ל־Claude",
+          "detail": "מחפשים Dropbox בקטלוג ומאשרים. Claude יקבל גישה לקבצים לפי ההרשאות שתאשרו.",
+          "action": {
+            "kind": "open",
+            "url": "https://claude.ai/customize/connectors",
+            "label": "פתח מחברים"
+          }
+        },
+        {
+          "title": "פתחו שיחה חדשה",
+          "detail": "הרבה שיחות ישנות לא תומכות בהעברת קבצים.",
+          "action": {
+            "kind": "open",
+            "url": "https://claude.ai/new",
+            "label": "פתח שיחה"
+          }
+        },
+        {
+          "title": "בקשו קובץ ושמירה",
+          "action": {
+            "kind": "copy",
+            "text": "צור מסמך PDF של עמוד אחד: רשימת ציוד לטיול של יומיים, מחולקת לקטגוריות עם תיבות סימון. אחר כך שמור אותו ב־Dropbox שלי בשם 'רשימת ציוד לטיול', ותן לי קישור.",
+            "label": "העתק בקשה"
+          }
+        },
+        {
+          "title": "בדקו את הקובץ והיעד, ואשרו",
+          "detail": "הקובץ עובר דרך Anthropic אל Dropbox. מחיקת השיחה לא תמחק אותו משם."
+        },
+        {
+          "title": "נסו בכיוון ההפוך",
+          "action": {
+            "kind": "copy",
+            "text": "הבא מ־Dropbox את הקובץ 'רשימת ציוד לטיול', הוסף קטגוריה לילדים, ושמור כגרסה חדשה בלי לדרוס את המקור.",
+            "label": "העתק בקשה"
+          }
+        }
+      ],
+      "done_when": "הקובץ מופיע ב־Dropbox, בלי שהורדתם או העליתם דבר."
+    },
+    "sources": [
+      {
+        "title": "Transfer files with connectors — Claude changelog",
+        "url": "https://claude.com/changelog/files-now-work-with-connectors",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Send files to connected apps and save files from them — Claude Help",
+        "url": "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Connect Dropbox to Claude — Dropbox Help",
+        "url": "https://help.dropbox.com/integrations/connect-dropbox-to-claude",
+        "checked": "2026-12-24"
+      }
+    ],
+    "keywords": [
+      "file transfers",
+      "claude connectors",
+      "transfer files",
+      "dropbox claude"
+    ]
+  },
+  {
     "slug": "app-that-sees-and-hears-you",
     "title": "אפליקציה שמגיבה לתנועה ולקול שלכם, מתיאור בצ'אט",
     "hook": "מתארים ל־Claude משחק או כלי, והוא בונה אפליקציה קטנה שמשתמשת במצלמה ובמיקרופון שלכם, אחרי שאישרתם.",
