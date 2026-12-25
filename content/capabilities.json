@@ -1,5 +1,244 @@
 [
   {
+    "slug": "sound-scene-from-description",
+    "title": "גשם, רעם ומוזיקת רקע: פסקול שלם מתיאור במילים",
+    "hook": "כותבים מה שומעים ומתי, ומקבלים סאונד בסטריאו בכמה שכבות. לא מדויק? מבקשים \"תחליש את הגשם\".",
+    "category": "create",
+    "added": "2026-12-25",
+    "status": "live",
+    "why_now": "ב־23 בדצמבר 2026 OpenAI הוסיפה ל־ChatGPT ול־Codex יצירת אפקטים, אווירה, מוזיקה בלי שירה ודיבור סינתטי.",
+    "where": [
+      {
+        "name": "ChatGPT (מצב Work, אתר או מחשב)",
+        "url": "https://chatgpt.com",
+        "access": "paid",
+        "note": "מתוכנית Go ומעלה; כ־8$ לחודש בארה״ב לפי דיווחים. נבדק 2026-12-25"
+      },
+      {
+        "name": "ElevenLabs Sound Effects",
+        "url": "https://elevenlabs.io/sound-effects",
+        "access": "free",
+        "note": "חלופה לאפקט בודד; החינמי לשימוש אישי. נבדק 2026-12-25"
+      }
+    ],
+    "availability": "נפתח בהדרגה בכל העולם בתוכניות בתשלום, באתר ובמחשב ולא בנייד. תיאור בעברית: טרם אומת.",
+    "uses": [
+      {
+        "title": "אווירה לסרטון",
+        "example": "\"בית קפה שקט בבוקר, כוסות מצטלצלות ברקע, ואחרי 5 שניות נפתחת דלת עם פעמון\"."
+      },
+      {
+        "title": "צלילים למשחק או לאפליקציה",
+        "example": "\"צליל קצר ונעים להצלחה, וצליל נמוך ועדין לטעות, באותו סגנון\"."
+      },
+      {
+        "title": "פתיח לפודקאסט",
+        "example": "\"מוזיקה אינסטרומנטלית חמה, ואחרי 3 שניות קול סינתטי אומר את שם התוכנית\"."
+      }
+    ],
+    "benefits": [
+      "כמה צלילים בשכבות, עם שליטה בזמן שבו כל אחד מתחיל",
+      "מתקנים עוצמה ותזמון במשפט רגיל",
+      "בלי לחפש בספריות אפקטים"
+    ],
+    "limits": [
+      "אין שירה, מילים לשיר, חיקוי אמן או שיבוט קול",
+      "אי אפשר להעלות הקלטה ולערוך אותה",
+      "כל תיקון מחליף את הגרסה הקודמת; בכל קובץ יש סימן מים SynthID",
+      "אורך מרבי, מכסה, פורמט הורדה וזכויות מסחריות: טרם אומת"
+    ],
+    "guide": {
+      "time": "5 דקות",
+      "basis": "reported",
+      "steps": [
+        {
+          "title": "פתחו את ChatGPT באתר או במחשב",
+          "detail": "צריך תוכנית בתשלום. אין? פתחו את ElevenLabs Sound Effects ונסו שם אפקט אחד.",
+          "action": {
+            "kind": "open",
+            "url": "https://chatgpt.com",
+            "label": "פתח את ChatGPT"
+          }
+        },
+        {
+          "title": "עברו ל־Work עם רמת חשיבה גבוהה",
+          "detail": "במצב Instant היצירה לא עובדת."
+        },
+        {
+          "title": "תארו סצנה עם זמנים",
+          "detail": "הדוגמאות של OpenAI באנגלית, לכן גם כאן.",
+          "action": {
+            "kind": "copy",
+            "text": "Generate a stereo sound scene: quiet rain on a window throughout, soft instrumental piano starting at 3 seconds, and one distant clap of thunder at 8 seconds. No vocals.",
+            "label": "העתק פרומפט"
+          }
+        },
+        {
+          "title": "הקשיבו ותקנו במשפט",
+          "action": {
+            "kind": "copy",
+            "text": "Make the rain quieter and delay the thunder by two seconds. Keep everything else the same.",
+            "label": "העתק פרומפט"
+          }
+        },
+        {
+          "title": "בקשו סאונד למשהו שלכם",
+          "action": {
+            "kind": "copy",
+            "text": "I need sound for this scene: [describe your video, game or podcast intro]. Suggest which sounds should play and when, then generate them as one layered track.",
+            "label": "העתק פרומפט"
+          }
+        }
+      ],
+      "done_when": "יש לכם סצנת סאונד אחת, ותיקון אחד שנשמע בה."
+    },
+    "sources": [
+      {
+        "title": "ChatGPT and Codex now turn text prompts into layered stereo audio tracks — The Decoder",
+        "url": "https://the-decoder.com/chatgpt-and-codex-now-turn-text-prompts-into-layered-stereo-audio-tracks/",
+        "checked": "2026-12-25"
+      },
+      {
+        "title": "ChatGPT can now give your homemade games and videos proper sound effects — Digital Trends",
+        "url": "https://www.digitaltrends.com/computing/chatgpt-can-now-give-your-homemade-games-and-videos-proper-sound-effects/",
+        "checked": "2026-12-25"
+      },
+      {
+        "title": "ChatGPT and Codex Get Sound Generation on All Paid Plans — Android Headlines",
+        "url": "https://www.androidheadlines.com/2026/12/chatgpt-codex-sound-generation-paid-plans.html",
+        "checked": "2026-12-25"
+      },
+      {
+        "title": "ChatGPT and Codex now generate sounds, effects and music — Pasquale Pillitteri",
+        "url": "https://pasqualepillitteri.it/en/news/45988/chatgpt-codex-sound-effects-music",
+        "checked": "2026-12-25"
+      },
+      {
+        "title": "AI Sound Effect Generator — ElevenLabs",
+        "url": "https://elevenlabs.io/sound-effects",
+        "checked": "2026-12-25"
+      }
+    ],
+    "keywords": [
+      "chatgpt sound",
+      "sound generation",
+      "sound effects",
+      "codex sound",
+      "text to audio"
+    ]
+  },
+  {
+    "slug": "camera-effect-from-description",
+    "title": "אפקט מצלמה משלכם ל־Shorts, מתיאור במילים",
+    "hook": "מתארים מה יקרה לפנים או לתמונה, רואים תוצאות לדוגמה ובודקים בטלפון. אחרי אישור גם אחרים יכולים לצלם עם האפקט.",
+    "category": "create",
+    "added": "2026-12-25",
+    "status": "live",
+    "why_now": "ב־20 בדצמבר 2026 דווח ש־YouTube הוסיפה ל־Effect Maker אפשרות לבנות אפקט AI בשיחה, מתבנית ועד תיקונים.",
+    "where": [
+      {
+        "name": "YouTube Effect Maker",
+        "url": "https://effects.youtube.com",
+        "access": "free",
+        "note": "לא מצאנו מחיר במקורות; צריך ערוץ YouTube. נבדק 2026-12-25"
+      }
+    ],
+    "availability": "ישראל ברשימת האזורים של Effect Maker. כלי ה־AI חסומים באיחוד האירופי ובבריטניה; פתיחת הבנייה בשיחה בישראל: טרם אומת.",
+    "uses": [
+      {
+        "title": "אפקט ליום הולדת",
+        "example": "ספירה לאחור, ואז כל מי שמצטלם הופך לדמות מצוירת עם כובע מסיבה."
+      },
+      {
+        "title": "אפקט לעסק קטן",
+        "example": "המצטלם מקבל מראה של אופה במאפייה כפרית, והלקוחות מצלמים Shorts עם האפקט."
+      },
+      {
+        "title": "לפני ואחרי",
+        "example": "\"הפוך את המצטלם לציור בצבעי מים, ושמור על התסרוקת והבגדים\"."
+      }
+    ],
+    "benefits": [
+      "בלי ידע בתלת־ממד או בקוד",
+      "חמש תוצאות לדוגמה לפני שמפרסמים",
+      "תצוגה מקדימה בטלפון בסריקת קוד"
+    ],
+    "limits": [
+      "העורך עובד רק במחשב, ומגיל 18",
+      "צריך גישה לתכונות המתקדמות של YouTube, ולפעמים אימות זהות או גיל",
+      "טקסט בתוך העורך: אותיות באנגלית בלבד",
+      "כל אפקט עובר בדיקה של YouTube לפני פרסום"
+    ],
+    "guide": {
+      "time": "15 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "פתחו את Effect Maker במחשב",
+          "detail": "התחברו עם חשבון ה־YouTube שלכם. אם אין גישה, בדקו ב־YouTube Studio את הזכאות לתכונות מתקדמות.",
+          "action": {
+            "kind": "open",
+            "url": "https://effects.youtube.com",
+            "label": "פתח את Effect Maker"
+          }
+        },
+        {
+          "title": "בחרו תבנית AI בעמוד הבית",
+          "detail": "אם מופיעה אפשרות לבנות אפקט AI בשיחה, אפשר להתחיל ממנה. אחרת בוחרים AI image בחלונית Image."
+        },
+        {
+          "title": "תארו את השינוי",
+          "action": {
+            "kind": "copy",
+            "text": "Turn the person into a warm watercolor portrait with soft paper texture and a simple pastel background. Keep the same pose, hairstyle and clothing.",
+            "label": "העתק פרומפט"
+          }
+        },
+        {
+          "title": "בחרו Fast או Precise",
+          "detail": "Fast נותן שליטה בסגנון ובדמיון למקור. ב־Precise מתארים אילו פרטים לשמור, כמו תסרוקת או בגדים."
+        },
+        {
+          "title": "בדקו בתצוגה המקדימה ובטלפון",
+          "detail": "סרקו את הקוד בטלפון שמחובר לאותו חשבון. האפקט מעבד ב־YouTube את פני המצטלם, אז בדקו על עצמכם."
+        },
+        {
+          "title": "רוצים לפרסם? שלחו לבדיקה",
+          "detail": "נותנים שם ותמונה ולוחצים Submit. אחרי אישור האפקט פתוח גם לאחרים."
+        }
+      ],
+      "done_when": "ראיתם את האפקט שלכם פועל עליכם בתצוגה המקדימה בטלפון."
+    },
+    "sources": [
+      {
+        "title": "Get started with Effect Maker — YouTube Help",
+        "url": "https://support.google.com/youtube/answer/16306496?hl=en-IL",
+        "checked": "2026-12-25"
+      },
+      {
+        "title": "Generative AI effects in Effect Maker — YouTube Help",
+        "url": "https://support.google.com/youtube/answer/16604251",
+        "checked": "2026-12-25"
+      },
+      {
+        "title": "YouTube adds AI-assisted effects creation for Shorts — Social Media Today",
+        "url": "https://www.socialmediatoday.com/news/youtube-adds-ai-assisted-effects-creation-for-shorts/886395/",
+        "checked": "2026-12-25"
+      },
+      {
+        "title": "AI effects on YouTube Shorts: how to build one in Effect Maker — Cut.Pro",
+        "url": "https://cut.pro/en/blog/youtube-shorts-ai-effect-maker-2026",
+        "checked": "2026-12-25"
+      }
+    ],
+    "keywords": [
+      "effect maker",
+      "youtube effects",
+      "shorts effect",
+      "ai effect"
+    ]
+  },
+  {
     "slug": "agent-inside-whatsapp",
     "title": "סוכן אישי בעברית, בתוך WhatsApp",
     "hook": "שולחים ל־Muse הודעה כמו לחבר, והוא מחפש, משווה, מתכנן ומזכיר. לפני שליחת מייל או קנייה הוא מבקש אישור.",
