@@ -1,5 +1,139 @@
 [
   {
+    "slug": "watch-page-alert-on-change",
+    "title": "ה־AI עוקב אחרי דף באינטרנט ומתריע כשמשהו חשוב משתנה",
+    "hook": "כותבים \"תודיע לי כשהמחיר יורד\" או \"כשחוזר למלאי\", ומקבלים הודעה רק כשזה קורה.",
+    "category": "automation",
+    "added": "2026-12-26",
+    "status": "live",
+    "why_now": "ב־24 בדצמבר 2026 הוצג מעקב הדפים של Grok Bot: מחירים, מלאי, פוסטים ומסמכים חדשים. ב־Visualping עושים את זה גם בחינם.",
+    "where": [
+      {
+        "name": "Visualping",
+        "url": "https://visualping.io",
+        "access": "free",
+        "note": "5 דפים ו־150 בדיקות בחודש, עד פעם בשעה. נבדק 2026-12-26"
+      },
+      {
+        "name": "Grok Bot",
+        "url": "https://grok.com/product/bot",
+        "access": "paid",
+        "note": "Premium ומעלה; כ־30$ לחודש לפי דיווח מנובמבר. נבדק 2026-12-26"
+      }
+    ],
+    "availability": "Visualping: באתר, בלי התקנה. Grok Bot: מגבלת מדינות לא מופיעה בתיעוד. זמינות בישראל ותנאי מעקב בעברית: טרם אומת.",
+    "uses": [
+      {
+        "title": "ירידת מחיר או חזרה למלאי",
+        "example": "דף של אוזניות בחנות: \"תודיע לי כשהמחיר יורד או כשהמוצר חוזר למלאי\"."
+      },
+      {
+        "title": "משרה חדשה",
+        "example": "דף הקריירה של חברה שמעניינת אתכם: \"תודיע לי כשמתפרסמת משרת עיצוב\"."
+      },
+      {
+        "title": "טופס או הרשמה שנפתחים",
+        "example": "דף של קורס או מכרז: \"תודיע לי כשההרשמה נפתחת או כשמשתנה המועד האחרון\"."
+      }
+    ],
+    "benefits": [
+      "מפסיקים לרענן את אותו דף שוב ושוב",
+      "מתארים במילים מה חשוב, ושינויים אחרים לא מקפיצים התראה",
+      "אפשר לסמן רק אזור אחד בדף"
+    ],
+    "limits": [
+      "150 בדיקות בחודש: דף אחד 5 פעמים ביום, או 5 דפים פעם ביום",
+      "Visualping מקבל את כתובת הדף ואת המייל שלכם; אל תשתמשו בקישור פרטי",
+      "לא עוקף CAPTCHA או חסימות, ולכן יש אתרים שלא יעבדו",
+      "ב־Grok Bot: עד 5 דפים, ובדיקה לכל היותר פעם ב־15 דקות"
+    ],
+    "guide": {
+      "time": "5 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "בחרו דף אחד שאתם בודקים שוב ושוב",
+          "detail": "העתיקו את הכתובת המדויקת שלו: דף המוצר עצמו, לא דף הבית."
+        },
+        {
+          "title": "הדביקו את הכתובת ב־Visualping ולחצו Go",
+          "detail": "הכתובת נשלחת ל־Visualping, שמצלם את הדף. בשלב הזה לא צריך חשבון.",
+          "action": {
+            "kind": "open",
+            "url": "https://visualping.io",
+            "label": "פתח את Visualping"
+          }
+        },
+        {
+          "title": "סמנו את האזור החשוב",
+          "detail": "למשל רק המחיר. אפשר גם להשאיר את כל הדף."
+        },
+        {
+          "title": "כתבו בתיבה Alert me when מתי להתריע",
+          "detail": "הדוגמאות הרשמיות באנגלית, לכן גם כאן. החליפו לפי הצורך.",
+          "action": {
+            "kind": "copy",
+            "text": "Alert me when the price on this page drops, or when this product becomes available to buy",
+            "label": "העתק פרומפט"
+          }
+        },
+        {
+          "title": "בחרו בדיקה פעם ביום",
+          "detail": "כך המכסה החינמית מספיקה לכל 5 הדפים."
+        },
+        {
+          "title": "הזינו מייל ולחצו Start Free Monitoring",
+          "detail": "המייל נשלח ל־Visualping. המעקב מתחיל אחרי שמאשרים את ההודעה שנשלחת אליכם."
+        },
+        {
+          "title": "יש לכם Grok Bot? בקשו ממנו את אותו דבר",
+          "detail": "הוא מריץ בדיקה אחת לפני השמירה, ומתריע רק על שינויים שיבואו אחריה.",
+          "action": {
+            "kind": "copy",
+            "text": "Watch this page: [URL]. Tell me when the price changes or the item is back in stock. Send one short message with what changed. Do not buy anything.",
+            "label": "העתק פרומפט"
+          }
+        }
+      ],
+      "done_when": "מעקב אחד פעיל, ואישרתם אותו במייל."
+    },
+    "sources": [
+      {
+        "title": "Routine triggers — Grok Bot docs",
+        "url": "https://docs.grok.com/grok-bot/routine-triggers",
+        "checked": "2026-12-26"
+      },
+      {
+        "title": "Grok Bot web monitoring, December 24 — AGI Hunt",
+        "url": "https://agihunt.info/en/e/1a2a4033dcdb5d452165be93de2",
+        "checked": "2026-12-26"
+      },
+      {
+        "title": "How to Monitor a Web Page With AI — Visualping",
+        "url": "https://visualping.io/pages/blog/how-to-monitor-web-page-with-ai",
+        "checked": "2026-12-26"
+      },
+      {
+        "title": "Pricing — Visualping",
+        "url": "https://visualping.io/pricing",
+        "checked": "2026-12-26"
+      },
+      {
+        "title": "Grok Bot pricing — GrokMag",
+        "url": "https://grokmag.com/grok-bot/pricing/",
+        "checked": "2026-12-26"
+      }
+    ],
+    "keywords": [
+      "web watch",
+      "page monitoring",
+      "visualping",
+      "grok bot",
+      "price drop alert",
+      "restock"
+    ]
+  },
+  {
     "slug": "sound-scene-from-description",
     "title": "גשם, רעם ומוזיקת רקע: פסקול שלם מתיאור במילים",
     "hook": "כותבים מה שומעים ומתי, ומקבלים סאונד בסטריאו בכמה שכבות. לא מדויק? מבקשים \"תחליש את הגשם\".",
