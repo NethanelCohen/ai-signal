@@ -1,5 +1,242 @@
 [
   {
+    "slug": "check-if-media-is-ai",
+    "title": "תמונה, סרטון או הקלטה: לבדוק אם נוצרו ב־AI",
+    "hook": "מעלים קובץ חשוד ורואים אם יש בו סימן מים או תיעוד מקור שמעידים על AI.",
+    "category": "automation",
+    "added": "2026-12-27",
+    "status": "live",
+    "why_now": "ב־10 בדצמבר 2026 SynthID Detector של Google התחיל לבדוק גם Content Credentials, נוסף על סימני מים של Google, OpenAI, Apple, NVIDIA, HeyGen ו־Kakao.",
+    "where": [
+      {
+        "name": "SynthID Detector",
+        "url": "https://synthid.com",
+        "access": "free",
+        "note": "מכסה יומית; כניסה עם Google, Apple או OpenAI. נבדק 2026-12-27"
+      },
+      {
+        "name": "Gemini",
+        "url": "https://gemini.google.com",
+        "access": "free",
+        "note": "כ־10 בדיקות ביממה לכל סוג קובץ. נבדק 2026-12-27"
+      },
+      {
+        "name": "Content Credentials Verify",
+        "url": "https://verify.contentauthenticity.org",
+        "access": "free",
+        "note": "תיעוד מקור בלבד, בלי סימני מים. נבדק 2026-12-27"
+      }
+    ],
+    "availability": "SynthID Detector: זמין בעולם, באנגלית, לפי דיווח. פתיחה בפועל מישראל ותשובה בעברית: טרם אומת.",
+    "uses": [
+      {
+        "title": "תמונה שרצה בקבוצה",
+        "example": "קיבלתם תמונה דרמטית ב־WhatsApp: בודקים אותה לפני שמעבירים הלאה."
+      },
+      {
+        "title": "מודעה או מוצר חשודים",
+        "example": "תמונות של דירה או מוצר נראות מושלמות מדי: בודקים אם נוצרו או נערכו ב־AI."
+      },
+      {
+        "title": "הקלטה או סרטון של אדם מוכר",
+        "example": "סרטון שבו מפורסם ממליץ על השקעה: בודקים את הקובץ, ואז מחפשים את המקור הרשמי."
+      }
+    ],
+    "benefits": [
+      "בדיקה אחת לתמונות, לווידאו ולאודיו",
+      "מזהה סימני מים של כמה חברות, לא רק של Google",
+      "כשיש תיעוד, רואים מי יצר את הקובץ ואם היה שימוש ב־AI"
+    ],
+    "limits": [
+      "\"לא נמצא\" לא אומר שהקובץ אמיתי: ייתכן שנוצר בכלי בלי סימן מים",
+      "גם \"נמצא\" לא אומר שהכול מזויף: ייתכן שרק חלק נערך",
+      "צילום מסך ושיתוף ברשתות מוחקים לעיתים את תיעוד המקור",
+      "ב־Gemini: עד 100MB, וידאו עד 90 שניות, וסימני מים של Google בלבד"
+    ],
+    "guide": {
+      "time": "3 דקות",
+      "basis": "reported",
+      "steps": [
+        {
+          "title": "שמרו את הקובץ המקורי",
+          "detail": "עדיף הקובץ עצמו ולא צילום מסך. יש רק צילום מסך? חתכו אותו צמוד לתמונה."
+        },
+        {
+          "title": "העלו אותו ל־SynthID Detector",
+          "detail": "הקובץ נשלח ל־Google, ולפי הדיווח נמחק אחרי התוצאה. אל תעלו מסמכים או תמונות פרטיות.",
+          "action": {
+            "kind": "open",
+            "url": "https://synthid.com",
+            "label": "פתח את SynthID Detector"
+          }
+        },
+        {
+          "title": "קראו את שתי התוצאות",
+          "detail": "SynthID הוא סימן המים. Content Credentials הוא תיעוד המקור; לחצו עליו לפרטים."
+        },
+        {
+          "title": "רוצים בדיקה נוספת? צרפו את הקובץ ל־Gemini",
+          "detail": "הקובץ נשלח ל־Google. אחרי שצירפתם אותו, הדביקו את השאלה.",
+          "action": {
+            "kind": "copy",
+            "text": "Is this AI-generated?",
+            "label": "העתק שאלה"
+          }
+        },
+        {
+          "title": "לא נמצא כלום? חפשו את המקור",
+          "detail": "בדקו מי פרסם ראשון, ואם גוף מוכר מאשר. היעדר סימן אינו הוכחה."
+        }
+      ],
+      "done_when": "בדקתם קובץ אחד, ואתם יודעים מה התוצאה מוכיחה ומה לא."
+    },
+    "sources": [
+      {
+        "title": "New updates to SynthID Detector — Google",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+        "checked": "2026-12-27"
+      },
+      {
+        "title": "Verify AI-generated images, videos, and audio — Gemini Help",
+        "url": "https://support.google.com/gemini/answer/16722517",
+        "checked": "2026-12-27"
+      },
+      {
+        "title": "SynthID Detector vs Gemini vs Content Credentials — Skimwire",
+        "url": "https://www.skimwire.com/synthid-detector-content-credentials-check-if-image-is-ai/",
+        "checked": "2026-12-27"
+      }
+    ],
+    "keywords": [
+      "synthid",
+      "synthid detector",
+      "content credentials",
+      "c2pa",
+      "ai detector",
+      "deepfake"
+    ]
+  },
+  {
+    "slug": "hum-to-editable-notes",
+    "title": "לזמזם מנגינה, ולקבל תווים שאפשר לערוך",
+    "hook": "מקליטים זמזום, גיטרה או שיר שלם, ומקבלים קובץ MIDI שאפשר לנגן בכל כלי.",
+    "category": "create",
+    "added": "2026-12-27",
+    "status": "live",
+    "why_now": "ב־23 בדצמבר 2026 דווח על Dettato, מודל פתוח שמפרק שיר גמור לתווים לפי כלי נגינה. לזמזום פשוט יש את Basic Pitch הוותיק של Spotify.",
+    "where": [
+      {
+        "name": "Basic Pitch של Spotify",
+        "url": "https://basicpitch.spotify.com",
+        "access": "free",
+        "note": "בדפדפן; מתאים לקול או לכלי אחד. נבדק 2026-12-27"
+      },
+      {
+        "name": "Dettato באתר KobiMusic",
+        "url": "https://kobi.music/audio-to-midi",
+        "access": "free",
+        "note": "כמה כלים ותופים; כ־30 דקות אודיו ביום, בחשבון חינם. נבדק 2026-12-27"
+      }
+    ],
+    "availability": "שני הכלים פועלים באתר. מגבלת מדינות לא מופיעה בדפים שנבדקו; זמינות בישראל: טרם אומת.",
+    "uses": [
+      {
+        "title": "רעיון לשיר שעלה בראש",
+        "example": "מזמזמים 10 שניות לטלפון, ממירים, ושומעים את אותה מנגינה בפסנתר."
+      },
+      {
+        "title": "ללמוד לנגן קטע",
+        "example": "מעלים הקלטת פסנתר, ורואים אילו תווים מנוגנים ומתי."
+      },
+      {
+        "title": "עיבוד חדש להקלטה שלכם",
+        "example": "מפרקים הקלטה של הלהקה לערוצים, ומחליפים את הגיטרה בכלי קשת בתוכנת מוזיקה."
+      }
+    ],
+    "benefits": [
+      "לא צריך לדעת לכתוב תווים",
+      "מתקנים תו אחד בלי להקליט מחדש",
+      "אותה מנגינה, בכל כלי נגינה שתבחרו"
+    ],
+    "limits": [
+      "הפלט הוא MIDI, לא דף תווים מוכן להדפסה",
+      "Basic Pitch עובד הכי טוב עם כלי אחד או קול אחד",
+      "Dettato לפעמים משייך תווים לכלי הלא נכון; עד 10 דקות ו־95MB לקובץ",
+      "KobiMusic רשאי לאמן מודלים על קבצים שבחשבון; העלו רק הקלטות שמותר לכם לשתף"
+    ],
+    "guide": {
+      "time": "5 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "בחרו מנגינה קצרה",
+          "detail": "10 שניות, קול אחד, בחדר שקט ובלי מוזיקת רקע."
+        },
+        {
+          "title": "הקליטו ב־Basic Pitch",
+          "detail": "לחצו Record וזמזמו, או גררו קובץ קיים. הדף של Spotify לא מפרט אם ההקלטה נשלחת או נשמרת אצלם.",
+          "action": {
+            "kind": "open",
+            "url": "https://basicpitch.spotify.com",
+            "label": "פתח את Basic Pitch"
+          }
+        },
+        {
+          "title": "הקשיבו לתוצאה ותקנו",
+          "detail": "חסרים תווים? הורידו את Model Confidence Threshold. יש תווים מיותרים? צמצמו את טווח הגבהים."
+        },
+        {
+          "title": "הורידו את קובץ ה־MIDI",
+          "detail": "פתחו אותו בתוכנת מוזיקה ובחרו כלי נגינה אחר."
+        },
+        {
+          "title": "יש הקלטה עם כמה כלים? נסו את Dettato",
+          "detail": "דורש חשבון חינם. הקובץ נשלח ל־KobiMusic, נשמר עד שתמחקו אותו ועשוי לשמש לאימון.",
+          "action": {
+            "kind": "open",
+            "url": "https://kobi.music/audio-to-midi",
+            "label": "פתח את Dettato"
+          }
+        }
+      ],
+      "done_when": "יש לכם קובץ MIDI אחד שמנגן את המנגינה שלכם."
+    },
+    "sources": [
+      {
+        "title": "Basic Pitch — Spotify",
+        "url": "https://basicpitch.spotify.com",
+        "checked": "2026-12-27"
+      },
+      {
+        "title": "About Basic Pitch — Spotify",
+        "url": "https://basicpitch.spotify.com/about",
+        "checked": "2026-12-27"
+      },
+      {
+        "title": "Open source audio to MIDI converter — KobiMusic",
+        "url": "https://kobi.music/audio-to-midi",
+        "checked": "2026-12-27"
+      },
+      {
+        "title": "KobiMusic privacy policy",
+        "url": "https://kobi.music/privacy",
+        "checked": "2026-12-27"
+      },
+      {
+        "title": "Open-source Dettato turns finished songs into MIDI — AGI Hunt",
+        "url": "https://agihunt.info/en/p/1a29f1853109cd0b369e1bb74b6",
+        "checked": "2026-12-27"
+      }
+    ],
+    "keywords": [
+      "dettato",
+      "basic pitch",
+      "audio to midi",
+      "kobimusic",
+      "midi transcription"
+    ]
+  },
+  {
     "slug": "watch-page-alert-on-change",
     "title": "ה־AI עוקב אחרי דף באינטרנט ומתריע כשמשהו חשוב משתנה",
     "hook": "כותבים \"תודיע לי כשהמחיר יורד\" או \"כשחוזר למלאי\", ומקבלים הודעה רק כשזה קורה.",
