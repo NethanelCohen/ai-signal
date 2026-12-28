@@ -1,5 +1,344 @@
 [
   {
+    "slug": "find-forgotten-subscriptions",
+    "title": "למצוא במייל מנויים ששכחתם שאתם משלמים עליהם",
+    "hook": "Gemini עובר על הקבלות ב־Gmail ומכין רשימה: שירות, מחיר חודשי ומועד חידוש.",
+    "category": "automation",
+    "added": "2026-12-28",
+    "status": "live",
+    "why_now": "ב־21 בדצמבר 2026 Google כללה את השימוש הזה ברשימת טיפי ה־AI השימושיים שלה לשנה, עם פרומפט מוכן.",
+    "where": [
+      {
+        "name": "Gemini (עם חיבור ל־Gmail)",
+        "url": "https://gemini.google.com",
+        "access": "free",
+        "note": "Google לא מציינת דרישת מנוי לחיבור. נבדק 2026-12-28"
+      }
+    ],
+    "availability": "לפי Google: מגיל 13, בכל מדינה ושפה שבהן Gemini ו־Workspace נתמכים, עם History ו־Smart features פעילים. דיוק על קבלות בעברית: טרם אומת.",
+    "uses": [
+      {
+        "title": "ניקוי מנויים לפני השנה החדשה",
+        "example": "מבקשים את כל הקבלות החוזרות מחצי השנה האחרונה, ומסמנים מה כבר לא בשימוש."
+      },
+      {
+        "title": "תקופת ניסיון שנגמרת",
+        "example": "\"אילו תקופות ניסיון התחלתי בחודשיים האחרונים, ומתי מתחיל החיוב?\""
+      },
+      {
+        "title": "התייקרות שלא שמתם לב אליה",
+        "example": "מבקשים להשוות את הקבלה האחרונה מכל שירות לקבלה מלפני חצי שנה."
+      }
+    ],
+    "benefits": [
+      "רשימה אחת במקום חיפוש ידני בין מאות מיילים",
+      "רואים מועד חידוש לפני החיוב הבא",
+      "לא צריך לחבר חשבון בנק או כרטיס אשראי"
+    ],
+    "limits": [
+      "מוצא רק מנויים ששלחו קבלה ל־Gmail הזה",
+      "Gemini עלול לטעות או לפספס: בדקו כל סכום מול הקבלה",
+      "לא רואה תמונות בתוך מיילים",
+      "הביטול עצמו נעשה אצל כל שירות בנפרד"
+    ],
+    "guide": {
+      "time": "5 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "פתחו את Gemini עם חשבון ה־Gmail שלכם",
+          "detail": "בחיבור, Gemini של Google מקבל גישה לחיפוש במיילים שלכם. אפשר לנתק אחר כך ב־Connected Apps.",
+          "action": {
+            "kind": "open",
+            "url": "https://gemini.google.com",
+            "label": "פתח את Gemini"
+          }
+        },
+        {
+          "title": "הדביקו את הבקשה ואשרו את החיבור",
+          "detail": "אם החיבור עוד לא פעיל, עקבו אחרי ההנחיות על המסך.",
+          "action": {
+            "kind": "copy",
+            "text": "Find all recurring subscription receipts in my Gmail from the last 6 months. List the service, the monthly cost and the next renewal date. Add the date of the latest receipt for each one, and write \"unknown\" when a detail is missing. Answer in Hebrew.",
+            "label": "העתק פרומפט"
+          }
+        },
+        {
+          "title": "בדקו כל שורה מול הקבלה",
+          "detail": "פתחו את המייל שממנו הגיע הסכום. אל תסתמכו על הרשימה לבדה."
+        },
+        {
+          "title": "חפשו גם מנויים שנתיים",
+          "detail": "חיוב שנתי לא תמיד מופיע בחצי השנה האחרונה.",
+          "action": {
+            "kind": "copy",
+            "text": "Now search my Gmail for annual subscription receipts and free trials from the last 13 months that are not in the list. Add them in the same format, in Hebrew.",
+            "label": "העתק פרומפט המשך"
+          }
+        },
+        {
+          "title": "בטלו מנוי אחד שלא בשימוש",
+          "detail": "היכנסו לאתר השירות עצמו, לא דרך קישור במייל."
+        }
+      ],
+      "done_when": "יש לכם רשימת מנויים בדוקה, והחלטתם על כל אחד: נשאר או מתבטל."
+    },
+    "sources": [
+      {
+        "title": "Google AI tips 2026 — Google",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+        "checked": "2026-12-28"
+      },
+      {
+        "title": "Gemini budget planning tips — Google",
+        "url": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-budget-planning-tips/",
+        "checked": "2026-12-28"
+      },
+      {
+        "title": "Connect the Google Workspace app to Gemini Apps — Gemini Help",
+        "url": "https://support.google.com/gemini/answer/15229592?hl=en",
+        "checked": "2026-12-28"
+      },
+      {
+        "title": "Connected Apps availability & requirements — Gemini Help",
+        "url": "https://support.google.com/gemini/table/17434654?hl=en",
+        "checked": "2026-12-28"
+      }
+    ],
+    "keywords": [
+      "forgotten subscriptions",
+      "zombie subscriptions",
+      "recurring subscription",
+      "gemini in gmail",
+      "google ai tips"
+    ]
+  },
+  {
+    "slug": "siri-bulk-mail-and-photos",
+    "title": "לבקש מ־Siri לסדר מאות מיילים ותמונות בבת אחת",
+    "hook": "משפט אחד באנגלית, ו־Siri AI מעביר מיילים לתיקייה, מסמן אותם או בונה אלבום תמונות.",
+    "category": "automation",
+    "added": "2026-12-28",
+    "status": "live",
+    "why_now": "ב־14 בדצמבר 2026 Apple שחררה את עדכוני 27.3: ‏Siri AI פועל על עד 1,000 פריטים ב־Mail בבקשה אחת.",
+    "where": [
+      {
+        "name": "Siri AI (iPhone / iPad / Mac)",
+        "url": "https://www.apple.com/newsroom/2026/12/things-to-try-with-siri-ai/",
+        "access": "beta",
+        "note": "במכשיר עם Apple Intelligence ובגרסה 27.3; מכסה יומית"
+      }
+    ],
+    "availability": "10 שפות, בהן אנגלית; עברית לא ברשימה. שפת המכשיר ו־Siri צריכה להיות שפה נתמכת. לא זמין ב־iPhone וב־iPad באיחוד האירופי. ישראל: טרם אומת.",
+    "uses": [
+      {
+        "title": "הזמנות ומשלוחים במקום אחד",
+        "example": "\"Move all emails from Amazon from the past 30 days into my Orders folder.\""
+      },
+      {
+        "title": "אלבום מחופשה",
+        "example": "\"Create a new album called Hawaii Vacation using all my photos from Hawaii last July.\""
+      },
+      {
+        "title": "מיילים מבית הספר",
+        "example": "\"Flag all emails from Katie's school\", עם שם בית הספר שלכם."
+      }
+    ],
+    "benefits": [
+      "פעולה אחת במקום סימון ידני של מאות פריטים",
+      "עובד גם על Gmail שמחובר לאפליקציית Mail",
+      "בלי אפליקציה נוספת"
+    ],
+    "limits": [
+      "באייפון: iPhone 15 Pro ומעלה; iPhone 15 ו־15 Plus לא נתמכים",
+      "מעביר מיילים קיימים בלבד, לא קובע כלל למיילים הבאים",
+      "במקורות שנבדקו לא מצוין אם יש אישור לפני הפעולה או ביטול אחריה",
+      "מעבר לאנגלית משנה את שפת המכשיר כולו"
+    ],
+    "guide": {
+      "time": "10 דקות",
+      "basis": "reported",
+      "steps": [
+        {
+          "title": "בדקו שהמכשיר מתאים",
+          "detail": "גרסה 27.3, מכשיר עם Apple Intelligence, ושפת מכשיר ו־Siri באנגלית.",
+          "action": {
+            "kind": "open",
+            "url": "https://www.apple.com/newsroom/2026/12/things-to-try-with-siri-ai/",
+            "label": "פתח את הדוגמאות של Apple"
+          }
+        },
+        {
+          "title": "הפעילו את Siri AI",
+          "detail": "Settings ואז Siri, ובחרו Try Siri AI (Beta). בעומס ייתכן תור המתנה. לא מופיע? ייתכן שלא זמין בחשבון שלכם."
+        },
+        {
+          "title": "צרו תיקייה ב־Mail",
+          "detail": "Mailboxes, ‏Edit, ‏New Mailbox. תנו לה שם באנגלית, למשל Orders."
+        },
+        {
+          "title": "התחילו בבקשה קטנה",
+          "detail": "החליפו את Amazon בשולח שלכם. שבוע אחד בלבד, כדי שיהיה קל לבדוק ולהחזיר.",
+          "action": {
+            "kind": "copy",
+            "text": "Move all emails from Amazon from the past 7 days into my Orders folder.",
+            "label": "העתק בקשה"
+          }
+        },
+        {
+          "title": "בדקו את התיקייה, ואז הרחיבו",
+          "detail": "הכול במקום? בקשו 30 יום, או עברו לתמונות.",
+          "action": {
+            "kind": "copy",
+            "text": "Create a new album called Summer Trip using all my photos from last July.",
+            "label": "העתק בקשה לתמונות"
+          }
+        }
+      ],
+      "done_when": "תיקייה או אלבום אחד סודרו בבקשה אחת, ובדקתם שהפריטים נכונים."
+    },
+    "sources": [
+      {
+        "title": "10 things to try with Siri AI — Apple",
+        "url": "https://www.apple.com/newsroom/2026/12/things-to-try-with-siri-ai/",
+        "checked": "2026-12-28"
+      },
+      {
+        "title": "Siri AI: Take action in apps on Mac — Apple Support",
+        "url": "https://support.apple.com/guide/mac-help/siri-ai-take-action-in-apps-on-mac-g8vk8xe4xtmk/27/mac/27",
+        "checked": "2026-12-28"
+      },
+      {
+        "title": "5 new Siri tricks in iOS 27.3 — Fox News",
+        "url": "https://www.foxnews.com/tech/iphone-smarter-5-new-siri-tricks",
+        "checked": "2026-12-28"
+      },
+      {
+        "title": "iOS 27.3 Siri AI features: how to turn it on — Ricky Paxs",
+        "url": "https://www.rickypaxs.com/en/blog/ai/ios-27-3-siri-ai-features/",
+        "checked": "2026-12-28"
+      }
+    ],
+    "keywords": [
+      "siri ai",
+      "ios 27.3",
+      "siri bulk",
+      "apple intelligence"
+    ]
+  },
+  {
+    "slug": "save-instructions-as-slash-command",
+    "title": "הוראות שחוזרות על עצמן, שמורות כפקודה אחת בצ'אט",
+    "hook": "כותבים פעם אחת איך אתם רוצים שהמשימה תיעשה, ומפעילים בכל שיחה עם / ושם המיומנות.",
+    "category": "automation",
+    "added": "2026-12-28",
+    "status": "live",
+    "why_now": "לפי לוח הזמנים של Google, ב־17 בדצמבר 2026 הוסרו ה־Gems מחשבונות אישיים ו־skills החליפו אותם. לפי דיווח מ־26 בדצמבר, הם פתוחים גם בחינם.",
+    "where": [
+      {
+        "name": "Gemini (אתר / נייד / Mac)",
+        "url": "https://gemini.google.com",
+        "access": "free",
+        "note": "חשבון Google אישי מגיל 18. נבדק 2026-12-28"
+      }
+    ],
+    "availability": "חשבון Google אישי, מגיל 18. חשבונות עסקיים: מרץ 2027. לפי דיווח ההפצה עולמית; ישראל ועברית: טרם אומת.",
+    "uses": [
+      {
+        "title": "מיילים בסגנון שלכם",
+        "example": "שומרים את כללי הכתיבה שלכם, וכותבים / עם שם המיומנות ואז \"תשובה ללקוח שמבקש הנחה\"."
+      },
+      {
+        "title": "סיכום באותו מבנה",
+        "example": "כל מסמך שמעלים מסוכם תמיד כך: 3 נקודות, החלטות, ומה עליי לעשות."
+      },
+      {
+        "title": "שתי מיומנויות יחד",
+        "example": "מפעילים באותה שיחה גם \"הסגנון שלי\" וגם \"בדיקה מול צ'קליסט\"."
+      },
+      {
+        "title": "מיומנות שכבר יש לכם ב־Claude",
+        "example": "מעלים את קובץ SKILL.md באתר של Gemini, במקום לכתוב הכול מחדש."
+      }
+    ],
+    "benefits": [
+      "לא מדביקים שוב את אותו פרומפט ארוך",
+      "Gemini יכול להפעיל את המיומנות לבד כשהיא מתאימה",
+      "אפשר לשלב כמה מיומנויות בשיחה אחת"
+    ],
+    "limits": [
+      "עד 100 מיומנויות פעילות במקביל ועד 100MB קבצים",
+      "לא עובד עדיין עם Canvas ועם Deep Research",
+      "קבצים שמצרפים נשלחים ל־Google: בלי מידע רגיש",
+      "מחיקה היא סופית; Deactivate רק מכבה"
+    ],
+    "guide": {
+      "time": "5 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "בחרו משימה שאתם מבקשים שוב ושוב",
+          "detail": "למשל סיכום מסמכים, מייל ללקוח או תכנון שבוע."
+        },
+        {
+          "title": "פתחו את Gemini",
+          "detail": "מה שתכתבו ותצרפו נשלח ל־Google.",
+          "action": {
+            "kind": "open",
+            "url": "https://gemini.google.com",
+            "label": "פתח את Gemini"
+          }
+        },
+        {
+          "title": "בקשו ממנו לבנות את המיומנות",
+          "detail": "אפשר גם ידנית: Customize, ‏Skills, ‏Create.",
+          "action": {
+            "kind": "copy",
+            "text": "צור skill בשם doc-summary. בכל פעם שאני מצרף מסמך או מדביק טקסט, סכם אותו בעברית במבנה קבוע: 3 נקודות עיקריות, החלטות שהתקבלו, ומה עליי לעשות ועד מתי. אם פרט חסר, כתוב \"לא מופיע במסמך\" ואל תנחש. לפני שאתה שומר, שאל אותי עד 3 שאלות.",
+            "label": "העתק פרומפט"
+          }
+        },
+        {
+          "title": "הפעילו אותה בשיחה חדשה",
+          "detail": "הקלידו /, בחרו את המיומנות וצרפו מסמך. בחלק מהחשבונות הקיצור הוא @."
+        },
+        {
+          "title": "תקנו מה שלא יצא טוב",
+          "detail": "בדף Skills פתחו את המיומנות, More ואז Edit with Gemini, ושמרו."
+        }
+      ],
+      "done_when": "מיומנות אחת עבדה בשיחה חדשה בלי שהדבקתם שוב את ההוראות."
+    },
+    "sources": [
+      {
+        "title": "Create & manage skills for Gemini Apps — Gemini Help",
+        "url": "https://support.google.com/gemini/answer/17094296?hl=en&co=GENIE.Platform%3DDesktop",
+        "checked": "2026-12-28"
+      },
+      {
+        "title": "About the transition from Gems to skills — Gemini Help",
+        "url": "https://support.google.com/gemini/answer/18560919?hl=en",
+        "checked": "2026-12-28"
+      },
+      {
+        "title": "Transfer skills from other platforms — Gemini Help",
+        "url": "https://support.google.com/gemini/answer/18977944",
+        "checked": "2026-12-28"
+      },
+      {
+        "title": "Google replaces Gemini Gems with Skills, free for all users — Z Media",
+        "url": "https://zmedia.co/news/google-replaces-gemini-gems-with-skills-free-for-all-users/",
+        "checked": "2026-12-28"
+      }
+    ],
+    "keywords": [
+      "gemini skills",
+      "gems",
+      "skill.md",
+      "google gems"
+    ]
+  },
+  {
     "slug": "check-if-media-is-ai",
     "title": "תמונה, סרטון או הקלטה: לבדוק אם נוצרו ב־AI",
     "hook": "מעלים קובץ חשוד ורואים אם יש בו סימן מים או תיעוד מקור שמעידים על AI.",
