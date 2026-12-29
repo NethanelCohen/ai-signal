@@ -1,5 +1,234 @@
 [
   {
+    "slug": "check-suspicious-message",
+    "title": "הודעה חשודה? לבדוק אם זו הונאה לפני שלוחצים",
+    "hook": "מקיפים את ההודעה באצבע או מעלים צילום מסך, ומקבלים הערכה ומה כדאי לעשות.",
+    "category": "automation",
+    "added": "2026-12-29",
+    "status": "live",
+    "why_now": "ב־21 בדצמבר 2026 Google כללה את הבדיקה ברשימת טיפי ה־AI שלה לשנה. היכולת עצמה הושקה בדצמבר 2025.",
+    "where": [
+      {
+        "name": "Circle to Search (Android)",
+        "url": "https://blog.google/innovation-and-ai/technology/safety-security/circle-to-search-android-text-message-scams/",
+        "access": "free",
+        "note": "מובנה במכשירי Android נתמכים. נבדק 2026-12-29"
+      },
+      {
+        "name": "Google Lens (iPhone ו־Android)",
+        "url": "https://lens.google/",
+        "access": "free",
+        "note": "דרך אפליקציית Google. נבדק 2026-12-29"
+      }
+    ],
+    "availability": "לפי Google: זמין בכל העולם. AI Overviews נתמך בישראל ובעברית. דיוק הזיהוי בהודעות בעברית: טרם אומת.",
+    "uses": [
+      {
+        "title": "\"החבילה שלך מתעכבת\"",
+        "example": "הגיע SMS עם קישור לתשלום קטן על משלוח. בודקים אותו לפני שנוגעים בקישור."
+      },
+      {
+        "title": "הודעה בשם הבנק",
+        "example": "מצלמים מסך של הודעה שדורשת \"לאמת פרטים עכשיו\", ובודקים אילו סימני אזהרה יש בה."
+      },
+      {
+        "title": "עזרה להורים",
+        "example": "מלמדים אותם צעד אחד: לפני שלוחצים על קישור, מקיפים את ההודעה ובודקים."
+      }
+    ],
+    "benefits": [
+      "חוות דעת שנייה בתוך שניות, בלי לפתוח את הקישור",
+      "עובד על כל מה שמופיע במסך, גם באפליקציות מסרים",
+      "לא צריך להתקין אפליקציית אבטחה"
+    ],
+    "limits": [
+      "ההערכה מופיעה רק כשהמערכת בטוחה מספיק בתשובה",
+      "אין תשובה או אין אזהרה? זה לא אומר שההודעה בטוחה",
+      "AI Overviews עלול לטעות: אמתו מול הגוף עצמו",
+      "Circle to Search קיים רק ב־Android; ב־iPhone משתמשים ב־Lens"
+    ],
+    "guide": {
+      "time": "2 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "אל תלחצו על שום קישור בהודעה",
+          "detail": "גם לא להשיב ולא להוריד קבצים מצורפים."
+        },
+        {
+          "title": "הסתירו פרטים אישיים",
+          "detail": "מה שתסמנו או תעלו נשלח ל־Google. אל תכללו קוד אימות, מספר זהות או פרטי כרטיס."
+        },
+        {
+          "title": "ב־Android: לחיצה ארוכה והקפה",
+          "detail": "לחצו ארוכות על כפתור הבית או סרגל הניווט, והקיפו את ההודעה באצבע."
+        },
+        {
+          "title": "ב־iPhone: צילום מסך ו־Lens",
+          "detail": "צלמו מסך, פתחו את Lens באפליקציית Google והקישו על הצילום. עובד גם ב־Android.",
+          "action": {
+            "kind": "open",
+            "url": "https://lens.google/",
+            "label": "לעמוד של Google Lens"
+          }
+        },
+        {
+          "title": "קראו את ההערכה ואת הצעדים שהוצעו",
+          "detail": "לא הופיעה הערכה? התייחסו להודעה כחשודה."
+        },
+        {
+          "title": "אמתו בערוץ רשמי",
+          "detail": "היכנסו לאתר או לאפליקציה של הבנק או חברת השליחויות בעצמכם, לא דרך ההודעה. אם זו הונאה, מחקו וחסמו את המספר."
+        }
+      ],
+      "done_when": "בדקתם הודעה אחת, ואתם יודעים איפה לאמת אותה בלי ללחוץ על הקישור."
+    },
+    "sources": [
+      {
+        "title": "Google AI tips 2026 — Google",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Circle to Search: Android text message scams — Google",
+        "url": "https://blog.google/innovation-and-ai/technology/safety-security/circle-to-search-android-text-message-scams/",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Scam detection in Circle to Search and Lens — Google",
+        "url": "https://blog.google/products-and-platforms/products/search/scam-detection-circle-to-search-lens/",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "AI Overviews: languages and countries — Google Search Help",
+        "url": "https://support.google.com/websearch/answer/14901683?hl=en",
+        "checked": "2026-12-29"
+      }
+    ],
+    "keywords": [
+      "scam text",
+      "scam message",
+      "circle to search",
+      "google lens",
+      "phishing sms"
+    ]
+  },
+  {
+    "slug": "paper-sketch-to-working-app",
+    "title": "לצלם שרטוט על דף, ולקבל אפליקציה שעובדת",
+    "hook": "מציירים מסך, לוח משחק או טבלת מעקב, מצלמים, ו־Gemini בונה גרסה שאפשר ללחוץ עליה.",
+    "category": "build",
+    "added": "2026-12-29",
+    "status": "live",
+    "why_now": "Google פרסמה את המדריך ב־5 בנובמבר 2026, וב־21 בדצמבר כללה אותו ברשימת טיפי ה־AI שלה לשנה.",
+    "where": [
+      {
+        "name": "Gemini Canvas",
+        "url": "https://gemini.google.com",
+        "access": "free",
+        "note": "Canvas פתוח לכל משתמשי Gemini. נבדק 2026-12-29"
+      }
+    ],
+    "availability": "לפי Google: בכל השפות והמדינות שבהן אפליקציית Gemini זמינה, עם חשבון מחובר. זיהוי כתב יד בעברית: טרם אומת.",
+    "uses": [
+      {
+        "title": "מעקב הרגלים אישי",
+        "example": "מציירים טבלה של שבעה ימים וארבעה הרגלים, ומקבלים דף שמסמנים בו כל יום."
+      },
+      {
+        "title": "משחק שילד צייר",
+        "example": "מצלמים לוח משחק מצויר, ומשחקים בו על המסך."
+      },
+      {
+        "title": "רעיון למסך בעבודה",
+        "example": "משרטטים טופס או מסך, ומראים לצוות דגם לחיץ במקום להסביר במילים."
+      }
+    ],
+    "benefits": [
+      "ציור מסביר פריסה טוב יותר מפרומפט ארוך",
+      "רואים תצוגה מקדימה ומתקנים בשיחה",
+      "לא צריך לדעת לתכנת"
+    ],
+    "limits": [
+      "זה דגם או כלי קטן, לא מוצר בדוק: בדקו כל כפתור וחישוב",
+      "בשיתוף, כל מי שיש לו את הקישור יכול לראות ולערוך את נתוני האפליקציה",
+      "קישור משותף נפתח רק ב־gemini.google.com, לא באפליקציה בנייד"
+    ],
+    "guide": {
+      "time": "10 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "ציירו מסך אחד על דף",
+          "detail": "קווים ברורים, וכיתוב קצר על כל כפתור ושדה."
+        },
+        {
+          "title": "צלמו והעלו ל־Gemini",
+          "detail": "התמונה נשלחת ל־Google. ודאו שאין בדף פרטים אישיים או מידע סודי מהעבודה.",
+          "action": {
+            "kind": "open",
+            "url": "https://gemini.google.com",
+            "label": "פתח את Gemini"
+          }
+        },
+        {
+          "title": "בחרו Canvas ושלחו את הבקשה",
+          "detail": "Canvas נמצא בתפריט הוספת הקבצים.",
+          "action": {
+            "kind": "copy",
+            "text": "Can you code this app? Follow the layout in my sketch. Make the interface in Hebrew, right-to-left, and easy to use on a phone. Every button in the sketch should work. If something in the drawing is unclear, list your assumptions in Hebrew.",
+            "label": "העתק פרומפט"
+          }
+        },
+        {
+          "title": "נסו כל כפתור בתצוגה המקדימה",
+          "detail": "רשמו מה לא עובד או לא דומה לציור."
+        },
+        {
+          "title": "בקשו תיקון אחד בכל פעם",
+          "action": {
+            "kind": "copy",
+            "text": "תקן רק את הדבר הבא, ואל תשנה שום דבר אחר: [מה לא עובד]. אחרי התיקון, כתוב במשפט אחד מה שינית.",
+            "label": "העתק פרומפט תיקון"
+          }
+        },
+        {
+          "title": "שתפו רק אם צריך",
+          "detail": "Share & export ואז Share. הקישור ציבורי, לכן אל תשתפו אפליקציה עם נתונים אישיים."
+        }
+      ],
+      "done_when": "כל כפתור שציירתם עובד בתצוגה המקדימה."
+    },
+    "sources": [
+      {
+        "title": "Google AI tips 2026 — Google",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Turn drawings into apps with Gemini — Google",
+        "url": "https://blog.google/innovation-and-ai/products/gemini-app/turn-drawings-into-apps-gemini",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Create docs, apps & more with Canvas — Gemini Help",
+        "url": "https://support.google.com/gemini/answer/16047321?hl=en",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Gemini Canvas overview — Google",
+        "url": "https://gemini.google/overview/canvas/?hl=en",
+        "checked": "2026-12-29"
+      }
+    ],
+    "keywords": [
+      "gemini canvas",
+      "sketch to app",
+      "drawing into app",
+      "turn drawings into apps"
+    ]
+  },
+  {
     "slug": "find-forgotten-subscriptions",
     "title": "למצוא במייל מנויים ששכחתם שאתם משלמים עליהם",
     "hook": "Gemini עובר על הקבלות ב־Gmail ומכין רשימה: שירות, מחיר חודשי ומועד חידוש.",
