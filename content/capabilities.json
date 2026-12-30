@@ -1,5 +1,239 @@
 [
   {
+    "slug": "flight-deals-from-free-text",
+    "title": "לתאר חופשה במשפט, ולקבל את הטיסות המשתלמות",
+    "hook": "כותבים מתי ואיזה סוג חופשה, וה־AI מציע יעדים ותאריכים ומסמן מה זול מהרגיל.",
+    "category": "automation",
+    "added": "2026-12-30",
+    "status": "live",
+    "why_now": "מעקב מחירי טיסות בשיחה נוסף ל־AI Mode באוגוסט 2026. Flight Deals עצמו זמין בישראל מנובמבר 2025, ו־Google המליצה עליו שוב ב־21 בדצמבר 2026.",
+    "where": [
+      {
+        "name": "Flight Deals ב־Google Flights",
+        "url": "https://www.google.com/travel/flights/deals",
+        "access": "free",
+        "note": "בטא, בלי הרשמה. נבדק 2026-12-30"
+      },
+      {
+        "name": "מעקב מחירים ב־AI Mode",
+        "url": "https://www.google.com/ai",
+        "access": "free",
+        "note": "התראות במייל. נבדק 2026-12-30"
+      }
+    ],
+    "availability": "Flight Deals: זמין בישראל ובעברית, לפי Gadgety. מעקב המחירים פועל במיקומים ובשפות של AI Mode, ובהם ישראל ועברית; מעקב בפועל מישראל: טרם אומת.",
+    "uses": [
+      {
+        "title": "סוף שבוע בלי יעד קבוע",
+        "example": "\"סוף שבוע ארוך במרץ בעיר עם אוכל טוב, טיסה ישירה בלבד\", ורואים אילו יעדים זולים עכשיו."
+      },
+      {
+        "title": "חופשת סקי",
+        "example": "\"10 ימי סקי באתר ברמה גבוהה עם שלג טרי\", בלי לבדוק יעד אחר יעד."
+      },
+      {
+        "title": "לחכות למחיר טוב",
+        "example": "מצאתם מסלול אבל המחיר גבוה? מבקשים ב־AI Mode לעקוב, ומקבלים מייל כשהמחיר משתנה."
+      }
+    ],
+    "benefits": [
+      "מתחילים מסוג החופשה, לא מיעד ותאריך",
+      "תג הנחה רק כשהמחיר נמוך לפחות ב־20% מהרגיל במסלול",
+      "מחפש אצל יותר מ־300 שותפים"
+    ],
+    "limits": [
+      "אין תמיכה בטיסות מרובות יעדים, ביותר מ־4 נוסעים או בסוגי נוסעים כמו תינוקות",
+      "המחירים משתנים מהר: בדקו שוב באתר ההזמנה",
+      "ההצעות לא תמיד מתאימות: בבדיקת Gadgety הוצעה גם טיסה ללבנון",
+      "כבודה ותנאי ביטול: בדקו לפני התשלום"
+    ],
+    "guide": {
+      "time": "5 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "פתחו את Flight Deals",
+          "detail": "אפשר גם דרך התפריט בפינה העליונה של Google Flights.",
+          "action": {
+            "kind": "open",
+            "url": "https://www.google.com/travel/flights/deals",
+            "label": "לפתוח את Flight Deals"
+          }
+        },
+        {
+          "title": "תארו את החופשה במשפט",
+          "detail": "ציינו מתי, כמה זמן, מה חשוב לכם ומה לא מתאים.",
+          "action": {
+            "kind": "copy",
+            "text": "סוף שבוע ארוך במרץ, יוצאים מתל אביב, עיר עם אוכל טוב ומזג אוויר נעים, טיסה ישירה בלבד",
+            "label": "העתק תיאור"
+          }
+        },
+        {
+          "title": "חפשו את תג ההנחה",
+          "detail": "תוצאה עם תג אחוזים זולה מהרגיל במסלול. בלי תג, היא רק מהזולות בחיפוש."
+        },
+        {
+          "title": "שנו פרט אחד וחפשו שוב",
+          "detail": "למשל חודש אחר או חופשה ארוכה יותר, והשוו."
+        },
+        {
+          "title": "עדיין יקר? בקשו מעקב",
+          "detail": "ב־AI Mode תארו את הטיסה, בקשו לעקוב ואשרו. ההתראה מגיעה למייל.",
+          "action": {
+            "kind": "copy",
+            "text": "מצא טיסות ישירות מתל אביב לאתונה, 11 עד 14 במרץ 2027, ועקוב בשבילי אחרי המחירים",
+            "label": "העתק בקשת מעקב"
+          }
+        }
+      ],
+      "done_when": "יש לכם טיסה אחת עם תג הנחה, או מעקב מחיר פעיל על מסלול שמעניין אתכם."
+    },
+    "sources": [
+      {
+        "title": "AI Mode: link, countries and languages — Google Search Help",
+        "url": "https://support.google.com/websearch/answer/16011537?hl=en",
+        "checked": "2026-12-30"
+      },
+      {
+        "title": "Find flight deals with AI — Google Travel Help",
+        "url": "https://support.google.com/travel/answer/16497283?hl=en",
+        "checked": "2026-12-30"
+      },
+      {
+        "title": "Google AI tips 2026 — Google",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+        "checked": "2026-12-30"
+      },
+      {
+        "title": "כלי AI של גוגל לתכנון נסיעות זמינים בישראל — Gadgety",
+        "url": "https://www.gadgety.co.il/?p=353381",
+        "checked": "2026-12-30"
+      },
+      {
+        "title": "Book travel in AI Mode — Google",
+        "url": "https://blog.google/products-and-platforms/products/search/book-travel-ai-mode/",
+        "checked": "2026-12-30"
+      }
+    ],
+    "keywords": [
+      "flight deals",
+      "google flights",
+      "flight prices",
+      "price tracking"
+    ]
+  },
+  {
+    "slug": "interactive-simulation-from-question",
+    "title": "לשאול איך משהו עובד, ולקבל סימולציה שמשחקים איתה",
+    "hook": "במקום הסבר ארוך: מודל תלת־ממד או גרף חי בתוך הצ'אט, עם מחוונים שמשנים את התוצאה.",
+    "category": "create",
+    "added": "2026-12-30",
+    "status": "live",
+    "why_now": "ב־21 בדצמבר 2026 Google כללה את המודלים האינטראקטיביים ברשימת טיפי ה־AI שלה לשנה. היכולת הושקה באפריל והגיעה ל־Workspace באוגוסט.",
+    "where": [
+      {
+        "name": "Gemini",
+        "url": "https://gemini.google.com/",
+        "access": "free",
+        "note": "לכל משתמשי האפליקציה, עם מגבלות שימוש. נבדק 2026-12-30"
+      }
+    ],
+    "availability": "לפי Google: זמין גלובלית לכל משתמשי Gemini. גישה למודל Pro בחשבון חינמי, ואיכות הסימולציות בעברית: טרם אומת.",
+    "uses": [
+      {
+        "title": "ריבית דריבית",
+        "example": "מזיזים מחוונים של ריבית ומספר שנים, ורואים איך החיסכון גדל."
+      },
+      {
+        "title": "להסביר לילד",
+        "example": "\"הראה לי איך הירח מקיף את כדור הארץ\", ומשנים מהירות וזווית מבט."
+      },
+      {
+        "title": "להבין מושג לפני מבחן",
+        "example": "מטוטלת כפולה או ניסוי שני הסדקים, עם שליטה בכל משתנה בנפרד."
+      }
+    ],
+    "benefits": [
+      "מבינים דרך ניסוי: משנים ערך ורואים מה קורה",
+      "נוצר בתוך השיחה, בלי קוד ובלי הורדה",
+      "אפשר לסובב ולהתקרב במודלים תלת־ממדיים"
+    ],
+    "limits": [
+      "הסימולציה נוצרת ב־AI ועלולה לטעות: אמתו מספרים חשובים",
+      "לא תחליף לייעוץ פיננסי או לחישוב הנדסי",
+      "Google לא מפרטת כמה סימולציות אפשר ליצור בחינם"
+    ],
+    "guide": {
+      "time": "5 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "פתחו את Gemini",
+          "action": {
+            "kind": "open",
+            "url": "https://gemini.google.com/",
+            "label": "לפתוח את Gemini"
+          }
+        },
+        {
+          "title": "בחרו במודל Pro",
+          "detail": "בסרגל הפרומפט. לא מופיע אצלכם? נסו עם המודל הזמין."
+        },
+        {
+          "title": "בקשו להראות, לא להסביר",
+          "detail": "הניסוח \"הראה לי\" או \"עזור לי לדמיין\" מפעיל את התצוגה.",
+          "action": {
+            "kind": "copy",
+            "text": "הראה לי בסימולציה אינטראקטיבית איך ריבית דריבית מגדילה חיסכון לאורך זמן. הוסף מחוונים לסכום התחלתי, הפקדה חודשית, ריבית שנתית ומספר שנים.",
+            "label": "העתק פרומפט"
+          }
+        },
+        {
+          "title": "הזיזו מחוון אחד בכל פעם",
+          "detail": "כך רואים מה באמת משפיע על התוצאה."
+        },
+        {
+          "title": "בקשו שיפור אחד",
+          "action": {
+            "kind": "copy",
+            "text": "הוסף השוואה בין שני תרחישים זה לצד זה, והסבר במשפט אחד מה ההבדל המרכזי ביניהם.",
+            "label": "העתק בקשת המשך"
+          }
+        }
+      ],
+      "done_when": "שיניתם לפחות ערך אחד בסימולציה, וראיתם איך התוצאה משתנה."
+    },
+    "sources": [
+      {
+        "title": "Google AI tips 2026 — Google",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+        "checked": "2026-12-30"
+      },
+      {
+        "title": "Interactive 3D models and charts in Gemini — Google",
+        "url": "https://blog.google/innovation-and-ai/products/gemini-app/3d-models-charts/",
+        "checked": "2026-12-30"
+      },
+      {
+        "title": "Interactive simulations in the Gemini app — Google Workspace",
+        "url": "https://workspaceupdates.googleblog.com/2026/08/generate-interactive-simulations-and-models-in-the-Gemini-app.html",
+        "checked": "2026-12-30"
+      },
+      {
+        "title": "Gemini's interactive visuals: 3 things to try — Digit",
+        "url": "https://www.digit.in/features/general/geminis-interactive-visuals-3-fun-and-easy-things-to-try.html/amp/",
+        "checked": "2026-12-30"
+      }
+    ],
+    "keywords": [
+      "interactive simulation",
+      "interactive visualization",
+      "3d models",
+      "gemini simulations"
+    ]
+  },
+  {
     "slug": "check-suspicious-message",
     "title": "הודעה חשודה? לבדוק אם זו הונאה לפני שלוחצים",
     "hook": "מקיפים את ההודעה באצבע או מעלים צילום מסך, ומקבלים הערכה ומה כדאי לעשות.",
