@@ -1,5 +1,230 @@
 [
   {
+    "slug": "transcribe-without-uploading",
+    "title": "לתמלל הקלטה בדפדפן, בלי שהיא יוצאת מהמחשב",
+    "hook": "מקליטים או גוררים קובץ, והתמלול רץ אצלכם במכשיר. יש גם מודל לעברית.",
+    "category": "voice",
+    "added": "2026-12-31",
+    "status": "live",
+    "why_now": "ב־29 בדצמבר 2026 דווח ש־Telegram העבירה את TinyASR לרישיון פתוח: זיהוי דיבור ב־75 שפות וגרסאות כתב, כ־30 עד 38MB לחבילת שפה.",
+    "where": [
+      {
+        "name": "TinyASR, הדגמה בדפדפן",
+        "url": "https://dkaraush.github.io/tinyasr/web/",
+        "access": "free",
+        "note": "הקלטה או קובץ אודיו/וידאו. נבדק 2026-12-31"
+      }
+    ],
+    "availability": "יש מודל לעברית לפי Telegram. שהעברית מופיעה ברשימת השפות של ההדגמה עצמה: טרם אומת. הגבלת מדינות לא מופיעה במקורות.",
+    "uses": [
+      {
+        "title": "הקלטה רגישה",
+        "example": "שיחה עם רופא או ראיון אישי: גוררים את הקובץ, ומקבלים טקסט בלי להעלות אותו לשירות."
+      },
+      {
+        "title": "תזכיר קולי לטקסט",
+        "example": "מקליטים רעיון של דקה, מעתיקים את הטקסט ומדביקים בפתק."
+      },
+      {
+        "title": "טקסט מתוך סרטון",
+        "example": "גוררים סרטון הרצאה באנגלית, ומחפשים בטקסט את המשפט שצריך."
+      }
+    ],
+    "benefits": [
+      "לפי הדף, שום אודיו לא יוצא מהמכשיר",
+      "בלי התקנה",
+      "פיסוק וחלוקה לפסקאות כלולים במודל"
+    ],
+    "limits": [
+      "בעברית: 17 עד 20 מילים שגויות מכל 100 במבחני Telegram. קראו ותקנו",
+      "לא מפריד בין דוברים ולא מתרגם",
+      "סכומים ומספרים עלולים להשתבש; בדקו אותם מול ההקלטה",
+      "צריך לבחור מראש את שפת הדיבור"
+    ],
+    "guide": {
+      "time": "5 דקות",
+      "basis": "reported",
+      "steps": [
+        {
+          "title": "פתחו את ההדגמה",
+          "action": {
+            "kind": "open",
+            "url": "https://dkaraush.github.io/tinyasr/web/",
+            "label": "פתח את TinyASR"
+          }
+        },
+        {
+          "title": "בחרו את שפת הדיבור",
+          "detail": "חפשו Hebrew. לא מופיעה? נסו הקלטה באנגלית."
+        },
+        {
+          "title": "לחצו Record ודברו חצי דקה",
+          "detail": "אשרו לדפדפן גישה למיקרופון. אפשר לקרוא בקול כל טקסט שמולכם."
+        },
+        {
+          "title": "נסו קובץ אמיתי",
+          "detail": "לחצו Transcribe a file, או גררו אודיו או וידאו לדף."
+        },
+        {
+          "title": "תקנו שמות ומספרים",
+          "detail": "השוו להקלטה לפני שמשתמשים בטקסט."
+        }
+      ],
+      "done_when": "יש לכם תמלול של הקלטה אחת, שבדקתם מול המקור."
+    },
+    "sources": [
+      {
+        "title": "TinyASR web demo",
+        "url": "https://dkaraush.github.io/tinyasr/web/",
+        "checked": "2026-12-31"
+      },
+      {
+        "title": "TinyASR — GitHub",
+        "url": "https://github.com/dkaraush/tinyasr",
+        "checked": "2026-12-31"
+      },
+      {
+        "title": "TinyASR — Telegram on Hugging Face",
+        "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+        "checked": "2026-12-31"
+      },
+      {
+        "title": "Telegram TinyASR on-device speech recognition — MarkTechPost",
+        "url": "https://www.marktechpost.com/2026/12/29/telegram-tinyasr-apache-2-on-device-speech-recognition/",
+        "checked": "2026-12-31"
+      },
+      {
+        "title": "Telegram TinyASR, tested — Sulat",
+        "url": "https://news.sulat.com/2026/12/30/telegram-tinyasr/",
+        "checked": "2026-12-31"
+      }
+    ],
+    "keywords": [
+      "tinyasr",
+      "telegram speech recognition",
+      "on-device transcription",
+      "offline transcription"
+    ]
+  },
+  {
+    "slug": "agent-edits-your-video-files",
+    "title": "לבקש מסוכן הקוד לחתוך שתיקות ולהוסיף כתוביות לסרטון שלכם",
+    "hook": "\"תוריד את ההפסקות, תעשה אנכי, תוסיף כתוביות\", והסוכן עורך את הקובץ במחשב שלכם.",
+    "category": "create",
+    "added": "2026-12-31",
+    "status": "live",
+    "why_now": "ב־30 בדצמבר 2026 דווח על ffmpeg-skill 5.6, שמאחד פעולות מ־19 סקילים לעריכת וידאו בסקיל אחד ל־Claude Code, ל־Codex ולסוכנים נוספים.",
+    "where": [
+      {
+        "name": "ffmpeg-skill",
+        "url": "https://github.com/kajisho5/ffmpeg-skill",
+        "access": "free",
+        "note": "קוד פתוח (MIT), בלי חשבון. נדרש סוכן קוד, למשל Claude Code. נבדק 2026-12-31"
+      }
+    ],
+    "availability": "פועל על המחשב שלכם, עם Node.js 18 ומעלה. הכתוביות בשפת הדיבור; איכות התמלול בעברית: טרם אומת.",
+    "uses": [
+      {
+        "title": "סרטון דיבור לרילס",
+        "example": "\"קח את talk.mp4, תוריד שתיקות, תעשה 9:16 ותוסיף כתוביות\". המסגרת עוקבת אחרי הפנים."
+      },
+      {
+        "title": "קטע מתוך הקלטה ארוכה",
+        "example": "\"תשאיר רק 0:45 עד 1:20 ו־5:00 עד 5:25, ותחבר לסרטון אחד\"."
+      },
+      {
+        "title": "קובץ קטן לשליחה",
+        "example": "\"תקטין את הסרטון לפחות מ־10MB\", ושולחים בוואטסאפ או במייל."
+      }
+    ],
+    "benefits": [
+      "כמה שינויים בבקשה אחת",
+      "קובץ המקור לא משתנה",
+      "אחרי העריכה נבדקים אורך, גודל ועוצמת קול"
+    ],
+    "limits": [
+      "צריך להריץ פקודה אחת בטרמינל",
+      "סקיל של מפתח עצמאי, לא של Anthropic או OpenAI",
+      "הווידאו נערך מקומית, אבל הסוכן עשוי לקבל תמלול ותמונות ולשלוח אותם לשירות שלו",
+      "לכתוביות מדיבור צריך להוריד מודל של 250MB"
+    ],
+    "guide": {
+      "time": "15 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "בדקו מה מתקינים",
+          "detail": "הסקיל רץ על המחשב שלכם. עברו על הדף לפני ההתקנה.",
+          "action": {
+            "kind": "open",
+            "url": "https://github.com/kajisho5/ffmpeg-skill",
+            "label": "פתח את הדף ב־GitHub"
+          }
+        },
+        {
+          "title": "התקינו מהטרמינל",
+          "detail": "מוסיף את הסקיל לסוכנים שבמחשב, ומתקין FFmpeg אם חסר.",
+          "action": {
+            "kind": "copy",
+            "text": "npx ffmpeg-skill setup",
+            "label": "העתק פקודה"
+          }
+        },
+        {
+          "title": "רוצים כתוביות? הוסיפו מודל דיבור",
+          "detail": "הורדה חד־פעמית של 250MB. התמלול רץ במחשב.",
+          "action": {
+            "kind": "copy",
+            "text": "npx ffmpeg-skill setup speech",
+            "label": "העתק פקודה"
+          }
+        },
+        {
+          "title": "פתחו את הסוכן בתיקיית הסרטון",
+          "detail": "בחרו סרטון קצר ולא רגיש, ושנו בבקשה את שם הקובץ.",
+          "action": {
+            "kind": "copy",
+            "text": "Use ffmpeg-skill on talk.mp4: cut the pauses, make it vertical (9:16) and add captions. Save it as a new file and don't touch the original.",
+            "label": "העתק בקשה"
+          }
+        },
+        {
+          "title": "צפו ובקשו תיקון אחד",
+          "detail": "למשל כותרת בהתחלה, או מילה שגויה בכתוביות.",
+          "action": {
+            "kind": "copy",
+            "text": "Add a short title over the first 3 seconds, and keep everything else the same.",
+            "label": "העתק תיקון"
+          }
+        }
+      ],
+      "done_when": "יש לכם סרטון אנכי חדש בלי שתיקות, והמקור נשאר כמו שהיה."
+    },
+    "sources": [
+      {
+        "title": "ffmpeg-skill — GitHub",
+        "url": "https://github.com/kajisho5/ffmpeg-skill",
+        "checked": "2026-12-31"
+      },
+      {
+        "title": "ffmpeg-skill privacy notes — GitHub",
+        "url": "https://github.com/kajisho5/ffmpeg-skill/blob/main/PRIVACY.md",
+        "checked": "2026-12-31"
+      },
+      {
+        "title": "ffmpeg-skill bundles video agent workflows — The Independent AI",
+        "url": "https://theindependentai.com/news/2026-12-30/ffmpeg-skill-bundles-video-agent-workflows",
+        "checked": "2026-12-31"
+      }
+    ],
+    "keywords": [
+      "ffmpeg-skill",
+      "ffmpeg skill",
+      "video editing agent",
+      "claude code video"
+    ]
+  },
+  {
     "slug": "flight-deals-from-free-text",
     "title": "לתאר חופשה במשפט, ולקבל את הטיסות המשתלמות",
     "hook": "כותבים מתי ואיזה סוג חופשה, וה־AI מציע יעדים ותאריכים ומסמן מה זול מהרגיל.",
@@ -2781,13 +3006,19 @@
     "hook": "מתארים את האפליקציה, בודקים אותה בטלפון שלכם, ומקבלים עזרה בהגשה ל־App Store ול־Google Play.",
     "category": "build",
     "added": "2026-12-18",
-    "why_now": "ב־17 בדצמבר 2026 Lovable התחילה לבנות אפליקציות native ל־iOS ול־Android מפרומפט, כולל ליווי בהגשה לחנויות. אפליקציה ראשונה חינם עד סוף השנה.",
+    "why_now": "ב־28 בדצמבר 2026 OpenAI הוסיפה ל־Codex Cloud תצוגה חיה של אפליקציות iPhone ו־iPad ליד הצ'אט. ב־17 בדצמבר Lovable התחילה לבנות אפליקציות native ל־iOS ול־Android מפרומפט.",
     "where": [
       {
         "name": "Lovable",
         "url": "https://lovable.dev",
         "access": "paid",
-        "note": "בכל המסלולים, בקרדיטים; אפליקציה ראשונה חינם (עד 20 קרדיטים) עד סוף 2026"
+        "note": "בקרדיטים. אפליקציה ראשונה חינם הוצעה עד סוף 2026; אחרי כן: טרם אומת"
+      },
+      {
+        "name": "Codex Cloud ב־ChatGPT",
+        "url": "https://openai.com/index/work-with-codex-from-anywhere/",
+        "access": "paid",
+        "note": "Plus, Pro ו־Business. נבדק 2026-12-31"
       }
     ],
     "availability": "זמין בכל מסלולי המנוי של Lovable לפי TechCrunch. מחירי מסלולים, מסלול חינמי וזמינות בישראל: טרם אומת. הגשה לחנויות דורשת חשבונות מפתח של Apple ו־Google.",
@@ -2813,7 +3044,8 @@
     "limits": [
       "בנייה צורכת קרדיטים כמו אתר רגיל",
       "פרסום בחנות דורש חשבונות מפתח, ועלותם לא מופיעה במקור",
-      "המקור הוא דיווח עיתונאי; צעדים מדויקים במוצר: טרם אומת"
+      "המקור הוא דיווח עיתונאי; צעדים מדויקים במוצר: טרם אומת",
+      "ב־Codex התצוגה רצה בדפדפן בלבד; התקנה בטלפון דורשת Mac עם Xcode"
     ],
     "guide": {
       "time": "20 דקות",
@@ -2855,6 +3087,11 @@
         "title": "Lovable now lets you vibe-code native iOS and Android apps — TechCrunch",
         "url": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/",
         "checked": "2026-12-18"
+      },
+      {
+        "title": "Codex Cloud iPhone and iPad app previews — 9to5Mac",
+        "url": "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/",
+        "checked": "2026-12-31"
       }
     ],
     "keywords": [
@@ -2863,7 +3100,8 @@
       "native ios app",
       "android app builder",
       "vibe code mobile app",
-      "app store submission"
+      "app store submission",
+      "codex cloud"
     ]
   },
   {
