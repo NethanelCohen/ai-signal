@@ -1,5 +1,337 @@
 [
   {
+    "slug": "move-chat-history-to-another-ai",
+    "title": "להעביר את ההיסטוריה מ־ChatGPT או Claude ל־Gemini",
+    "hook": "השיחות והדברים שה־AI כבר יודע עליכם עוברים איתכם, וממשיכים מאותה נקודה.",
+    "category": "automation",
+    "added": "2027-01-01",
+    "status": "live",
+    "why_now": "בסוף דצמבר 2026 האפשרות חזרה לכותרות, ו־Google כללה אותה ב־70 הטיפים של 2026. היא החלה להיפרס במרץ 2026.",
+    "where": [
+      {
+        "name": "Gemini, ייבוא זיכרון ושיחות",
+        "url": "https://gemini.google.com",
+        "access": "free",
+        "note": "חשבון Google אישי, גיל 18 ומעלה. נבדק 2027-01-01"
+      }
+    ],
+    "availability": "לא זמין באזור הכלכלי האירופי, בשווייץ ובבריטניה. ישראל לא ברשימת החריגים; זמינות בפועל: טרם אומת.",
+    "uses": [
+      {
+        "title": "לנסות AI אחר בלי להתחיל מאפס",
+        "example": "מעבירים ל־Gemini סיכום של ההעדפות שלכם, ושואלים אותו שאלה שרגילים לשאול ב־ChatGPT."
+      },
+      {
+        "title": "להמשיך שיחה ישנה",
+        "example": "תכנון שיפוץ שהתחיל ב־Claude: פותחים את השיחה המיובאת וממשיכים לשאול."
+      },
+      {
+        "title": "חיפוש במקום אחד",
+        "example": "\"מה סיכמנו על התקציב לטיול?\", גם אם השיחה הייתה בשירות אחר."
+      }
+    ],
+    "benefits": [
+      "העברת הזיכרון היא העתק־הדבק, בלי קובץ",
+      "אפשר למחוק ייבוא שלם בלחיצה",
+      "העלאה חוזרת מוסיפה שיחות חדשות ומעדכנת את הקיימות"
+    ],
+    "limits": [
+      "Google שומרת את השיחות בפעילות שלכם ועשויה לאמן עליהן מודלים. אל תעבירו מידע רגיש",
+      "רק טקסט עובר: בלי תמונות, קבצים או פרויקטים",
+      "קובץ ZIP עד 5GB, עד 5 ביום. העיבוד יכול לקחת עד יום",
+      "לא לחשבונות עבודה או לימודים"
+    ],
+    "guide": {
+      "time": "10 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "פתחו ב־Gemini את Import memory",
+          "detail": "Settings ואז Import memory to Gemini. העתיקו את הפרומפט שמופיע שם.",
+          "action": {
+            "kind": "open",
+            "url": "https://gemini.google.com",
+            "label": "פתח את Gemini"
+          }
+        },
+        {
+          "title": "הדביקו אותו ב־ChatGPT או ב־Claude",
+          "detail": "תקבלו סיכום של מה שהוא זוכר עליכם."
+        },
+        {
+          "title": "מחקו מהסיכום פרטים רגישים",
+          "detail": "מה שתדביקו יישמר אצל Google. אחר כך הדביקו ב־Gemini ולחצו Add memory."
+        },
+        {
+          "title": "רוצים גם את השיחות? בקשו ייצוא",
+          "detail": "ChatGPT: Settings, Data controls, Export. Claude: Settings, Privacy, Export, רק במחשב. הקישור במייל תקף 24 שעות.",
+          "action": {
+            "kind": "open",
+            "url": "https://support.google.com/gemini/answer/16868299",
+            "label": "פתח את המדריך הרשמי"
+          }
+        },
+        {
+          "title": "העלו את קובץ ה־ZIP",
+          "detail": "Import chats ואז Add. הקובץ כולל את כל השיחות שייצאתם, והן נשלחות ל־Google."
+        },
+        {
+          "title": "בדקו שזה עבד",
+          "action": {
+            "kind": "copy",
+            "text": "מה אתה יודע עליי ועל ההעדפות שלי? כתוב ברשימה קצרה, וציין מה הגיע מהייבוא.",
+            "label": "העתק בקשה"
+          }
+        }
+      ],
+      "done_when": "Gemini עונה עם ההעדפות שלכם, בלי שהסברתם אותן מחדש."
+    },
+    "sources": [
+      {
+        "title": "Import from other AI platforms to Gemini Apps — Google Help",
+        "url": "https://support.google.com/gemini/answer/16868299",
+        "checked": "2027-01-01"
+      },
+      {
+        "title": "Import memory — Gemini",
+        "url": "https://gemini.google/gp/import-memory/",
+        "checked": "2027-01-01"
+      },
+      {
+        "title": "Move to Gemini from ChatGPT and Claude — Digital Trends",
+        "url": "https://www.digitaltrends.com/computing/you-can-easily-move-to-gemini-ai-from-chatgpt-and-claude-ai/",
+        "checked": "2027-01-01"
+      },
+      {
+        "title": "70 of our most helpful tips and prompts of 2026 — Google",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+        "checked": "2027-01-01"
+      }
+    ],
+    "keywords": [
+      "gemini import",
+      "import memory",
+      "import chat history",
+      "switch to gemini"
+    ]
+  },
+  {
+    "slug": "day-trip-planned-on-the-map",
+    "title": "לתאר יום טיול, ולקבל מסלול מוכן על המפה",
+    "hook": "כותבים ל־Google Maps מה בא לכם, ומקבלים עצירות ממוספרות שאפשר לנווט אליהן.",
+    "category": "automation",
+    "added": "2027-01-01",
+    "status": "live",
+    "why_now": "ב־16 בנובמבר 2026 Ask Maps התחיל לבנות מסלולים שלמים. Google כללה את Ask Maps גם ב־70 הטיפים של 2026.",
+    "where": [
+      {
+        "name": "Google Maps, הלחצן Ask Maps",
+        "url": "https://www.google.com/maps",
+        "access": "free",
+        "note": "האפליקציה חינמית; עלות ל־Ask Maps לא צוינה. נבדק 2027-01-01"
+      }
+    ],
+    "availability": "ישראל כלולה ברשימת המדינות לפי גאדג'טי. שאלות ותשובות בעברית: טרם אומת; אם לא עובד, כתבו באנגלית.",
+    "uses": [
+      {
+        "title": "שבת עם ילדים",
+        "example": "\"יום בגליל עם שני ילדים: מעיין רדוד, ארוחת צהריים ולא יותר משעה נסיעה בין עצירות\"."
+      },
+      {
+        "title": "טיול של כמה ימים",
+        "example": "\"שלושה ימים ברומא ברגל, עד ארבע עצירות ביום, עם מסעדות לא תיירותיות\"."
+      },
+      {
+        "title": "לבחור מהמקומות ששמרתם",
+        "example": "\"אילו מסעדות ברשימות שלי פתוחות עכשיו ומתאימות לחמישה?\""
+      }
+    ],
+    "benefits": [
+      "כל עצירה היא סיכה על המפה, עם ניווט",
+      "אפשר להוסיף עצירה גם באמצע היום",
+      "משתפים את המסלול עם מי שנוסע איתכם"
+    ],
+    "limits": [
+      "ה־AI עלול לנחש. בדקו שעות פתיחה ומצב הדרך במקור רשמי",
+      "קביעת תורים וטיפים לפני נסיעה הושקו קודם בארה\"ב",
+      "ייצוא ל־Google Docs רק במחשב"
+    ],
+    "guide": {
+      "time": "5 דקות",
+      "basis": "reported",
+      "steps": [
+        {
+          "title": "פתחו את Google Maps בטלפון",
+          "detail": "עדכנו את האפליקציה ולחצו Ask Maps, מתחת לשורת החיפוש. לא מופיע? ייתכן שעוד לא הגיע אליכם.",
+          "action": {
+            "kind": "open",
+            "url": "https://www.google.com/maps",
+            "label": "פתח את Google Maps"
+          }
+        },
+        {
+          "title": "תארו את היום",
+          "detail": "שנו אזור, משתתפים וזמן נסיעה.",
+          "action": {
+            "kind": "copy",
+            "text": "תכנן לי יום טיול בגליל עם שני ילדים: מעיין רדוד, ארוחת צהריים ותצפית. עד ארבע עצירות, ולא יותר משעה נסיעה בין עצירה לעצירה.",
+            "label": "העתק בקשה"
+          }
+        },
+        {
+          "title": "לא הבין עברית? נסו באנגלית",
+          "action": {
+            "kind": "copy",
+            "text": "Plan a day trip in the Galilee with two kids: a shallow spring, lunch and a viewpoint. Up to four stops, with no more than an hour of driving between stops.",
+            "label": "העתק באנגלית"
+          }
+        },
+        {
+          "title": "בקשו שינוי אחד",
+          "action": {
+            "kind": "copy",
+            "text": "החלף את ארוחת הצהריים במקום זול יותר, והוסף עצירת קפה בדרך חזרה.",
+            "label": "העתק שינוי"
+          }
+        },
+        {
+          "title": "בדקו שעות פתיחה ושתפו",
+          "detail": "לחצן השיתוף נמצא בסוף השיחה."
+        }
+      ],
+      "done_when": "יש לכם מסלול על המפה, ובדקתם שכל עצירה פתוחה."
+    },
+    "sources": [
+      {
+        "title": "New Ask Maps features for holiday travel — Google",
+        "url": "https://blog.google/products-and-platforms/products/maps/ask-maps-holiday-travel-features-2026/",
+        "checked": "2027-01-01"
+      },
+      {
+        "title": "How to get the most out of Ask Maps — Popular Science",
+        "url": "https://www.popsci.com/diy/how-to-get-the-most-out-of-google-ask-maps-ai-tech-tips/",
+        "checked": "2027-01-01"
+      },
+      {
+        "title": "Ask Maps: מסלולי טיול וזמינות בישראל — גאדג'טי",
+        "url": "https://www.gadgety.co.il/372891/",
+        "checked": "2027-01-01"
+      },
+      {
+        "title": "Ask Maps itineraries — 9to5Google",
+        "url": "https://9to5google.com/2026/11/16/google-ask-maps-itineraries/",
+        "checked": "2027-01-01"
+      }
+    ],
+    "keywords": [
+      "ask maps",
+      "google maps ai",
+      "google maps itinerary"
+    ]
+  },
+  {
+    "slug": "practice-language-in-game-town",
+    "title": "לתרגל שפה בעיירה וירטואלית, בשיחה עם התושבים",
+    "hook": "מסתובבים, מדברים בקול או מקלידים, ומבצעים סידורים קטנים בשפה שלומדים.",
+    "category": "voice",
+    "added": "2027-01-01",
+    "status": "live",
+    "why_now": "באמצע דצמבר 2026 מפתח עצמאי שיתף ב־Hacker News את Maido: משחקי שפה חינמיים שבנה בחודשיים.",
+    "where": [
+      {
+        "name": "Maido",
+        "url": "https://maido.place/",
+        "access": "free",
+        "note": "בדפדפן, במחשב או בטלפון, בלי חשבון. נבדק 2027-01-01"
+      }
+    ],
+    "availability": "יפנית, קנטונזית, מנדרינית, קוריאנית, ספרדית, צרפתית, גרמנית, פורטוגזית ואנגלית. אין תרגול עברית. זמינות בישראל: טרם אומת.",
+    "uses": [
+      {
+        "title": "להתחמם לפני טיול",
+        "example": "עשר דקות ביום ביפנית: נכנסים למקום בעיירה ומבקשים משהו במשפט שלם."
+      },
+      {
+        "title": "להתגבר על המבוכה",
+        "example": "אומרים משפט בספרדית בקול, טועים ומנסים שוב, בלי אדם אמיתי מולכם."
+      },
+      {
+        "title": "לשמור מילים חדשות",
+        "example": "מילים שפוגשים בשיחה נכנסות לחפיסה, וחוזרים אליהן אחר כך."
+      }
+    ],
+    "benefits": [
+      "מתרגלים מצבים, לא רשימות מילים",
+      "בלי התקנה ובלי הרשמה",
+      "אפשר להקליד כשלא נוח לדבר"
+    ],
+    "limits": [
+      "מה שאומרים נשלח כטקסט ל־Maido ול־Claude, והתשובה מוקראת דרך Gemini. אל תמסרו פרטים אישיים",
+      "ב־Chrome, זיהוי הדיבור של הדפדפן עובר דרך Google",
+      "יש מכסת דקות יומית; גודלה: טרם אומת",
+      "פרויקט של מפתח יחיד, ועלול להשתנות"
+    ],
+    "guide": {
+      "time": "10 דקות",
+      "basis": "reported",
+      "steps": [
+        {
+          "title": "קראו מה נשלח ולמי",
+          "detail": "הטקסט של השיחה עובר ל־Maido, ל־Anthropic ול־Google.",
+          "action": {
+            "kind": "open",
+            "url": "https://maido.place/privacy",
+            "label": "פתח את דף הפרטיות"
+          }
+        },
+        {
+          "title": "פתחו את Maido ובחרו עיירה",
+          "detail": "כל עיירה היא שפה אחת, לפעמים ניב מסוים.",
+          "action": {
+            "kind": "open",
+            "url": "https://maido.place/",
+            "label": "פתח את Maido"
+          }
+        },
+        {
+          "title": "גשו לתושב ואמרו שלום",
+          "detail": "דברו או הקלידו. לדיבור, אשרו לדפדפן גישה למיקרופון."
+        },
+        {
+          "title": "סיימו סידור אחד",
+          "detail": "נתקעתם? בקשו מהדמות לדבר לאט ובמילים פשוטות."
+        },
+        {
+          "title": "עברו על המילים שנשמרו",
+          "detail": "בחרו שלוש, ואמרו כל אחת במשפט משלכם."
+        }
+      ],
+      "done_when": "סיימתם סידור אחד בשפה שאתם לומדים."
+    },
+    "sources": [
+      {
+        "title": "Maido",
+        "url": "https://maido.place/",
+        "checked": "2027-01-01"
+      },
+      {
+        "title": "Maido privacy policy",
+        "url": "https://maido.place/privacy",
+        "checked": "2027-01-01"
+      },
+      {
+        "title": "What are you working on? (December 2026) — Hacker News",
+        "url": "https://news.ycombinator.com/item?id=50880426",
+        "checked": "2027-01-01"
+      }
+    ],
+    "keywords": [
+      "maido",
+      "language practice game",
+      "ai language practice"
+    ]
+  },
+  {
     "slug": "transcribe-without-uploading",
     "title": "לתמלל הקלטה בדפדפן, בלי שהיא יוצאת מהמחשב",
     "hook": "מקליטים או גוררים קובץ, והתמלול רץ אצלכם במכשיר. יש גם מודל לעברית.",
