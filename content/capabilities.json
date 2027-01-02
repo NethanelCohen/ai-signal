@@ -1,5 +1,335 @@
 [
   {
+    "slug": "split-song-into-stems",
+    "title": "להפריד שיר לשירה, תופים, בס וליווי",
+    "hook": "מעלים שיר, ומקבלים ערוץ נפרד לכל חלק: לקריוקי, לאימון על כלי או לרמיקס.",
+    "category": "create",
+    "added": "2027-01-02",
+    "status": "live",
+    "why_now": "בסוף דצמבר 2026 Meta שחררה את Stem Fission בקוד פתוח וברישיון MIT, וכבר יש לו הדגמות בדפדפן שבנו אחרים.",
+    "where": [
+      {
+        "name": "הדגמה ב־Hugging Face",
+        "url": "https://huggingface.co/spaces/hugging-apps/stem-fission",
+        "access": "free",
+        "note": "של צד שלישי, עד 60 שניות לקטע. נבדק 2027-01-02"
+      },
+      {
+        "name": "Stem Fission במחשב",
+        "url": "https://github.com/facebookresearch/stem-fission",
+        "access": "free",
+        "note": "קוד פתוח, שיר מלא. מומלץ כרטיס מסך"
+      }
+    ],
+    "availability": "ההדגמה היא אתר פתוח בדפדפן. מכסות שימוש, צורך בהתחברות ואיכות בשירים בעברית: טרם אומת.",
+    "uses": [
+      {
+        "title": "קריוקי משיר שאוהבים",
+        "example": "מורידים את ערוץ השירה, ומנגנים יחד את התופים, הבס והליווי."
+      },
+      {
+        "title": "להתאמן על כלי",
+        "example": "בסיסט משתיק את ערוץ הבס ומנגן במקומו עם שאר הלהקה."
+      },
+      {
+        "title": "לשמוע מה קורה בתופים",
+        "example": "מבודדים את התופים מקטע של 30 שניות כדי ללמוד את המקצב."
+      }
+    ],
+    "benefits": [
+      "ארבעה ערוצים נפרדים משיר גמור אחד",
+      "אפשר לנסות בדפדפן בלי התקנה",
+      "הגרסה המקומית מאפשרת שיר מלא, והקובץ נשאר במחשב"
+    ],
+    "limits": [
+      "הקובץ בהדגמה עולה לשרת של Hugging Face, באפליקציה שלא Meta בנתה. אל תעלו הקלטה פרטית",
+      "גיטרה, קלידים וכלי מיתר נשארים יחד בערוץ other",
+      "בלי כרטיס מסך ההרצה במחשב איטית מאוד",
+      "הרישיון החופשי חל על המודל, לא על השיר. לפרסום צריך זכויות"
+    ],
+    "guide": {
+      "time": "10 דקות",
+      "basis": "reported",
+      "steps": [
+        {
+          "title": "בחרו קטע של עד 60 שניות",
+          "detail": "עדיף קובץ WAV. הקטע יישלח ל־Hugging Face, אז בחרו שיר ולא הקלטה פרטית."
+        },
+        {
+          "title": "העלו אותו להדגמה",
+          "detail": "בחרו מודל ואיכות, והפעילו את ההפרדה.",
+          "action": {
+            "kind": "open",
+            "url": "https://huggingface.co/spaces/hugging-apps/stem-fission",
+            "label": "פתח את ההדגמה"
+          }
+        },
+        {
+          "title": "האזינו לכל ערוץ בנפרד",
+          "detail": "vocals, drums, bass ו־other. בדקו אם נשארו שאריות שירה בליווי."
+        },
+        {
+          "title": "רוצים שיר מלא? הריצו במחשב",
+          "detail": "דורש Python, את הכלי uv, ורצוי כרטיס מסך עם 4GB זיכרון לפחות.",
+          "action": {
+            "kind": "copy",
+            "text": "uv tool install --python 3.12 git+https://github.com/facebookresearch/stem-fission\nstem-fission song.wav --model v1-Small",
+            "label": "העתק פקודות"
+          }
+        }
+      ],
+      "done_when": "יש לכם ערוץ שירה נפרד וערוצי ליווי שאפשר להשמיע בלעדיו."
+    },
+    "sources": [
+      {
+        "title": "Stem Fission — Meta, GitHub",
+        "url": "https://github.com/facebookresearch/stem-fission",
+        "checked": "2027-01-02"
+      },
+      {
+        "title": "facebook/stem-fission — Hugging Face",
+        "url": "https://huggingface.co/facebook/stem-fission",
+        "checked": "2027-01-02"
+      },
+      {
+        "title": "Meta Stem Fission: a free AI stem splitter — The Music Tech",
+        "url": "https://themusic.tech/news/meta-stem-fission-free-open-source-stem-separation-model",
+        "checked": "2027-01-02"
+      }
+    ],
+    "keywords": [
+      "stem fission",
+      "stem separation",
+      "stem splitter",
+      "vocal remover",
+      "source separation"
+    ]
+  },
+  {
+    "slug": "search-photos-by-content",
+    "title": "למצוא תמונה במחשב לפי מה שרואים בה",
+    "hook": "\"שני חתולים על ספה, בלי כלב\" או צילום מסך עם מספר מסוים. החיפוש רץ אצלכם, בלי להעלות תמונות.",
+    "category": "automation",
+    "added": "2027-01-02",
+    "status": "live",
+    "why_now": "בסוף דצמבר 2026 picgrep, כלי חינמי בקוד פתוח, עלה ב־Hacker News עם יותר מ־200 נקודות.",
+    "where": [
+      {
+        "name": "picgrep",
+        "url": "https://github.com/sunmodza/picgrep",
+        "access": "free",
+        "note": "קוד פתוח, רישיון MIT. נבדק 2027-01-02"
+      }
+    ],
+    "availability": "Mac, Windows ו־Linux, דרך שורת הפקודה או סוכן קוד. חיפוש בעברית וזיהוי טקסט עברי בתמונה: טרם אומת.",
+    "uses": [
+      {
+        "title": "צילום מסך שאבד",
+        "example": "כל צילומי המסך שכתוב בהם Error 500 בחלק העליון."
+      },
+      {
+        "title": "חשבונית לפי מספר",
+        "example": "סריקות חדות שמופיע בהן מספר שמתחיל ב־INV."
+      },
+      {
+        "title": "תמונות כמעט זהות",
+        "example": "בוחרים תמונה אחת, ומקבלים את עשר הדומות לה ביותר בתיקייה."
+      }
+    ],
+    "benefits": [
+      "התמונות לא יוצאות מהמחשב, והכלי לא משנה אותן",
+      "מוצא לפי עצמים, כמות, מיקום וטקסט שכתוב בתמונה",
+      "סוכן קוד יכול להפעיל אותו ולקבל רק את הקבצים שמתאימים"
+    ],
+    "limits": [
+      "אין ממשק רגיל: עובדים בשורת הפקודה או דרך סוכן קוד",
+      "הזיהוי טועה לפעמים. בדקו תוצאות לפני שמסתמכים עליהן",
+      "דרך סוכן, שמות הקבצים ולוח התוצאות נשלחים לספק ה־AI שלכם",
+      "כלי חדש של מפתח עצמאי, וההתקנה מריצה סקריפט מהאתר שלו"
+    ],
+    "guide": {
+      "time": "10 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "התקינו לפי ההוראות הרשמיות",
+          "detail": "יש פקודה אחת לכל מערכת, וגם Homebrew ו־Scoop.",
+          "action": {
+            "kind": "open",
+            "url": "https://github.com/sunmodza/picgrep#install-in-10-seconds",
+            "label": "פתח את ההוראות"
+          }
+        },
+        {
+          "title": "פתחו מסוף ליד תיקיית תמונות",
+          "detail": "התחילו בעותק קטן של תיקייה, למשל photos. בהרצה הראשונה הוא עשוי להוריד מודלים."
+        },
+        {
+          "title": "חפשו לפי מה שרואים",
+          "detail": "החליפו את המילים ואת שם התיקייה בשלכם.",
+          "action": {
+            "kind": "copy",
+            "text": "picgrep -r \"cat{2} on sofa -dog\" ./photos",
+            "label": "העתק חיפוש"
+          }
+        },
+        {
+          "title": "חפשו לפי טקסט שכתוב בתמונה",
+          "action": {
+            "kind": "copy",
+            "text": "picgrep -r 'text:/INV-\\d+/' ./invoices",
+            "label": "העתק חיפוש"
+          }
+        },
+        {
+          "title": "הציגו את התוצאות בתמונה אחת",
+          "detail": "נוצר קובץ review.jpg עם כל ההתאמות, כדי לבדוק במבט אחד.",
+          "action": {
+            "kind": "copy",
+            "text": "picgrep -r --limit 16 --contact-sheet review.jpg \"person\" ./photos",
+            "label": "העתק פקודה"
+          }
+        }
+      ],
+      "done_when": "מצאתם תמונה שחיפשתם, בלי לגלול בתיקייה."
+    },
+    "sources": [
+      {
+        "title": "picgrep — GitHub",
+        "url": "https://github.com/sunmodza/picgrep",
+        "checked": "2027-01-02"
+      },
+      {
+        "title": "picgrep: Privacy & Data Handling",
+        "url": "https://github.com/sunmodza/picgrep/blob/main/PRIVACY.md",
+        "checked": "2027-01-02"
+      },
+      {
+        "title": "Show HN: picgrep — Hacker News",
+        "url": "https://news.ycombinator.com/item?id=51129845",
+        "checked": "2027-01-02"
+      }
+    ],
+    "keywords": [
+      "picgrep",
+      "local image search",
+      "search photos",
+      "screenshot search"
+    ]
+  },
+  {
+    "slug": "wordpress-site-with-your-agent",
+    "title": "אתר WordPress אמיתי מהסוכן שלכם, עם טיוטה לפני תשלום",
+    "hook": "מדביקים בקשה אחת, וה־AI בונה לפי המדריך הרשמי. את הטיוטה פותחים בדפדפן, בלי אחסון.",
+    "category": "build",
+    "added": "2027-01-02",
+    "status": "live",
+    "why_now": "ב־27 בדצמבר 2026 WordPress.org פרסמה מדריך רשמי לסוכני AI, עם 26 פרופילים של סוגי אתרים וטיוטות מוכנות לפתיחה.",
+    "where": [
+      {
+        "name": "WordPress guide for AI agents",
+        "url": "https://wordpress.org/agents/",
+        "access": "free",
+        "note": "המדריך חינמי ובקוד פתוח. נבדק 2027-01-02"
+      },
+      {
+        "name": "WordPress Playground",
+        "url": "https://playground.wordpress.net/",
+        "access": "free",
+        "note": "WordPress זמני בדפדפן, בלי התקנה"
+      }
+    ],
+    "availability": "לפי WordPress.org עובד עם Claude, ChatGPT, Gemini, Copilot ו־Cursor. אתר בעברית ו־RTL דרך המדריך: טרם אומת.",
+    "uses": [
+      {
+        "title": "אתר לעסק קטן",
+        "example": "\"אתר למסעדה עם תפריט, שעות פתיחה וטופס הזמנת מקום\"."
+      },
+      {
+        "title": "אתר שמישהו אחר יעדכן",
+        "example": "אתר לעמותה, שהמזכירה תערוך בו אירועים בלי לגעת בקוד."
+      },
+      {
+        "title": "לבדוק רעיון לחנות",
+        "example": "מבקשים טיוטת חנות עם מוצרים לדוגמה, ורואים אותה לפני שמשלמים על אחסון."
+      }
+    ],
+    "benefits": [
+      "אתר שאפשר לערוך בעצמכם, לא רק קוד",
+      "רואים טיוטה עובדת לפני בחירת אחסון",
+      "הסוכן מונחה לבדוק שתוסף מתוחזק לפני שהוא ממליץ עליו"
+    ],
+    "limits": [
+      "הטיוטה לא באוויר: לפרסום צריך אחסון, והעלות תלויה בספק",
+      "סוכן שלא פותח קישורים צריך את הגרסה המלאה, כ־230KB, שתופסת הרבה מהשיחה",
+      "אל תתנו לו לשנות אתר פעיל בלי גיבוי וניסוי ב־Playground"
+    ],
+    "guide": {
+      "time": "20 דקות",
+      "basis": "docs",
+      "steps": [
+        {
+          "title": "פתחו את ה־AI שלכם",
+          "detail": "עדיף כזה שיכול לפתוח קישורים, או סוכן קוד."
+        },
+        {
+          "title": "הדביקו את הבקשה",
+          "detail": "החליפו את השורה האחרונה באתר שאתם רוצים.",
+          "action": {
+            "kind": "copy",
+            "text": "Before you plan or build anything with WordPress, read the official WordPress guide for AI agents and follow it:\nhttps://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/skill.md\n\nAsk me only what you need for a first draft. Then show me a working WordPress draft with sample content that I can open in WordPress Playground. Do not touch any live site.\n\nWhat I want to build: a website in Hebrew (right to left) for a small restaurant, with a menu, opening hours and a contact form.",
+            "label": "העתק בקשה"
+          }
+        },
+        {
+          "title": "ענו על השאלות הקצרות",
+          "detail": "בעיקר: מי יעדכן את האתר, ומה כבר יש לכם."
+        },
+        {
+          "title": "פתחו את הטיוטה ב־Playground",
+          "detail": "בקשו קישור או קובץ Blueprint. שמרו עותק, כי זו סביבת ניסוי.",
+          "action": {
+            "kind": "open",
+            "url": "https://playground.wordpress.net/",
+            "label": "פתח את Playground"
+          }
+        },
+        {
+          "title": "בקשו שינוי אחד ובדקו בנייד",
+          "action": {
+            "kind": "copy",
+            "text": "Make the homepage simpler: one large photo, one short sentence and one button. Check that everything is right to left and works on a phone.",
+            "label": "העתק בקשה"
+          }
+        }
+      ],
+      "done_when": "טיוטת האתר פתוחה בדפדפן, ושיניתם בה דבר אחד."
+    },
+    "sources": [
+      {
+        "title": "WordPress guide for AI agents — WordPress.org",
+        "url": "https://wordpress.org/agents/",
+        "checked": "2027-01-02"
+      },
+      {
+        "title": "WordPress/agent-guide — GitHub",
+        "url": "https://github.com/WordPress/agent-guide",
+        "checked": "2027-01-02"
+      },
+      {
+        "title": "AI This Week — Trew Knowledge",
+        "url": "https://trewknowledge.com/2027/01/01/ai-this-week-wordpress-writes-a-guide-for-agents-and-meta-builds-them-a-network/",
+        "checked": "2027-01-02"
+      }
+    ],
+    "keywords": [
+      "wordpress agents",
+      "wordpress guide for ai agents",
+      "wordpress playground",
+      "agent-guide"
+    ]
+  },
+  {
     "slug": "move-chat-history-to-another-ai",
     "title": "להעביר את ההיסטוריה מ־ChatGPT או Claude ל־Gemini",
     "hook": "השיחות והדברים שה־AI כבר יודע עליכם עוברים איתכם, וממשיכים מאותה נקודה.",
@@ -2840,13 +3170,13 @@
     "hook": "אומרים במילים או בקול מה לעשות, וה־AI רואה את המסך, מזיז סמן משלו ומבצע, או מסמן לכם איפה ללחוץ.",
     "category": "agents",
     "added": "2026-12-20",
-    "why_now": "ב־18 בדצמבר 2026 Skydive של ChatGPT הגיע ל־Windows, ועד 2 בינואר 2027 מנויי Plus יכולים לנסות אותו חינם עד 60 דקות בשבוע (מחוץ ל־EEA, בריטניה ושווייץ).",
+    "why_now": "ב־18 בדצמבר 2026 Skydive של ChatGPT הגיע גם ל־Windows. הניסיון החינמי למנויי Plus נקבע להסתיים ב־2 בינואר 2027, בשעה 20:00 שעון ישראל.",
     "where": [
       {
         "name": "ChatGPT Skydive (Mac / Windows)",
         "url": "https://openai.com/index/meet-skydive/",
         "access": "paid",
-        "note": "Pro ו־Business Premium; ניסיון ב־Plus עד 2027-01-02. נבדק 2026-12-20"
+        "note": "Pro ו־Business Premium. ניסיון Plus עד 2027-01-02. נבדק 2027-01-02"
       },
       {
         "name": "Gemini למק (computer use)",
@@ -2855,7 +3185,7 @@
         "note": "חינם רק בארה\"ב, הודו, יפן וקוריאה, באנגלית"
       }
     ],
-    "availability": "Skydive: אפליקציית ChatGPT למק (macOS 26 ומעלה) ול־Windows. ניסיון Plus לא כולל EEA, בריטניה ושווייץ; ישראל לא מוחרגת, אבל בפועל טרם אומת. עברית: טרם אומת.",
+    "availability": "Skydive: אפליקציית ChatGPT למק (macOS 26 ומעלה) ול־Windows. Pro לא כולל EEA, בריטניה ושווייץ; ישראל לא מוחרגת, אבל בפועל טרם אומת. עברית: טרם אומת.",
     "uses": [
       {
         "title": "הגדרה שלא מוצאים",
@@ -2877,7 +3207,7 @@
     ],
     "limits": [
       "הוא רואה את כל המסך ויכול ללחוץ; סגרו מידע רגיש ועקבו לפני שליחה או מחיקה",
-      "הניסיון ב־Plus מוגבל ל־60 דקות בשבוע ונגמר ב־2 בינואר 2027, גם אם נשארו דקות",
+      "אחרי 2 בינואר 2027 מנוי Plus לא כולל Skydive, גם אם נשארו דקות מהניסיון",
       "מתגלגל בהדרגה: ייתכן שהלחצן עוד לא מופיע אצלכם"
     ],
     "guide": {
@@ -2940,6 +3270,11 @@
         "title": "Gemini release notes (2026.12.15: computer use on Mac for free)",
         "url": "https://gemini.google/release-notes/",
         "checked": "2026-12-20"
+      },
+      {
+        "title": "ChatGPT Plus free Skydive access: dates and plans — SmartScope",
+        "url": "https://smartscope.blog/en/blog/chatgpt-plus-free-skydive-access-up-60-minutes-2026/",
+        "checked": "2027-01-02"
       }
     ],
     "keywords": [
